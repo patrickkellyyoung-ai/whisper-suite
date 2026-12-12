@@ -1,0 +1,26 @@
+[
+  {
+    "provider": "llamacpp",
+    "list_models": true,
+    "generate": true,
+    "stream": true
+  },
+  {
+    "provider": "ollama",
+    "list_models": true,
+    "generate": true,
+    "stream": true
+  },
+  {
+    "provider": "atlas",
+    "list_models": true,
+    "generate": true,
+    "stream": true
+  },
+  {
+    "provider": "openai",
+    "list_models": true,
+    "generate": true,
+    "stream": true
+  }
+]

@@ -1,0 +1,958 @@
+{
+  "project": "Whisper APEX Frenzy 1 (Wave 1: Core, Providers, Tools, Coding, Planning & Multi-Agent)",
+  "ticket_count": 95,
+  "total_points": 31500,
+  "id_range": "APEX-001..APEX-095",
+  "tickets": [
+    {
+      "id": "APEX-001",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Core agent lifecycle",
+      "file": "apex/runtime/lifecycle.py",
+      "deliverable": "Implement agent state machine supporting CREATED, READY, PLANNING, EXECUTING, WAITING, PAUSED, FAILED, COMPLETED, CANCELLED with SQLite persistence.",
+      "acceptance": "pytest tests/test_apex_001_lifecycle.py validates every legal/illegal state transition and persistence."
+    },
+    {
+      "id": "APEX-002",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Agent execution loop",
+      "file": "apex/runtime/loop.py",
+      "deliverable": "Implement reasoning, tool-selection, execution, observation, and continuation cycle.",
+      "acceptance": "pytest tests/test_apex_002_loop.py completes a real multistep task invoking at least three different tools."
+    },
+    {
+      "id": "APEX-003",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Agent cancellation",
+      "file": "apex/runtime/cancellation.py",
+      "deliverable": "Support cancellation tokens for active tasks, tool calls, and queued operations.",
+      "acceptance": "pytest tests/test_apex_003_cancel.py stops further execution and releases resources without corrupting state."
+    },
+    {
+      "id": "APEX-004",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Agent checkpointing",
+      "file": "apex/runtime/checkpoint.py",
+      "deliverable": "Persist task state, pending actions, completed steps, and execution metadata in WAL SQLite.",
+      "acceptance": "pytest tests/test_apex_004_checkpoint.py simulates restart and resumes an interrupted task cleanly."
+    },
+    {
+      "id": "APEX-005",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Agent error recovery",
+      "file": "apex/runtime/recovery.py",
+      "deliverable": "Classify recoverable vs terminal failures with bounded retries, backoff, and escalation.",
+      "acceptance": "pytest tests/test_apex_005_recovery.py triggers recovery on temporary tool failure without infinite loops."
+    },
+    {
+      "id": "APEX-006",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Universal model-provider interface",
+      "file": "apex/providers/base.py",
+      "deliverable": "Implement provider registry and base adapter for chat, streaming, structured outputs, tool calls, cancellation, and metadata.",
+      "acceptance": "pytest tests/test_apex_006_provider_base.py runs the same runtime against two independent providers."
+    },
+    {
+      "id": "APEX-007",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Provider capability registry",
+      "file": "apex/providers/capabilities.py",
+      "deliverable": "Track context length, tool support, structured-output support, streaming, and input modalities.",
+      "acceptance": "pytest tests/test_apex_007_capabilities.py rejects unsupported capability requests before dispatch."
+    },
+    {
+      "id": "APEX-008",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Provider configuration",
+      "file": "apex/providers/config.py",
+      "deliverable": "Load endpoint URLs, auth references, timeouts, and rate/request limits from TOML/JSON + env overrides.",
+      "acceptance": "pytest tests/test_apex_008_config.py configures multiple providers without code changes."
+    },
+    {
+      "id": "APEX-009",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Provider health monitoring",
+      "file": "apex/providers/health.py",
+      "deliverable": "Track provider availability, latency percentiles, failures, and active request counts.",
+      "acceptance": "pytest tests/test_apex_009_health.py accurately flags offline/slow providers."
+    },
+    {
+      "id": "APEX-010",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Provider fallback policy",
+      "file": "apex/providers/fallback.py",
+      "deliverable": "Policy-controlled fallback preserving context and blocking silent leakage of private data to external cloud APIs.",
+      "acceptance": "pytest tests/test_apex_010_fallback.py verifies local->local fallback and blocks unapproved cloud escalation."
+    },
+    {
+      "id": "APEX-011",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "ATLAS connection adapter",
+      "file": "apex/providers/atlas_adapter.py",
+      "deliverable": "Connect APEX to Whisper ATLAS (127.0.0.1:11435) /v1/models, /v1/chat/completions, and /v1/atlas/* endpoints.",
+      "acceptance": "pytest tests/test_apex_011_atlas_adapter.py completes real/mocked HTTP conversation via ATLAS contract."
+    },
+    {
+      "id": "APEX-012",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "ATLAS model discovery",
+      "file": "apex/providers/atlas_discovery.py",
+      "deliverable": "Sync registered ATLAS models, formats, load status, and compatibility into APEX.",
+      "acceptance": "pytest tests/test_apex_012_atlas_discovery.py reflects registry additions/removals live."
+    },
+    {
+      "id": "APEX-013",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "ATLAS streaming generation",
+      "file": "apex/providers/atlas_stream.py",
+      "deliverable": "Incremental SSE streaming parser supporting text chunks, <think> blocks, and tool-call deltas.",
+      "acceptance": "pytest tests/test_apex_013_atlas_stream.py yields incremental output before completion."
+    },
+    {
+      "id": "APEX-014",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "ATLAS execution profiles",
+      "file": "apex/providers/atlas_profiles.py",
+      "deliverable": "Manage per-model context, temperature, top_p, max_tokens, and device placement preferences.",
+      "acceptance": "pytest tests/test_apex_014_atlas_profiles.py applies profile changes to subsequent requests."
+    },
+    {
+      "id": "APEX-015",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "ATLAS resource coordination",
+      "file": "apex/providers/atlas_resources.py",
+      "deliverable": "Query /v1/atlas/hardware VRAM/load status so APEX avoids dispatching to overloaded/unavailable models.",
+      "acceptance": "pytest tests/test_apex_015_atlas_resources.py blocks dispatch to unavailable models with clear diagnostics."
+    },
+    {
+      "id": "APEX-016",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Ollama adapter",
+      "file": "apex/providers/ollama_adapter.py",
+      "deliverable": "Connect to Ollama (/api/tags, /api/chat, /api/generate) with NDJSON streaming and tool calls.",
+      "acceptance": "pytest tests/test_apex_016_ollama.py passes live/local-server contract tests."
+    },
+    {
+      "id": "APEX-017",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "llama.cpp server adapter",
+      "file": "apex/providers/llamacpp_adapter.py",
+      "deliverable": "Connect to llama-server (/health, /v1/models, /v1/chat/completions, /props) with SSE streaming.",
+      "acceptance": "pytest tests/test_apex_017_llamacpp.py performs real streaming inference against local test server."
+    },
+    {
+      "id": "APEX-018",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "OpenAI-compatible cloud adapter",
+      "file": "apex/providers/openai_adapter.py",
+      "deliverable": "Connect to Token Router, OpenRouter, DeepInfra, OpenAI, and any OpenAI-compatible endpoint.",
+      "acceptance": "pytest tests/test_apex_018_openai.py verifies model selection, streaming, and tool calling."
+    },
+    {
+      "id": "APEX-019",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Provider authentication & secrets",
+      "file": "apex/providers/secrets.py",
+      "deliverable": "Encrypted/protected secrets store keeping API keys out of plaintext configs, logs, and exports.",
+      "acceptance": "pytest tests/test_apex_019_secrets.py verifies redaction in logs and round-trip secret retrieval."
+    },
+    {
+      "id": "APEX-020",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Provider comparison harness",
+      "file": "apex/providers/compare.py",
+      "deliverable": "Measure response time, tool-call success, token usage, and error rates across configured providers.",
+      "acceptance": "pytest tests/test_apex_020_compare.py computes real metrics from executed requests."
+    },
+    {
+      "id": "APEX-021",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Task classification",
+      "file": "apex/providers/classifier.py",
+      "deliverable": "Classify user prompts into coding, research, planning, reasoning, writing, and computer-use.",
+      "acceptance": "pytest tests/test_apex_021_classifier.py passes deterministic classification corpus."
+    },
+    {
+      "id": "APEX-022",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Model selection policies",
+      "file": "apex/providers/router.py",
+      "deliverable": "Select provider/model using capabilities, privacy policy (local-only vs cloud), health, and preferences.",
+      "acceptance": "pytest tests/test_apex_022_router.py never assigns tool tasks to models lacking tool support."
+    },
+    {
+      "id": "APEX-023",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Cost-aware routing",
+      "file": "apex/providers/cost_router.py",
+      "deliverable": "Track per-1M token pricing and local VRAM/compute estimates and expose cost assumptions.",
+      "acceptance": "pytest tests/test_apex_023_cost_router.py selects lowest-cost eligible provider with transparent math."
+    },
+    {
+      "id": "APEX-024",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Specialist model assignments",
+      "file": "apex/providers/role_map.py",
+      "deliverable": "Assign distinct models to planner, coder, reviewer, researcher, and verifier roles.",
+      "acceptance": "pytest tests/test_apex_024_role_map.py routes each role to its configured specialist model."
+    },
+    {
+      "id": "APEX-025",
+      "epic": "Group 1 \u2014 Core Architecture",
+      "tier": "M",
+      "points": 330,
+      "title": "Routing audit trail",
+      "file": "apex/providers/audit_trail.py",
+      "deliverable": "Persist every routing decision (provider, model, reason, fallback, latency, cost) in SQLite.",
+      "acceptance": "pytest tests/test_apex_025_audit_trail.py reconstructs routing history after task completion."
+    },
+    {
+      "id": "APEX-026",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Authorized file reading tool",
+      "file": "apex/tools/fs_read.py",
+      "deliverable": "Read text/binary files within authorized workspace boundaries with size caps and encoding detection.",
+      "acceptance": "pytest tests/test_apex_026_fs_read.py blocks path traversal and handles binary/UTF-8/latin1 cleanly."
+    },
+    {
+      "id": "APEX-027",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Authorized file creation tool",
+      "file": "apex/tools/fs_write.py",
+      "deliverable": "Create files atomically inside authorized workspaces with parent-dir creation and overwrite guards.",
+      "acceptance": "pytest tests/test_apex_027_fs_write.py creates files safely and refuses outside-workspace writes."
+    },
+    {
+      "id": "APEX-028",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Targeted file editing tool",
+      "file": "apex/tools/fs_edit.py",
+      "deliverable": "Apply exact targeted replacements with conflict/hash detection leaving unrelated content untouched.",
+      "acceptance": "pytest tests/test_apex_028_fs_edit.py detects stale targets and preserves surrounding lines."
+    },
+    {
+      "id": "APEX-029",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Directory operations tool",
+      "file": "apex/tools/fs_dir.py",
+      "deliverable": "List, glob-search, create, rename, and remove authorized directories respecting workspace roots.",
+      "acceptance": "pytest tests/test_apex_029_fs_dir.py enforces workspace boundaries on every operation."
+    },
+    {
+      "id": "APEX-030",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Filesystem snapshot & rollback",
+      "file": "apex/tools/fs_rollback.py",
+      "deliverable": "Record pre-edit snapshots per task and restore original files atomically on failure.",
+      "acceptance": "pytest tests/test_apex_030_fs_rollback.py restores modified/created/deleted files after a failed task."
+    },
+    {
+      "id": "APEX-031",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Controlled terminal runner",
+      "file": "apex/tools/terminal_runner.py",
+      "deliverable": "Execute approved shell commands inside a designated workspace returning stdout, stderr, exit code, and duration.",
+      "acceptance": "pytest tests/test_apex_031_terminal.py captures real command output and non-zero exit codes."
+    },
+    {
+      "id": "APEX-032",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Child process manager",
+      "file": "apex/tools/process_mgr.py",
+      "deliverable": "Start, monitor, stream output from, and cleanly terminate process trees on cancellation.",
+      "acceptance": "pytest tests/test_apex_032_process_mgr.py leaves zero orphaned child processes after cancel."
+    },
+    {
+      "id": "APEX-033",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Command risk & permission classifier",
+      "file": "apex/tools/cmd_policy.py",
+      "deliverable": "Classify shell commands into LOW/MEDIUM/HIGH/CRITICAL risk and block unauthorized destructive commands.",
+      "acceptance": "pytest tests/test_apex_033_cmd_policy.py blocks rm -rf / format / unauthorized network exfil before run."
+    },
+    {
+      "id": "APEX-034",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Execution timeout & output limiter",
+      "file": "apex/tools/exec_limits.py",
+      "deliverable": "Enforce wall-clock timeouts and max stdout/stderr byte caps on runaway commands.",
+      "acceptance": "pytest tests/test_apex_034_exec_limits.py terminates a runaway sleep/loop cleanly."
+    },
+    {
+      "id": "APEX-035",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Terminal audit logger",
+      "file": "apex/tools/terminal_audit.py",
+      "deliverable": "Persist every executed command, approval ID, workspace, exit code, and output hash in SQLite.",
+      "acceptance": "pytest tests/test_apex_035_terminal_audit.py reconstructs full command history per task."
+    },
+    {
+      "id": "APEX-036",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Isolated browser session manager",
+      "file": "apex/tools/browser_session.py",
+      "deliverable": "Launch and manage isolated headless browser sessions (Playwright/CDP/Edge) with clean teardown.",
+      "acceptance": "pytest tests/test_apex_036_browser_session.py starts, navigates a local HTTP page, and closes cleanly."
+    },
+    {
+      "id": "APEX-037",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Browser page & DOM inspector",
+      "file": "apex/tools/browser_inspect.py",
+      "deliverable": "Extract page title, visible text, links, inputs, buttons, and accessible selectors.",
+      "acceptance": "pytest tests/test_apex_037_browser_inspect.py identifies interactive elements on a local test page."
+    },
+    {
+      "id": "APEX-038",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Browser interaction actions",
+      "file": "apex/tools/browser_actions.py",
+      "deliverable": "Perform click, type, select, scroll, and navigation with explicit origin allow-list checks.",
+      "acceptance": "pytest tests/test_apex_038_browser_actions.py completes a real local HTML form submission."
+    },
+    {
+      "id": "APEX-039",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Browser screenshot capture",
+      "file": "apex/tools/browser_screenshot.py",
+      "deliverable": "Capture PNG screenshots linked to task step IDs and store artifacts cleanly.",
+      "acceptance": "pytest tests/test_apex_039_browser_screenshot.py verifies valid non-empty PNG output."
+    },
+    {
+      "id": "APEX-040",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Browser state verification",
+      "file": "apex/tools/browser_verify.py",
+      "deliverable": "Assert post-action URL, DOM text, element visibility, and console error absence.",
+      "acceptance": "pytest tests/test_apex_040_browser_verify.py detects failed clicks/missing elements accurately."
+    },
+    {
+      "id": "APEX-041",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Desktop capability interface",
+      "file": "apex/tools/desktop_base.py",
+      "deliverable": "Define platform-agnostic protocols for window listing, screenshots, pointer, and keyboard input.",
+      "acceptance": "pytest tests/test_apex_041_desktop_base.py verifies mock and Win32 adapter conformance."
+    },
+    {
+      "id": "APEX-042",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Window discovery adapter",
+      "file": "apex/tools/desktop_windows.py",
+      "deliverable": "Enumerate visible permitted application windows (title, HWND/id, bounds, PID) via Win32 ctypes.",
+      "acceptance": "pytest tests/test_apex_042_desktop_windows.py lists real windows with stable IDs."
+    },
+    {
+      "id": "APEX-043",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Desktop window screenshot capture",
+      "file": "apex/tools/desktop_capture.py",
+      "deliverable": "Capture authorized application window bounds to PNG with allow-list enforcement.",
+      "acceptance": "pytest tests/test_apex_043_desktop_capture.py captures an authorized window or mock surface cleanly."
+    },
+    {
+      "id": "APEX-044",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Controlled desktop input adapter",
+      "file": "apex/tools/desktop_input.py",
+      "deliverable": "Support explicit-approval pointer click/move and keyboard typing with dry-run & coordinate bounds.",
+      "acceptance": "pytest tests/test_apex_044_desktop_input.py executes authorized workflow in test/dry-run mode."
+    },
+    {
+      "id": "APEX-045",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Desktop safety controls & emergency stop",
+      "file": "apex/tools/desktop_safety.py",
+      "deliverable": "Require explicit approval token for desktop input and enforce an instant global emergency stop latch.",
+      "acceptance": "pytest tests/test_apex_045_desktop_safety.py blocks unapproved actions and halts immediately on E-stop."
+    },
+    {
+      "id": "APEX-046",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "MCP JSON-RPC client foundation",
+      "file": "apex/tools/mcp_client.py",
+      "deliverable": "Implement MCP stdio/HTTP JSON-RPC 2.0 client for initialize and tools/list discovery.",
+      "acceptance": "pytest tests/test_apex_046_mcp_client.py discovers tools from a real local test MCP server."
+    },
+    {
+      "id": "APEX-047",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "MCP schema-validated tool execution",
+      "file": "apex/tools/mcp_exec.py",
+      "deliverable": "Validate arguments against tool JSON Schema and invoke tools/call returning ToolResult.",
+      "acceptance": "pytest tests/test_apex_047_mcp_exec.py invokes a real MCP tool and rejects invalid schemas."
+    },
+    {
+      "id": "APEX-048",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "MCP permission broker",
+      "file": "apex/tools/mcp_broker.py",
+      "deliverable": "Enforce per-agent, per-server, per-tool, and per-resource allow/deny rules.",
+      "acceptance": "pytest tests/test_apex_048_mcp_broker.py blocks unauthorized agent tool calls."
+    },
+    {
+      "id": "APEX-049",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "Temporary expiring capability grants",
+      "file": "apex/tools/mcp_grants.py",
+      "deliverable": "Issue scoped time-bounded capability grants with strict TTL expiration.",
+      "acceptance": "pytest tests/test_apex_049_mcp_grants.py rejects expired grants automatically."
+    },
+    {
+      "id": "APEX-050",
+      "epic": "Group 2 \u2014 Tools & Computer Control",
+      "tier": "M",
+      "points": 330,
+      "title": "MCP audit log & instant revocation",
+      "file": "apex/tools/mcp_audit.py",
+      "deliverable": "Persist every MCP invocation and support instant grant/tool revocation.",
+      "acceptance": "pytest tests/test_apex_050_mcp_audit.py proves revoked permissions block subsequent calls immediately."
+    },
+    {
+      "id": "APEX-051",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Repository scanner & inventory",
+      "file": "apex/coding/repo_scan.py",
+      "deliverable": "Discover source files, languages, manifests (pyproject/package.json/Cargo.toml), and tree while respecting .gitignore.",
+      "acceptance": "pytest tests/test_apex_051_repo_scan.py produces accurate inventory on a multi-language test repo."
+    },
+    {
+      "id": "APEX-052",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "AST & regex symbol indexer",
+      "file": "apex/coding/symbol_index.py",
+      "deliverable": "Index classes, functions, methods, imports, and line numbers (Python AST + JS/TS/Rust extractors) in SQLite.",
+      "acceptance": "pytest tests/test_apex_052_symbol_index.py resolves symbol lookups to exact file:line locations."
+    },
+    {
+      "id": "APEX-053",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "File & module dependency graph",
+      "file": "apex/coding/dep_graph.py",
+      "deliverable": "Build directed import/reference graph across files and compute impact sets for edits.",
+      "acceptance": "pytest tests/test_apex_053_dep_graph.py accurately maps real imports and downstream dependents."
+    },
+    {
+      "id": "APEX-054",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Fast code & symbol search",
+      "file": "apex/coding/code_search.py",
+      "deliverable": "Combined regex text search and indexed symbol search returning exact file, line, and snippet context.",
+      "acceptance": "pytest tests/test_apex_054_code_search.py finds exact symbol and literal matches."
+    },
+    {
+      "id": "APEX-055",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Grounded repository architecture summary",
+      "file": "apex/coding/repo_summary.py",
+      "deliverable": "Generate deterministic architecture summary grounded strictly in scanned files, manifests, and symbols.",
+      "acceptance": "pytest tests/test_apex_055_repo_summary.py proves every cited file/symbol exists on disk."
+    },
+    {
+      "id": "APEX-056",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Structured contextual patch engine",
+      "file": "apex/coding/patch_engine.py",
+      "deliverable": "Parse and apply unified diffs and hunk patches with strict context verification.",
+      "acceptance": "pytest tests/test_apex_056_patch_engine.py modifies only intended regions and rejects mismatched hunks."
+    },
+    {
+      "id": "APEX-057",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Atomic multi-file change coordinator",
+      "file": "apex/coding/multifile_edit.py",
+      "deliverable": "Stage and commit edits across multiple files with all-or-nothing rollback on partial failure.",
+      "acceptance": "pytest tests/test_apex_057_multifile_edit.py leaves zero partial writes when one file fails."
+    },
+    {
+      "id": "APEX-058",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Post-edit syntax validator",
+      "file": "apex/coding/syntax_check.py",
+      "deliverable": "Run Python ast.parse, JSON/TOML parsers, and available JS/Rust syntax checks immediately after edits.",
+      "acceptance": "pytest tests/test_apex_058_syntax_check.py catches syntax errors with exact line/col."
+    },
+    {
+      "id": "APEX-059",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Unified diff preview & approval gate",
+      "file": "apex/coding/diff_preview.py",
+      "deliverable": "Generate human-readable unified diffs and require confirmation for large or protected-file changes.",
+      "acceptance": "pytest tests/test_apex_059_diff_preview.py allows inspecting and rejecting proposed diffs."
+    },
+    {
+      "id": "APEX-060",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Pre-task repository change rollback",
+      "file": "apex/coding/change_rollback.py",
+      "deliverable": "Snapshot touched files before task start and restore exact pre-task state on failure.",
+      "acceptance": "pytest tests/test_apex_060_change_rollback.py restores exact byte contents after deliberate failure."
+    },
+    {
+      "id": "APEX-061",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Build-system auto-detector",
+      "file": "apex/coding/build_detect.py",
+      "deliverable": "Detect Python (pytest/pip), Node (npm), Rust (cargo), and CMake build/test commands from manifests.",
+      "acceptance": "pytest tests/test_apex_061_build_detect.py selects correct commands for Python, Node, and Rust fixtures."
+    },
+    {
+      "id": "APEX-062",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Real build executor",
+      "file": "apex/coding/build_runner.py",
+      "deliverable": "Run actual build commands, capture compiler diagnostics, and strictly propagate non-zero exit codes.",
+      "acceptance": "pytest tests/test_apex_062_build_runner.py never reports a broken build as successful."
+    },
+    {
+      "id": "APEX-063",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Test suite discovery",
+      "file": "apex/coding/test_discover.py",
+      "deliverable": "Discover real unit, integration, and e2e test files and pytest/cargo/npm test targets.",
+      "acceptance": "pytest tests/test_apex_063_test_discover.py lists real tests matching runner collection."
+    },
+    {
+      "id": "APEX-064",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Test execution & structured parser",
+      "file": "apex/coding/test_runner.py",
+      "deliverable": "Execute tests and parse exact passed, failed, skipped, and errored counts plus failure tracebacks.",
+      "acceptance": "pytest tests/test_apex_064_test_runner.py surfaces failed and skipped tests accurately."
+    },
+    {
+      "id": "APEX-065",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Build & test failure diagnoser",
+      "file": "apex/coding/failure_diagnoser.py",
+      "deliverable": "Extract failing file paths, line numbers, exception types, and candidate root causes from real logs.",
+      "acceptance": "pytest tests/test_apex_065_diagnoser.py cites exact source locations from pytest/traceback logs."
+    },
+    {
+      "id": "APEX-066",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Runtime log collector",
+      "file": "apex/coding/log_collector.py",
+      "deliverable": "Capture structured process stdout/stderr logs linked to task_id and process_id.",
+      "acceptance": "pytest tests/test_apex_066_log_collector.py retrieves logs filtered by task and severity."
+    },
+    {
+      "id": "APEX-067",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Failure error classifier",
+      "file": "apex/coding/error_classifier.py",
+      "deliverable": "Classify failures into SYNTAX, DEPENDENCY, RUNTIME, CONFIG, TIMEOUT, or TEST_ASSERTION.",
+      "acceptance": "pytest tests/test_apex_067_error_classifier.py categorizes known failure fixtures accurately."
+    },
+    {
+      "id": "APEX-068",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Reproducible failure runner",
+      "file": "apex/coding/repro_runner.py",
+      "deliverable": "Execute and record a failing reproduction command before allowing repair edits.",
+      "acceptance": "pytest tests/test_apex_068_repro_runner.py verifies failure is observed before repair."
+    },
+    {
+      "id": "APEX-069",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Bounded automated repair loop",
+      "file": "apex/coding/repair_loop.py",
+      "deliverable": "Apply bounded candidate fixes, rerun affected tests, and record every attempt's diff and result.",
+      "acceptance": "pytest tests/test_apex_069_repair_loop.py repairs a deliberately broken fixture within retry budget."
+    },
+    {
+      "id": "APEX-070",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Post-repair regression validator",
+      "file": "apex/coding/regression_check.py",
+      "deliverable": "Run full relevant regression suite after repair and block completion if any regression fails.",
+      "acceptance": "pytest tests/test_apex_070_regression.py rejects a fix that breaks an unrelated test."
+    },
+    {
+      "id": "APEX-071",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Git status & repo inspector",
+      "file": "apex/coding/git_status.py",
+      "deliverable": "Inspect current branch, staged/unstaged/untracked files, and HEAD commit via real git.",
+      "acceptance": "pytest tests/test_apex_071_git_status.py matches git status in a temporary git repo."
+    },
+    {
+      "id": "APEX-072",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Git branch & worktree isolator",
+      "file": "apex/coding/git_worktree.py",
+      "deliverable": "Create and clean up isolated git branches/worktrees for parallel worker agents.",
+      "acceptance": "pytest tests/test_apex_072_git_worktree.py lets two workers edit concurrently without conflict."
+    },
+    {
+      "id": "APEX-073",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Traceable git commit builder",
+      "file": "apex/coding/git_commit.py",
+      "deliverable": "Stage only task-scoped verified files and commit with traceable task ID trailers.",
+      "acceptance": "pytest tests/test_apex_073_git_commit.py commits only intended files with task metadata."
+    },
+    {
+      "id": "APEX-074",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Git merge conflict detector & handler",
+      "file": "apex/coding/git_merge.py",
+      "deliverable": "Detect merge conflicts cleanly, surface conflict markers, and never silently discard changes.",
+      "acceptance": "pytest tests/test_apex_074_git_merge.py detects and reports a real merge conflict cleanly."
+    },
+    {
+      "id": "APEX-075",
+      "epic": "Group 3 \u2014 Coding Intelligence",
+      "tier": "M",
+      "points": 335,
+      "title": "Pull-request & review patch packager",
+      "file": "apex/coding/pr_packager.py",
+      "deliverable": "Generate review-ready unified patch, change summary, and linked test evidence bundle.",
+      "acceptance": "pytest tests/test_apex_075_pr_packager.py produces a clean appliable patch and evidence report."
+    },
+    {
+      "id": "APEX-076",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Goal decomposition planner",
+      "file": "apex/planning/decomposer.py",
+      "deliverable": "Decompose a high-level user goal into concrete tasks with explicit observable acceptance criteria.",
+      "acceptance": "pytest tests/test_apex_076_decomposer.py produces structured tasks with non-empty acceptance criteria."
+    },
+    {
+      "id": "APEX-077",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "DAG dependency planner & cycle detector",
+      "file": "apex/planning/dag.py",
+      "deliverable": "Build directed acyclic task dependency graphs with topological sort and cycle rejection.",
+      "acceptance": "pytest tests/test_apex_077_dag.py detects cycles and returns valid parallelizable layers."
+    },
+    {
+      "id": "APEX-078",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Task effort & capability estimator",
+      "file": "apex/planning/estimator.py",
+      "deliverable": "Assign complexity, uncertainty, required capabilities, and explicitly labeled estimates.",
+      "acceptance": "pytest tests/test_apex_078_estimator.py labels all outputs as estimates with capability tags."
+    },
+    {
+      "id": "APEX-079",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Dynamic plan revision engine",
+      "file": "apex/planning/reviser.py",
+      "deliverable": "Revise remaining plan steps when execution discoveries invalidate assumptions while preserving completed history.",
+      "acceptance": "pytest tests/test_apex_079_reviser.py preserves completed tasks and versions revised plans."
+    },
+    {
+      "id": "APEX-080",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "High-impact plan approval gate",
+      "file": "apex/planning/approval_gate.py",
+      "deliverable": "Hold execution in WAITING state until user approves high-impact plans or edits.",
+      "acceptance": "pytest tests/test_apex_080_approval_gate.py blocks execution until explicit approval is recorded."
+    },
+    {
+      "id": "APEX-081",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Persistent SQLite task queue",
+      "file": "apex/planning/task_queue.py",
+      "deliverable": "WAL SQLite task queue storing ownership, status, priority, prerequisites, and timestamps.",
+      "acceptance": "pytest tests/test_apex_081_task_queue.py survives process restart with intact state."
+    },
+    {
+      "id": "APEX-082",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Capability-matched agent assignment",
+      "file": "apex/planning/assigner.py",
+      "deliverable": "Assign ready tasks only to available workers matching required tool/model capabilities.",
+      "acceptance": "pytest tests/test_apex_082_assigner.py rejects unsupported worker assignments."
+    },
+    {
+      "id": "APEX-083",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Parallel worker execution engine",
+      "file": "apex/planning/parallel_exec.py",
+      "deliverable": "Execute independent DAG tasks concurrently in isolated worker contexts.",
+      "acceptance": "pytest tests/test_apex_083_parallel_exec.py runs 3 independent tasks concurrently without state bleed."
+    },
+    {
+      "id": "APEX-084",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Verified dependency release engine",
+      "file": "apex/planning/dep_release.py",
+      "deliverable": "Unlock downstream tasks only after all prerequisites pass independent verification.",
+      "acceptance": "pytest tests/test_apex_084_dep_release.py keeps dependents locked when a prerequisite fails."
+    },
+    {
+      "id": "APEX-085",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Safe abandoned/failed task reassignment",
+      "file": "apex/planning/reassign.py",
+      "deliverable": "Reassign expired or failed tasks using monotonic claim epochs to prevent duplicate execution.",
+      "acceptance": "pytest tests/test_apex_085_reassign.py prevents stale workers from submitting after reassignment."
+    },
+    {
+      "id": "APEX-086",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Typed multi-agent message bus",
+      "file": "apex/planning/message_bus.py",
+      "deliverable": "Typed message passing between workers and orchestrator with sender, recipient, task_id, and timestamp.",
+      "acceptance": "pytest tests/test_apex_086_message_bus.py delivers and filters messages accurately."
+    },
+    {
+      "id": "APEX-087",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Artifact handoff registry",
+      "file": "apex/planning/artifacts.py",
+      "deliverable": "Transfer immutable references to patches, logs, screenshots, and test reports between agents.",
+      "acceptance": "pytest tests/test_apex_087_artifacts.py verifies receiving agent retrieves exact content hash."
+    },
+    {
+      "id": "APEX-088",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Scoped task context builder",
+      "file": "apex/planning/context_scope.py",
+      "deliverable": "Build task-scoped worker context without leaking unrelated private secrets or sibling task data.",
+      "acceptance": "pytest tests/test_apex_088_context_scope.py enforces strict context isolation."
+    },
+    {
+      "id": "APEX-089",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "File ownership & output conflict detector",
+      "file": "apex/planning/conflict_detect.py",
+      "deliverable": "Detect overlapping file edits and contradictory worker outputs before integration.",
+      "acceptance": "pytest tests/test_apex_089_conflict_detect.py surfaces overlapping file locks prior to merge."
+    },
+    {
+      "id": "APEX-090",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Persistent agent communication journal",
+      "file": "apex/planning/comm_history.py",
+      "deliverable": "Persist all handoffs, messages, and decisions in SQLite for full post-mortem replay.",
+      "acceptance": "pytest tests/test_apex_090_comm_history.py reconstructs full timeline of a multi-agent task."
+    },
+    {
+      "id": "APEX-091",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Planner specialist agent",
+      "file": "apex/planning/specialist_planner.py",
+      "deliverable": "Read-only planning specialist producing DAG plans with explicit acceptance tests.",
+      "acceptance": "pytest tests/test_apex_091_planner.py enforces read-only tool permissions and valid plan output."
+    },
+    {
+      "id": "APEX-092",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Coding specialist agent",
+      "file": "apex/planning/specialist_coder.py",
+      "deliverable": "Bounded coding specialist that reads repo, edits files, runs tests, and produces verified patches.",
+      "acceptance": "pytest tests/test_apex_092_coder.py fixes a real bug in a temp repo and passes tests."
+    },
+    {
+      "id": "APEX-093",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Research specialist agent",
+      "file": "apex/planning/specialist_researcher.py",
+      "deliverable": "Evidence-gathering specialist recording source provenance for every finding.",
+      "acceptance": "pytest tests/test_apex_093_researcher.py attaches verified file/URL provenance to every claim."
+    },
+    {
+      "id": "APEX-094",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "M",
+      "points": 330,
+      "title": "Independent reviewer specialist",
+      "file": "apex/planning/specialist_reviewer.py",
+      "deliverable": "Independent code & test reviewer inspecting diffs and reporting reproducible defects.",
+      "acceptance": "pytest tests/test_apex_094_reviewer.py catches a deliberately planted bug in a diff."
+    },
+    {
+      "id": "APEX-095",
+      "epic": "Group 4 \u2014 Autonomous Planning & Orchestration",
+      "tier": "L",
+      "points": 355,
+      "title": "Verification specialist & Wave 1 Hard Gate",
+      "file": "tests/test_apex_095_wave1_gate.py",
+      "deliverable": "Independent verification specialist + Day 7 Hard Gate: give APEX a real broken repository -> inspect -> patch -> build -> test -> verify.",
+      "acceptance": "pytest tests/test_apex_095_wave1_gate.py proves builder cannot self-approve and broken repo is genuinely fixed."
+    }
+  ]
+}

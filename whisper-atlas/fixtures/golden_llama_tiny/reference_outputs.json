@@ -1,0 +1,34 @@
+{
+  "prompt_ids": [
+    1,
+    12,
+    34,
+    56,
+    78
+  ],
+  "expected_greedy_next_8": [
+    14,
+    138,
+    156,
+    105,
+    249,
+    219,
+    235,
+    126
+  ],
+  "logits_shape": [
+    1,
+    5,
+    256
+  ],
+  "last_token_top5_ids": [
+    14,
+    162,
+    89,
+    153,
+    138
+  ],
+  "tensor_count": 21,
+  "model_f32_gguf_sha256": "ea52672d67fa262c79d6fb41b01f2975bf056d2d34c462c6768d86759bbd70e7",
+  "single_safetensors_sha256": "43e375dba66d8f104a89a6874c60f0e056915e4fcb1d5bf72b1f4976ec7a3f9f"
+}

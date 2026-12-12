@@ -1,0 +1,502 @@
+# Whisper ATLAS — Frenzy 2: ATLAS Native CUDA + Dual-3050 Offload + Batching + Web Dashboard
+
+Architecture: **Hybrid B + D** — Rust Native Core (`atlas_core` via `cargo` + `memmap2`) + Python Control Plane (`atlas`) + Pluggable GPU Backends (`torch-cuda` in Frenzy 1, PyTorch-free `native-cuda` in Frenzy 2).
+Every ticket is sized for **5–20 minutes** of real code + real executable test + sealed receipt. Zero stubs, zero duplicate model weights.
+- **Total Tickets**: **120** (`S=30`, `M=67`, `L=20`, `XL=3`)
+- **Total Agora Points (60/100/150/200 calibrated)**: **39,810 pts** *(avg 331.8 pts/ticket; ~25,876 pts on 60/80 scale)*
+
+
+## Epic 10 — Native Rust/CUDA Backend Foundation (`atlas_backend_cuda`, PyTorch-Free) (22 tickets)
+
+- **`ATLAS-183`** (`M` · `330 pts`) — **CUDA Driver/Runtime dynamic loader in Rust**
+  - File: `atlas_core/src/cuda/loader.rs`
+  - Deliverable: Dynamically load `nvcuda.dll` / `cublas64_12.dll` (already present with NVIDIA driver/cu126) without requiring compile-time nvcc.
+  - Acceptance: Enumerates real RTX 3050 devices from Rust.
+- **`ATLAS-184`** (`M` · `330 pts`) — **CUDA device enumeration & properties API**
+  - File: `atlas_core/src/cuda/device.rs`
+  - Deliverable: Query device name, total/free VRAM, compute capability, SM count, and PCI bus ID.
+  - Acceptance: Matches `nvidia-smi` for both RTX 3050s.
+- **`ATLAS-185`** (`M` · `330 pts`) — **CUDA context & stream RAII manager**
+  - File: `atlas_core/src/cuda/context.rs`
+  - Deliverable: Safe Rust wrappers for `CUcontext` and `CUstream` with deterministic Drop cleanup.
+  - Acceptance: Create/destroy 50 streams with zero driver errors.
+- **`ATLAS-186`** (`M` · `330 pts`) — **CUDA device buffer allocator & VRAM ledger**
+  - File: `atlas_core/src/cuda/buffer.rs`
+  - Deliverable: Allocate/free device memory with exact live byte tracking and OOM error mapping.
+  - Acceptance: Allocated VRAM returns to 0 on Drop.
+- **`ATLAS-187`** (`M` · `330 pts`) — **Host-to-Device & Device-to-Host async transfers**
+  - File: `atlas_core/src/cuda/transfer.rs`
+  - Deliverable: Transfer directly from `mmap` tensor slices to GPU device buffers.
+  - Acceptance: Round-trip H2D->D2H matches source bytes bit-for-bit.
+- **`ATLAS-188`** (`M` · `330 pts`) — **Pinned host staging buffer pool**
+  - File: `atlas_core/src/cuda/pinned.rs`
+  - Deliverable: Reusable page-locked staging buffers for fast H2D weight streaming.
+  - Acceptance: Zero leaks across 100 transfers.
+- **`ATLAS-189`** (`L` · `480 pts`) — **cuBLAS SGEMM / HGEMM native Rust wrapper**
+  - File: `atlas_core/src/cuda/cublas.rs`
+  - Deliverable: Execute real FP32 and FP16 matrix multiplications on RTX 3050 via cuBLAS.
+  - Acceptance: Matches CPU reference MatMul within atol=1e-4.
+- **`ATLAS-190`** (`L` · `480 pts`) — **PTX kernel loader & launcher in Rust**
+  - File: `atlas_core/src/cuda/ptx.rs`
+  - Deliverable: Load and launch PTX compute kernels via `cuModuleLoadData` + `cuLaunchKernel`.
+  - Acceptance: Vector-add PTX smoke kernel passes on RTX 3050.
+- **`ATLAS-191`** (`L` · `480 pts`) — **Native CUDA RMSNorm PTX kernel**
+  - File: `atlas_core/src/cuda/kernels/rmsnorm.rs`
+  - Deliverable: Execute RMSNorm on GPU matching CPU reference within 1e-5.
+  - Acceptance: Passes numerical comparison harness.
+- **`ATLAS-192`** (`L` · `480 pts`) — **Native CUDA RoPE PTX kernel**
+  - File: `atlas_core/src/cuda/kernels/rope.rs`
+  - Deliverable: Execute RoPE on GPU for arbitrary sequence positions.
+  - Acceptance: Matches CPU RoPE within 1e-5.
+- **`ATLAS-193`** (`L` · `480 pts`) — **Native CUDA SiLU + SwiGLU elementwise PTX kernel**
+  - File: `atlas_core/src/cuda/kernels/swiglu.rs`
+  - Deliverable: Fused `silu(gate) * up` on GPU.
+  - Acceptance: Matches CPU SwiGLU within 1e-5.
+- **`ATLAS-194`** (`L` · `480 pts`) — **Native CUDA Causal Softmax & GQA Attention kernel**
+  - File: `atlas_core/src/cuda/kernels/attention.rs`
+  - Deliverable: Execute scaled causal attention with GQA head mapping on GPU.
+  - Acceptance: Matches PyTorch SDPA on golden fixture within 1e-4.
+- **`ATLAS-195`** (`XL` · `600 pts`) — **Native CUDA Q8_0 dequant-matmul kernel**
+  - File: `atlas_core/src/cuda/kernels/q8_matmul.rs`
+  - Deliverable: Execute Q8_0 weights directly on RTX 3050 without creating F32 weight files.
+  - Acceptance: Matches dequantized reference within tolerance.
+- **`ATLAS-196`** (`XL` · `600 pts`) — **Native CUDA Q4_0 dequant-matmul kernel**
+  - File: `atlas_core/src/cuda/kernels/q4_matmul.rs`
+  - Deliverable: Execute 4-bit Q4_0 blocks directly on RTX 3050.
+  - Acceptance: Matches dequantized reference within tolerance.
+- **`ATLAS-197`** (`L` · `480 pts`) — **Native CUDA Transformer block assembly**
+  - File: `atlas_core/src/cuda/block.rs`
+  - Deliverable: Connect all native CUDA kernels into a full Llama/Qwen2 block.
+  - Acceptance: Matches golden block reference within 1e-4.
+- **`ATLAS-198`** (`L` · `480 pts`) — **Native CUDA KV Cache in device VRAM**
+  - File: `atlas_core/src/cuda/kv_cache.rs`
+  - Deliverable: Pre-allocated GPU KV cache with append & reset kernels.
+  - Acceptance: Cached decode matches uncached prefill.
+- **`ATLAS-199`** (`L` · `480 pts`) — **Full Native CUDA forward pass (PyTorch-free)**
+  - File: `atlas_core/src/cuda/model.rs`
+  - Deliverable: Run full golden model end-to-end on RTX 3050 using pure Rust+CUDA.
+  - Acceptance: Matches `expected_logits_f32.npy` within 1e-4.
+- **`ATLAS-200`** (`M` · `330 pts`) — **C-ABI FFI for `native-cuda` backend**
+  - File: `atlas_core/src/cuda/ffi.rs`
+  - Deliverable: Expose native CUDA backend to Python/CLI control plane.
+  - Acceptance: Loads and runs golden model via FFI.
+- **`ATLAS-201`** (`M` · `330 pts`) — **Python `NativeCudaBackend` plugin**
+  - File: `atlas/backends/native_cuda.py`
+  - Deliverable: Register `native-cuda` alongside `torch-cuda` and `cpu-native`.
+  - Acceptance: Passes shared `ExecutionBackend` compliance suite.
+- **`ATLAS-202`** (`S` · `210 pts`) — **GPU failure & OOM graceful fallback test**
+  - File: `tests/test_native_cuda_oom.py`
+  - Deliverable: Force oversized allocation and verify clean error / fallback without crash.
+  - Acceptance: Zero driver hang or false GPU claim.
+- **`ATLAS-203`** (`M` · `330 pts`) — **Parity test: `cpu-native` vs `torch-cuda` vs `native-cuda`**
+  - File: `tests/test_three_way_parity.py`
+  - Deliverable: Compare logits across all 3 backends on identical GGUF & Safetensors fixtures.
+  - Acceptance: All 3 agree within 1e-4.
+- **`ATLAS-204`** (`L` · `480 pts`) — **Epic 10 Native CUDA verification & profiling report**
+  - File: `tests/test_epic10_native_cuda.py`
+  - Deliverable: Confirm real GPU utilization via `nvidia-smi` / CUDA events and 0 VRAM leaks.
+  - Acceptance: All Epic 10 tests pass.
+
+## Epic 11 — Dual-RTX-3050 Multi-GPU Split & Partial Offloading (22 tickets)
+
+- **`ATLAS-205`** (`M` · `330 pts`) — **Multi-GPU topology & peer-access probe**
+  - File: `atlas/memory/topology.py`
+  - Deliverable: Detect GPU0/GPU1 free VRAM, PCIe link info, and reserve margins.
+  - Acceptance: Accurately probes both RTX 3050 cards.
+- **`ATLAS-206`** (`M` · `330 pts`) — **Per-layer memory footprint calculator**
+  - File: `atlas/memory/layer_cost.py`
+  - Deliverable: Compute exact weight + activation + KV bytes per transformer layer.
+  - Acceptance: Matches measured allocation within 5%.
+- **`ATLAS-207`** (`L` · `480 pts`) — **Greedy / LPT dual-GPU + CPU placement planner**
+  - File: `atlas/memory/placement.py`
+  - Deliverable: Assign layers across `cuda:0`, `cuda:1`, and `cpu` respecting per-device VRAM caps.
+  - Acceptance: Generates valid plans for CPU-only, single-GPU, dual-GPU, and hybrid offload.
+- **`ATLAS-208`** (`L` · `480 pts`) — **Native Rust cross-device activation transfer bridge**
+  - File: `atlas_core/src/cuda/p2p_bridge.rs`
+  - Deliverable: Copy hidden state between `cuda:0`, `cuda:1`, and host CPU seamlessly between layers.
+  - Acceptance: Cross-device layer execution matches single-device logits within 1e-4.
+- **`ATLAS-209`** (`L` · `480 pts`) — **Hybrid CPU+GPU partial offloading executor**
+  - File: `atlas_core/src/hybrid_exec.rs`
+  - Deliverable: Execute first K layers on GPU and remaining layers on CPU.
+  - Acceptance: Generates exact golden tokens with lower VRAM usage.
+- **`ATLAS-210`** (`M` · `330 pts`) — **Per-device memory diagnostics API**
+  - File: `atlas/memory/diagnostics.py`
+  - Deliverable: Report mmap virtual bytes vs CPU resident bytes vs GPU0/GPU1 allocated bytes vs KV cache bytes.
+  - Acceptance: Never conflates mmap virtual size with physical RAM.
+- **`ATLAS-211`** (`M` · `330 pts`) — **Dynamic memory-pressure admission controller**
+  - File: `atlas/memory/pressure.py`
+  - Deliverable: Reject, queue, or trigger idle-model eviction when request exceeds memory budget.
+  - Acceptance: Oversized context request fails safely before OOM.
+- **`ATLAS-212`** (`M` · `330 pts`) — **Shared read-only mmap weight deduplication across sessions**
+  - File: `atlas/memory/shared_weights.py`
+  - Deliverable: Allow N concurrent sessions on same model to share 1 weight mapping and 1 GPU weight copy.
+  - Acceptance: 5 sessions use 1x weight memory + 5x KV cache only.
+- **`ATLAS-213`** (`M` · `330 pts`) — **Profile-driven placement override (`--gpu-layers`, `--split`)**
+  - File: `atlas/profiles.py`
+  - Deliverable: Allow explicit user override of GPU layer count and split ratio.
+  - Acceptance: Override honored by placement planner.
+- **`ATLAS-214`** (`S` · `210 pts`) — **Dual-GPU split parity test**
+  - File: `tests/test_dual_gpu_parity.py`
+  - Deliverable: Split 2-layer golden model (L0 on cuda:0, L1 on cuda:1) and compare to single-GPU.
+  - Acceptance: Logits match within 1e-4.
+- **`ATLAS-215`** (`S` · `210 pts`) — **Partial CPU+GPU offload parity test**
+  - File: `tests/test_partial_offload.py`
+  - Deliverable: Run L0 on cuda:0 and L1 on CPU.
+  - Acceptance: Logits match within 1e-4.
+- **`ATLAS-216`** (`S` · `210 pts`) — **Memory pressure eviction integration test**
+  - File: `tests/test_pressure_eviction.py`
+  - Deliverable: Load Model A, apply tight budget, load Model B -> verify Model A cleanly evicted.
+  - Acceptance: Model A VRAM drops to 0 before Model B loads.
+- **`ATLAS-217`** (`M` · `330 pts`) — **KV-cache FP16/INT8 quantization option**
+  - File: `atlas/memory/kv_quant.py`
+  - Deliverable: Optional FP16/INT8 KV-cache compression to double effective context length on 8GB cards.
+  - Acceptance: Perplexity delta stays within documented threshold.
+- **`ATLAS-218`** (`S` · `210 pts`) — **KV-cache memory accounting audit**
+  - File: `tests/test_kv_accounting.py`
+  - Deliverable: Verify reported KV bytes match measured VRAM delta on session create/dispose.
+  - Acceptance: Delta returns to 0 after session close.
+- **`ATLAS-219`** (`M` · `330 pts`) — **Hot profile switch (e.g. CPU -> Dual-GPU) without re-registering**
+  - File: `tests/test_profile_hotswitch.py`
+  - Deliverable: Switch execution profile and verify clean reload.
+  - Acceptance: Zero duplicate files; new placement active.
+- **`ATLAS-220`** (`S` · `210 pts`) — **Zero-copy audit under multi-GPU offloading**
+  - File: `tests/test_offload_nocopy.py`
+  - Deliverable: Run NoCopyAuditor during dual-GPU split and partial offload.
+  - Acceptance: 0 weight files written to disk.
+- **`ATLAS-221`** (`M` · `330 pts`) — **Placement planner CLI preview (`atlas plan <model>`)**
+  - File: `atlas/cli/plan_cmd.py`
+  - Deliverable: Display visual layer-by-layer device map and VRAM bar before loading.
+  - Acceptance: Outputs JSON and Rich table.
+- **`ATLAS-222`** (`S` · `210 pts`) — **Unbalanced GPU free-VRAM test**
+  - File: `tests/test_unbalanced_vram.py`
+  - Deliverable: Simulate GPU0 busy (2GB free) and GPU1 idle (7GB free); verify planner routes more layers to GPU1.
+  - Acceptance: Planner adapts dynamically to live free VRAM.
+- **`ATLAS-223`** (`M` · `330 pts`) — **Automated model-unload leak stress test (50 cycles)**
+  - File: `tests/test_unload_stress.py`
+  - Deliverable: 50 load/infer/unload cycles on GPU+CPU.
+  - Acceptance: No monotonic RAM or VRAM growth.
+- **`ATLAS-224`** (`S` · `210 pts`) — **Swap/VRAM safety ceiling config**
+  - File: `atlas/config.py`
+  - Deliverable: Hard cap `max_vram_fraction` (default 0.85) so Windows desktop never freezes.
+  - Acceptance: Planner never allocates above configured ceiling.
+- **`ATLAS-225`** (`M` · `330 pts`) — **Multi-GPU throughput benchmark**
+  - File: `tests/bench_dual_gpu.py`
+  - Deliverable: Measure single-3050 vs dual-3050 vs partial offload tok/s.
+  - Acceptance: Publishes honest measured speeds.
+- **`ATLAS-226`** (`L` · `480 pts`) — **Epic 11 full Multi-GPU & Memory Efficiency suite**
+  - File: `tests/test_epic11_memory.py`
+  - Deliverable: All placement, offload, pressure, and cleanup tests pass.
+  - Acceptance: 100% pass.
+
+## Epic 12 — Continuous Batching, Concurrent Scheduler & Production Serving (24 tickets)
+
+- **`ATLAS-227`** (`M` · `330 pts`) — **Batch scheduling contract & admission rules**
+  - File: `atlas/batch/contract.py`
+  - Deliverable: Define batch slot states, max_batch_size, max_batch_tokens, and fairness policy.
+  - Acceptance: Pure unit tests verify admission and preemption logic.
+- **`ATLAS-228`** (`L` · `480 pts`) — **Batched prefill & padded/ragged decode step**
+  - File: `atlas/batch/executor.py`
+  - Deliverable: Execute multiple active sequences in a single batched forward pass.
+  - Acceptance: Batched outputs match single-request reference outputs.
+- **`ATLAS-229`** (`M` · `330 pts`) — **Dynamic continuous-batching iteration loop**
+  - File: `atlas/batch/loop.py`
+  - Deliverable: Insert newly arrived requests and retire finished sequences every decode step.
+  - Acceptance: Short request finishes without waiting for long request.
+- **`ATLAS-230`** (`M` · `330 pts`) — **Per-sequence KV-cache slot manager**
+  - File: `atlas/batch/kv_slots.py`
+  - Deliverable: Manage independent KV slots for each active batch member with immediate slot reclamation.
+  - Acceptance: Freed slot is immediately reusable by next queued request.
+- **`ATLAS-231`** (`M` · `330 pts`) — **Batch token-budget & VRAM limit guard**
+  - File: `atlas/batch/limits.py`
+  - Deliverable: Cap concurrent batch size dynamically based on free KV VRAM.
+  - Acceptance: Excess requests queue cleanly instead of OOMing.
+- **`ATLAS-232`** (`M` · `330 pts`) — **Mid-batch single-request cancellation**
+  - File: `atlas/batch/loop.py`
+  - Deliverable: Cancel slot `i` mid-batch without disturbing slots `j != i`.
+  - Acceptance: Sibling requests complete with exact reference tokens.
+- **`ATLAS-233`** (`M` · `330 pts`) — **Per-request streaming backpressure & disconnect detector**
+  - File: `atlas/api/streaming.py`
+  - Deliverable: Detect dropped SSE/NDJSON client sockets and immediately cancel generation.
+  - Acceptance: Dropped client frees slot within 1 decode step.
+- **`ATLAS-234`** (`M` · `330 pts`) — **Multi-model request router & queue partitioning**
+  - File: `atlas/batch/router.py`
+  - Deliverable: Route concurrent requests to their target model's batcher or trigger model switch.
+  - Acceptance: Requests for Model A and Model B never collide.
+- **`ATLAS-235`** (`S` · `210 pts`) — **Priority lanes (interactive vs background batch)**
+  - File: `atlas/batch/priority.py`
+  - Deliverable: Allow interactive chat requests to preempt low-priority batch jobs.
+  - Acceptance: Interactive TTFT stays low under background load.
+- **`ATLAS-236`** (`M` · `330 pts`) — **Structured JSON-schema / grammar constrained decoding**
+  - File: `atlas/sampling/grammar.py`
+  - Deliverable: Optional JSON-mode logit mask guaranteeing valid JSON output.
+  - Acceptance: Generated JSON parses cleanly on 100% of test runs.
+- **`ATLAS-237`** (`M` · `330 pts`) — **OpenAI tool/function-calling response parser**
+  - File: `atlas/api/tool_calls.py`
+  - Deliverable: Parse model tool-call blocks into standard OpenAI `tool_calls` JSON responses.
+  - Acceptance: Compatible with WhisperCLI and OpenAI SDKs.
+- **`ATLAS-238`** (`M` · `330 pts`) — **API rate limits & optional local API key auth**
+  - File: `atlas/api/auth.py`
+  - Deliverable: Optional bearer token for LAN mode; defaults to localhost-only safe binding.
+  - Acceptance: Unauthorized LAN request returns 401.
+- **`ATLAS-239`** (`M` · `330 pts`) — **Prometheus / JSON telemetry endpoint (`/api/telemetry`)**
+  - File: `atlas/api/telemetry.py`
+  - Deliverable: Expose live TTFT, tok/s, queue depth, batch utilization, and GPU VRAM.
+  - Acceptance: Metrics update dynamically during real inference.
+- **`ATLAS-240`** (`M` · `330 pts`) — **Live Server-Sent Events telemetry stream (`/api/telemetry/stream`)**
+  - File: `atlas/api/telemetry.py`
+  - Deliverable: Push 1Hz live metrics to the Web Dashboard.
+  - Acceptance: Dashboard receives live ticks without polling overhead.
+- **`ATLAS-241`** (`S` · `210 pts`) — **Batched vs unbatched numerical parity test**
+  - File: `tests/test_batch_parity.py`
+  - Deliverable: Verify batch size 4 produces identical greedy tokens to 4 sequential runs.
+  - Acceptance: 100% token identity.
+- **`ATLAS-242`** (`S` · `210 pts`) — **Continuous batching short-vs-long latency test**
+  - File: `tests/test_batch_fairness.py`
+  - Deliverable: Verify 8-token request finishes before 64-token request started earlier.
+  - Acceptance: Short request completes first.
+- **`ATLAS-243`** (`S` · `210 pts`) — **Client disconnect cancellation test**
+  - File: `tests/test_disconnect_cancel.py`
+  - Deliverable: Abort HTTP stream mid-generation and assert active_requests drops to 0.
+  - Acceptance: Slot freed cleanly.
+- **`ATLAS-244`** (`S` · `210 pts`) — **Concurrent 16-request stress test**
+  - File: `tests/test_batch_stress.py`
+  - Deliverable: Fire 16 concurrent HTTP requests against local server.
+  - Acceptance: All 16 succeed or queue cleanly with zero errors.
+- **`ATLAS-245`** (`M` · `330 pts`) — **Batching throughput benchmark (B=1 vs B=2 vs B=4 vs B=8)**
+  - File: `tests/bench_batching.py`
+  - Deliverable: Measure aggregate tok/s and p50/p95 latency across batch sizes.
+  - Acceptance: Reports honest improvements and any regressions.
+- **`ATLAS-246`** (`S` · `210 pts`) — **Ollama `/api/show` and `/api/ps` endpoints**
+  - File: `atlas/api/routes_ollama.py`
+  - Deliverable: Expose loaded-model status and metadata in Ollama format.
+  - Acceptance: Matches Ollama client expectations.
+- **`ATLAS-247`** (`S` · `210 pts`) — **OpenAI `usage` token counter accuracy**
+  - File: `atlas/api/routes_openai.py`
+  - Deliverable: Report exact `prompt_tokens`, `completion_tokens`, `total_tokens`.
+  - Acceptance: Counts match actual tokenizer lengths.
+- **`ATLAS-248`** (`S` · `210 pts`) — **Graceful server shutdown draining active requests**
+  - File: `atlas/api/server.py`
+  - Deliverable: On SIGINT/SIGTERM, stop accepting new work, finish/cancel active slots, and unload models.
+  - Acceptance: Zero orphaned threads or GPU allocations.
+- **`ATLAS-249`** (`S` · `210 pts`) — **Request ID tracing across HTTP -> Scheduler -> Backend**
+  - File: `atlas/api/tracing.py`
+  - Deliverable: Attach `X-Request-Id` header and log end-to-end lifecycle.
+  - Acceptance: Traceable in JSONL logs.
+- **`ATLAS-250`** (`L` · `480 pts`) — **Epic 12 full Batching & Production Serving suite**
+  - File: `tests/test_epic12_serving.py`
+  - Deliverable: All batching, cancellation, OpenAI/Ollama, and stress tests pass.
+  - Acceptance: 100% pass.
+
+## Epic 13 — WhisperAI Dark-Mode Local Web Dashboard (26 tickets)
+
+- **`ATLAS-251`** (`M` · `330 pts`) — **Dashboard shell & navigation (Black/Purple/Magenta theme)**
+  - File: `dashboard/index.html`
+  - Deliverable: Responsive SPA shell served at `http://127.0.0.1:11435/` with WhisperAI branding.
+  - Acceptance: Connects live to local ATLAS HTTP API.
+- **`ATLAS-252`** (`M` · `330 pts`) — **Live top status bar (Runtime state, GPU0/GPU1 VRAM, active requests)**
+  - File: `dashboard/js/topbar.js`
+  - Deliverable: Subscribe to `/api/telemetry/stream` SSE and update gauges at 1Hz.
+  - Acceptance: Values change visibly during real generation.
+- **`ATLAS-253`** (`M` · `330 pts`) — **Model Library grid & search/filter bar**
+  - File: `dashboard/js/library.js`
+  - Deliverable: Display registered models with format badge (GGUF/ST), arch, size, source status, and compatibility pill.
+  - Acceptance: Filters by format, arch, and availability.
+- **`ATLAS-254`** (`M` · `330 pts`) — **Directory Discovery & One-Click Zero-Copy Register modal**
+  - File: `dashboard/js/discover.js`
+  - Deliverable: Scan any folder path, inspect metadata without loading weights, and register selected models.
+  - Acceptance: Registers model with 0 bytes copied.
+- **`ATLAS-255`** (`M` · `330 pts`) — **Compatibility Inspector drawer**
+  - File: `dashboard/js/compat_drawer.js`
+  - Deliverable: Show 6-stage compatibility ladder and exact reasons if a model cannot run.
+  - Acceptance: Never displays an unsupported model as runnable.
+- **`ATLAS-256`** (`M` · `330 pts`) — **Metadata & Tensor Table viewer**
+  - File: `dashboard/js/tensor_viewer.js`
+  - Deliverable: Inspect every tensor's name, shape, dtype, byte size, and shard without loading model.
+  - Acceptance: Renders all tensors cleanly for GGUF and Safetensors.
+- **`ATLAS-257`** (`M` · `330 pts`) — **Execution Profile editor (Device, GPU layers, Context, Quant)**
+  - File: `dashboard/js/profiles.js`
+  - Deliverable: Create/edit multiple profiles per model and preview dual-3050 layer placement.
+  - Acceptance: Saves profiles cleanly to SQLite registry.
+- **`ATLAS-258`** (`L` · `480 pts`) — **Interactive Streaming Chat Playground**
+  - File: `dashboard/js/chat.js`
+  - Deliverable: Model switcher, system prompt, temperature/top-p/top-k/max-tokens sliders, live token streaming, and stop/cancel button.
+  - Acceptance: Generates real tokens from local ATLAS runtime.
+- **`ATLAS-259`** (`M` · `330 pts`) — **Markdown + syntax-highlighted code rendering in chat**
+  - File: `dashboard/js/markdown.js`
+  - Deliverable: Render headings, tables, and copyable code blocks cleanly.
+  - Acceptance: Handles streaming partial code fences without flicker.
+- **`ATLAS-260`** (`M` · `330 pts`) — **Live Performance & Telemetry charts (Tok/s, TTFT, VRAM, Queue)**
+  - File: `dashboard/js/perf.js`
+  - Deliverable: HTML5 Canvas rolling charts plotting real prefill/decode speed and GPU0/GPU1 VRAM.
+  - Acceptance: Charts visibly spike during real inference.
+- **`ATLAS-261`** (`M` · `330 pts`) — **Loaded Models & Lifecycle control panel**
+  - File: `dashboard/js/lifecycle.js`
+  - Deliverable: One-click Load, Unload, Evict Idle, and Switch Backend (`cpu-native`/`torch-cuda`/`native-cuda`).
+  - Acceptance: Unloading visibly drops VRAM gauge.
+- **`ATLAS-262`** (`M` · `330 pts`) — **Active Requests & Batch Queue live monitor**
+  - File: `dashboard/js/queue.js`
+  - Deliverable: View active/queued requests with one-click per-request Cancel button.
+  - Acceptance: Cancelling terminates only the target request.
+- **`ATLAS-263`** (`M` · `330 pts`) — **First-Run Onboarding wizard**
+  - File: `dashboard/js/onboarding.js`
+  - Deliverable: Guide first-time users to pick an existing model folder, detect GPUs, and run first inference.
+  - Acceptance: Zero weight duplication during onboarding.
+- **`ATLAS-264`** (`M` · `330 pts`) — **No-Copy Audit & Storage Savings widget**
+  - File: `dashboard/js/nocopy_widget.js`
+  - Deliverable: Display total registered model GB vs ATLAS disk usage (<50MB), proving zero weight duplication.
+  - Acceptance: Reads real disk stats from `/api/diagnostics`.
+- **`ATLAS-265`** (`M` · `330 pts`) — **API & Integration Snippet generator (OpenAI / Ollama / curl)**
+  - File: `dashboard/js/snippets.js`
+  - Deliverable: Auto-generate copy-ready curl, Python OpenAI SDK, and WhisperCLI commands for the selected model.
+  - Acceptance: Generated curl command executes real inference.
+- **`ATLAS-266`** (`M` · `330 pts`) — **Settings & safe hot-reload panel**
+  - File: `dashboard/js/settings.js`
+  - Deliverable: Edit reloadable settings live and clearly flag restart-required changes.
+  - Acceptance: Matches backend reload contract.
+- **`ATLAS-267`** (`S` · `210 pts`) — **Live log tail viewer (filtered by subsystem)**
+  - File: `dashboard/js/logs.js`
+  - Deliverable: Tail recent JSONL runtime logs inside the dashboard.
+  - Acceptance: Shows real events without page reload.
+- **`ATLAS-268`** (`S` · `210 pts`) — **Dark-mode responsive CSS & keyboard shortcuts**
+  - File: `dashboard/css/atlas.css`
+  - Deliverable: Polished `#050308` / `#9333ea` / `#ec4899` styling, Ctrl+K quick model switcher.
+  - Acceptance: Zero horizontal overflow at 1280px and 1920px.
+- **`ATLAS-269`** (`M` · `330 pts`) — **Static asset server & CSP security headers**
+  - File: `atlas/api/static.py`
+  - Deliverable: Serve dashboard files with strict CSP and localhost-only CORS.
+  - Acceptance: Blocks cross-origin abuse.
+- **`ATLAS-270`** (`S` · `210 pts`) — **Model unregister confirmation & source-safety notice**
+  - File: `dashboard/js/library.js`
+  - Deliverable: Explicitly confirm that unregistering never deletes original weight files.
+  - Acceptance: Unregister leaves source file intact.
+- **`ATLAS-271`** (`S` · `210 pts`) — **Conversation export (JSON/Markdown)**
+  - File: `dashboard/js/chat.js`
+  - Deliverable: Export chat history locally.
+  - Acceptance: Produces clean Markdown transcript.
+- **`ATLAS-272`** (`S` · `210 pts`) — **Error toast & honest offline banner**
+  - File: `dashboard/js/topbar.js`
+  - Deliverable: Clear error banners if backend stops or model fails preflight.
+  - Acceptance: No silent failures.
+- **`ATLAS-273`** (`M` · `330 pts`) — **Dashboard API contract tests**
+  - File: `tests/test_dashboard_api.py`
+  - Deliverable: Verify every dashboard endpoint returns valid JSON schemas.
+  - Acceptance: 100% endpoint coverage.
+- **`ATLAS-274`** (`M` · `330 pts`) — **Headless Edge browser smoke test for dashboard**
+  - File: `tests/test_dashboard_browser.py`
+  - Deliverable: Render live dashboard in headless Edge and verify zero console errors and visible model library.
+  - Acceptance: DOM contains registered golden model.
+- **`ATLAS-275`** (`S` · `210 pts`) — **Dashboard accessibility & contrast check**
+  - File: `tests/test_dashboard_a11y.py`
+  - Deliverable: Verify semantic landmarks, labels, and keyboard focus navigation.
+  - Acceptance: All checks pass.
+- **`ATLAS-276`** (`L` · `480 pts`) — **Epic 13 full Dashboard integration & visual verification**
+  - File: `tests/test_epic13_dashboard.py`
+  - Deliverable: End-to-end UI + SSE + chat + unload verification.
+  - Acceptance: All Epic 13 tests pass.
+
+## Epic 14 — Adversarial QA, Benchmarks vs llama.cpp/Ollama & Release Packaging (26 tickets)
+
+- **`ATLAS-277`** (`M` · `330 pts`) — **Adversarial GGUF fuzzer (corrupt headers, overflows, NaNs)**
+  - File: `tests/qa/test_fuzz_gguf.py`
+  - Deliverable: Generate 50 mutated GGUF inputs and assert zero crashes or panics.
+  - Acceptance: 100% graceful typed error handling.
+- **`ATLAS-278`** (`M` · `330 pts`) — **Adversarial Safetensors & shard fuzzer**
+  - File: `tests/qa/test_fuzz_safetensors.py`
+  - Deliverable: Test overlapping ranges, bad JSON, missing shards, symlink escapes.
+  - Acceptance: 100% graceful typed error handling.
+- **`ATLAS-279`** (`M` · `330 pts`) — **Live file-mutation & truncation resilience test**
+  - File: `tests/qa/test_source_mutation.py`
+  - Deliverable: Modify/delete registered model between runs and verify safe detection.
+  - Acceptance: Reports MISSING/CHANGED without executing stale mapping.
+- **`ATLAS-280`** (`M` · `330 pts`) — **API security & DoS audit**
+  - File: `tests/qa/test_api_security.py`
+  - Deliverable: Test oversized bodies, path traversal in register API, malformed SSE headers, localhost binding.
+  - Acceptance: All attack vectors blocked.
+- **`ATLAS-281`** (`M` · `330 pts`) — **Independent No-Copy Filesystem Monitor audit**
+  - File: `tests/qa/test_nocopy_independent.py`
+  - Deliverable: Monitor all writes across full lifecycle (discover, register, load, chat, switch, unload).
+  - Acceptance: Zero full-size duplicate or converted weight files written.
+- **`ATLAS-282`** (`M` · `330 pts`) — **Implementation Authenticity & Mutation Anti-Cheat audit**
+  - File: `tests/qa/test_authenticity.py`
+  - Deliverable: Run `mutation_anticheat.py` across ATLAS modules and verify zero hardcoded outputs or fake kernels.
+  - Acceptance: Audit verdict PASS across all modules.
+- **`ATLAS-283`** (`M` · `330 pts`) — **Numerical QA: Tensor & Transformer reference suite**
+  - File: `tests/qa/test_numerical_ops.py`
+  - Deliverable: Independent reference verification of MatMul, RMSNorm, RoPE, GQA, SwiGLU across CPU & both GPU backends.
+  - Acceptance: All deviations within documented tolerance.
+- **`ATLAS-284`** (`M` · `330 pts`) — **Numerical QA: Quantized Q8_0 & Q4_0 accuracy gate**
+  - File: `tests/qa/test_numerical_quant.py`
+  - Deliverable: Measure max/mean logit error and perplexity delta vs F32 baseline.
+  - Acceptance: Error stays within threshold.
+- **`ATLAS-285`** (`M` · `330 pts`) — **Reproducible Benchmark Harness**
+  - File: `benchmarks/harness.py`
+  - Deliverable: Record load_ms, ttft_ms, prefill_tps, decode_tps, peak_ram_mb, peak_vram_mb, hardware, and git SHA.
+  - Acceptance: Outputs structured JSON + Markdown table.
+- **`ATLAS-286`** (`L` · `480 pts`) — **Head-to-head Benchmark: ATLAS vs `llama.cpp`**
+  - File: `benchmarks/vs_llamacpp.py`
+  - Deliverable: Compare identical GGUF model, context, and hardware; publish wins AND losses honestly.
+  - Acceptance: Verified reproducible report.
+- **`ATLAS-287`** (`L` · `480 pts`) — **Head-to-head Benchmark: ATLAS vs `Ollama`**
+  - File: `benchmarks/vs_ollama.py`
+  - Deliverable: Compare startup, tok/s, VRAM, and **additional disk usage** (highlighting ATLAS's 0-copy advantage).
+  - Acceptance: Verified reproducible report.
+- **`ATLAS-288`** (`M` · `330 pts`) — **Ranked Bottleneck & Profiling Analysis**
+  - File: `reports/PERFORMANCE_ANALYSIS.md`
+  - Deliverable: Profile hot paths across CPU and CUDA backends and rank top 5 optimization opportunities.
+  - Acceptance: Every claim backed by measured profiler numbers.
+- **`ATLAS-289`** (`M` · `330 pts`) — **Clean-room acceptance test runner (27-step checklist)**
+  - File: `tests/qa/test_clean_room_27.py`
+  - Deliverable: Automate all 27 end-to-end acceptance steps from Section 6 of the ATLAS spec.
+  - Acceptance: All 27 steps pass in fresh temp environment.
+- **`ATLAS-290`** (`M` · `330 pts`) — **Automated Compatibility Matrix generator**
+  - File: `scripts/build_compat_matrix.py`
+  - Deliverable: Run tests across every claimed (format, arch, dtype, backend) cell and generate `COMPATIBILITY.md`.
+  - Acceptance: Zero unverified claims allowed.
+- **`ATLAS-291`** (`M` · `330 pts`) — **Windows installable release packager (zip + installer script)**
+  - File: `scripts/package_release.py`
+  - Deliverable: Bundle `atlas_core.dll`, Python package, dashboard assets, CLI launcher, and docs.
+  - Acceptance: Fresh directory install launches and runs inference.
+- **`ATLAS-292`** (`S` · `210 pts`) — **SHA-256 release checksum manifest**
+  - File: `scripts/package_release.py`
+  - Deliverable: Emit `SHA256SUMS.txt` for all release binaries and wheels.
+  - Acceptance: All checksums verify cleanly.
+- **`ATLAS-293`** (`M` · `330 pts`) — **Clean-room fresh-install verification**
+  - File: `tests/qa/test_release_package.py`
+  - Deliverable: Extract release bundle into fresh folder, register golden GGUF + ST, generate text, restart.
+  - Acceptance: Clean-room test passes 100%.
+- **`ATLAS-294`** (`S` · `210 pts`) — **Troubleshooting & FAQ guide**
+  - File: `docs/TROUBLESHOOTING.md`
+  - Deliverable: Document common GPU driver, VRAM, quantization, and firewall issues.
+  - Acceptance: Accurate and tested commands.
+- **`ATLAS-295`** (`S` · `210 pts`) — **Architecture & Plugin Developer Guide**
+  - File: `docs/PLUGIN_GUIDE.md`
+  - Deliverable: Document how to add a new model architecture or hardware backend plugin.
+  - Acceptance: Verified against `arch/qwen2.py` and `backends/native_cuda.py`.
+- **`ATLAS-296`** (`S` · `210 pts`) — **Security & Local-First Privacy model doc**
+  - File: `docs/SECURITY.md`
+  - Deliverable: Document localhost-only default, no-telemetry guarantee, and read-only weight mappings.
+  - Acceptance: Matches actual server defaults.
+- **`ATLAS-297`** (`S` · `210 pts`) — **Phase 2 Roadmap (MoE, Paged KV, LoRA, Vulkan, Multimodal)**
+  - File: `docs/PHASE_2_ROADMAP.md`
+  - Deliverable: Capture exact extension points ready for Frenzy 3.
+  - Acceptance: Maps cleanly to existing ABCs.
+- **`ATLAS-298`** (`M` · `330 pts`) — **Regression suite CI runner (`run_all_atlas_tests.py`)**
+  - File: `scripts/run_all_atlas_tests.py`
+  - Deliverable: Single command executing Rust `cargo test` + all Python/GPU/API/QA suites.
+  - Acceptance: Returns exit code 0 only when every suite passes.
+- **`ATLAS-299`** (`S` · `210 pts`) — **CLI & Dashboard demo walkthrough script**
+  - File: `scripts/demo_atlas.py`
+  - Deliverable: Reproducible end-to-end demo registering a model, chatting, and verifying zero copies.
+  - Acceptance: Runs cleanly without manual intervention.
+- **`ATLAS-300`** (`S` · `210 pts`) — **Known Limitations & Honest Caveats ledger**
+  - File: `reports/KNOWN_LIMITATIONS.md`
+  - Deliverable: Explicitly document every unsupported quant, arch, and backend.
+  - Acceptance: Zero exaggerated claims.
+- **`ATLAS-301`** (`M` · `330 pts`) — **Final Release Candidate adversarial sign-off**
+  - File: `tests/qa/test_rc_signoff.py`
+  - Deliverable: Verify zero release-blocking failures from Section 7 of spec.
+  - Acceptance: All 14 release-blocking checks pass.
+- **`ATLAS-302`** (`XL` · `600 pts`) — **Publish Whisper ATLAS Alpha Release Package & Report**
+  - File: `reports/ATLAS_ALPHA_RELEASE_REPORT.md`
+  - Deliverable: Assemble revision, binaries, test receipts, benchmarks, compatibility matrix, and security audit.
+  - Acceptance: Independently reproducible alpha release.

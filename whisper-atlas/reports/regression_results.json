@@ -1,0 +1,42 @@
+{
+  "schema": "atlas.regression/1",
+  "project_root": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_atlas",
+  "ok": false,
+  "suites": [
+    {
+      "gate": "cargo",
+      "status": "pass",
+      "ok": true,
+      "returncode": 0,
+      "passed": 264,
+      "failed": 0,
+      "reason": "ok",
+      "cmd": [
+        "C:\\Users\\Kelly\\.cargo\\bin\\cargo.EXE",
+        "test",
+        "--manifest-path",
+        "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_atlas\\Cargo.toml",
+        "--color",
+        "never"
+      ],
+      "output_tail": "d`\n\nwarning: `GetProcAddress` redeclared with a different signature\n  --> atlas_core\\src\\cuda\\p2p_bridge.rs:16:5\n   |\n16 |     fn GetProcAddress(hModule: HModule, lpProcName: *const c_char) -> *const c_void;\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this signature doesn't match the previous declaration\n   |\n  ::: atlas_core\\src\\cuda\\context.rs:48:9\n   |\n48 |         fn GetProcAddress(hModule: HMODULE, lpProcName: *const c_char) -> *mut c_void;\n   |         ------------------------------------------------------------------------------ `GetProcAddress` previously declared here\n   |\n   = note: expected `unsafe extern \"system\" fn(*mut std::ffi::c_void, *const i8) -> *mut std::ffi::c_void`\n              found `unsafe extern \"system\" fn(*mut std::ffi::c_void, *const i8) -> *const std::ffi::c_void`\n\nwarning: `atlas_core` (lib test) generated 5 warnings (1 duplicate)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running unittests src\\lib.rs (target\\debug\\build\\atlas_core/8fe5d9a05d74c994\\out\\atlas_core-8fe5d9a05d74c994.exe)\n     Running tests\\gguf_corrupt.rs (target\\debug\\build\\atlas_core/87a96481e912bd77\\out\\gguf_corrupt-87a96481e912bd77.exe)\n     Running tests\\gguf_lifetime.rs (target\\debug\\build\\atlas_core/051f1660c4e56d06\\out\\gguf_lifetime-051f1660c4e56d06.exe)\n     Running tests\\st_corrupt.rs (target\\debug\\build\\atlas_core/b0cc1a909fe88fb2\\out\\st_corrupt-b0cc1a909fe88fb2.exe)\n   Doc-tests atlas_core\n"
+    },
+    {
+      "gate": "python",
+      "ok": false,
+      "command": [
+        "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "pytest",
+        "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_atlas\\tests",
+        "-q",
+        "--color=no",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=C:\\Users\\Kelly\\AppData\\Local\\Temp\\atlas-junit-0yu8krrj\\results.xml"
+      ],
+      "reason": "Command '['C:\\\\Users\\\\Kelly\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\python.exe', '-m', 'pytest', 'C:\\\\Users\\\\Kelly\\\\Desktop\\\\Projects\\\\whisper_atlas\\\\tests', '-q', '--color=no', '-p', 'no:cacheprovider', '--junitxml=C:\\\\Users\\\\Kelly\\\\AppData\\\\Local\\\\Temp\\\\atlas-junit-0yu8krrj\\\\results.xml']' timed out after 300 seconds",
+      "output_tail": "...........................................................C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+    }
+  ]
+}

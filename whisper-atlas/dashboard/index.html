@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhisperAI ATLAS — Local Runtime Dashboard</title>
+  <style>
+    :root {
+      --bg-base: #07070d;
+      --bg-panel: #11111d;
+      --bg-elevated: #1a182b;
+      --border: #2a2444;
+      --purple: #8b5cf6;
+      --magenta: #ec4899;
+      --text-primary: #f4f4f8;
+      --text-muted: #a1a1b5;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1b1130 0%, var(--bg-base) 55%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+      background: rgba(17, 17, 29, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.02em; }
+    .brand-badge {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--purple), var(--magenta));
+      display: grid; place-items: center; font-size: 0.9rem;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.35rem 0.75rem; border-radius: 999px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      font-size: 0.85rem; color: var(--text-muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .dot.online { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .layout { display: flex; flex: 1; min-height: 0; }
+    nav {
+      width: 220px; background: var(--bg-panel); border-right: 1px solid var(--border);
+      padding: 1rem 0.75rem; display: flex; flex-direction: column; gap: 0.35rem;
+    }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      padding: 0.65rem 0.85rem; border-radius: 8px; text-align: left; cursor: pointer;
+      font-size: 0.92rem; transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(236, 72, 153, 0.16));
+      border-color: var(--purple); color: var(--text-primary); font-weight: 600;
+    }
+    main { flex: 1; padding: 1.5rem; overflow-y: auto; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem;
+    }
+    .card h2 {
+      font-size: 1.05rem; margin-bottom: 0.75rem;
+      background: linear-gradient(90deg, var(--purple), var(--magenta));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .stat-val { font-size: 1.45rem; font-weight: 700; margin-top: 0.25rem; }
+    .muted { color: var(--text-muted); font-size: 0.85rem; }
+    .row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+    input, select, textarea {
+      background: var(--bg-elevated); color: var(--text-primary);
+      border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.75rem;
+      font-size: 0.9rem; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--purple); }
+    .btn {
+      background: linear-gradient(90deg, var(--purple), var(--magenta));
+      color: #fff; border: none; border-radius: 8px; padding: 0.55rem 1rem;
+      font-weight: 600; cursor: pointer; font-size: 0.88rem;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sec {
+      background: var(--bg-elevated); color: var(--text-primary);
+      border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.85rem;
+      cursor: pointer; font-size: 0.84rem;
+    }
+    .btn-sec:hover { border-color: var(--purple); }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 0.6rem; }
+    th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-weight: 600; }
+    .badge {
+      display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; background: var(--bg-elevated); border: 1px solid var(--border);
+    }
+    .badge.ok { color: #86efac; border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); }
+    .badge.warn { color: #fde68a; border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.12); }
+    .bar-bg { width: 100%; height: 10px; background: var(--bg-elevated); border-radius: 999px; overflow: hidden; margin-top: 0.45rem; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--magenta)); transition: width 0.3s; }
+    #chat-box {
+      height: 380px; overflow-y: auto; background: #0a0a14;
+      border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 0.75rem;
+    }
+    .msg { padding: 0.75rem 0.95rem; border-radius: 10px; max-width: 85%; white-space: pre-wrap; line-height: 1.45; }
+    .msg.user { align-self: flex-end; background: linear-gradient(135deg, rgba(139,92,246,0.35), rgba(236,72,153,0.28)); border: 1px solid var(--purple); }
+    .msg.assistant { align-self: flex-start; background: var(--bg-elevated); border: 1px solid var(--border); }
+    .log-line { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; padding: 0.25rem 0; border-bottom: 1px solid rgba(42,36,68,0.45); color: #d4d4e6; }
+    pre.inspect-out {
+      background: #0a0a14; border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.85rem; margin-top: 0.75rem; font-size: 0.8rem; max-height: 260px; overflow: auto;
+    }
+    @media (max-width: 720px) {
+      .layout { flex-direction: column; }
+      nav { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">W</div>
+      <span>WhisperAI ATLAS</span>
+    </div>
+    <div class="status-pill">
+      <span id="api-dot" class="dot"></span>
+      <span id="api-status">Connecting to 127.0.0.1:11435...</span>
+    </div>
+  </header>
+  <div class="layout">
+    <nav aria-label="Primary">
+      <button class="nav-btn active" data-view="overview">Overview</button>
+      <button class="nav-btn" data-view="models">Models</button>
+      <button class="nav-btn" data-view="gpu">GPU &amp; VRAM</button>
+      <button class="nav-btn" data-view="chat">Live Chat</button>
+      <button class="nav-btn" data-view="batch">Logs &amp; Metrics</button>
+    </nav>
+    <main id="app-main">
+      <!-- OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="card">
+          <h2>Runtime Overview</h2>
+          <div class="grid">
+            <div><div class="muted">API Endpoint</div><div class="stat-val" id="endpoint-label">127.0.0.1:11435</div></div>
+            <div><div class="muted">Registered Models</div><div class="stat-val" id="model-count">—</div></div>
+            <div><div class="muted">Backend</div><div class="stat-val" id="backend-label">detecting...</div></div>
+            <div><div class="muted">Last Speed</div><div class="stat-val" id="tps-label">0.0 tok/s</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Zero-Copy Direct Execution Guarantee</h2>
+          <p class="muted" style="line-height:1.5">
+            Whisper ATLAS references your existing GGUF and Safetensors files in place via read-only memory mapping.
+            Registering, loading, switching, or unregistering a model never duplicates or converts weight files on disk.
+          </p>
+        </div>
+      </section>
+
+      <!-- MODELS -->
+      <section class="view" id="view-models">
+        <div class="card">
+          <h2>Register Existing Model (Zero-Copy)</h2>
+          <div class="row">
+            <input id="reg-path" style="flex:2;min-width:260px" placeholder="Full path to .gguf file or Safetensors folder" />
+            <input id="reg-alias" style="flex:1;min-width:160px" placeholder="Alias (e.g. qwen2.5-0.5b)" />
+            <button class="btn" id="btn-register">Register</button>
+          </div>
+          <div id="reg-msg" class="muted" style="margin-top:0.5rem"></div>
+        </div>
+        <div class="card">
+          <h2>Discover Models on Disk</h2>
+          <div class="row">
+            <input id="disc-path" style="flex:2;min-width:260px" placeholder="Directory containing .gguf or Safetensors models" />
+            <button class="btn-sec" id="btn-discover">Scan Directory</button>
+            <button class="btn" id="btn-discover-auto">Auto-Scan Ollama / LM Studio / HF</button>
+          </div>
+          <div id="disc-results" style="margin-top:0.6rem"></div>
+        </div>
+        <div class="card">
+          <h2>Registered Model Library</h2>
+          <table>
+            <thead><tr><th>Alias</th><th>Format</th><th>Size</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="models-tbody"><tr><td colspan="5" class="muted">Loading...</td></tr></tbody>
+          </table>
+          <pre id="inspect-box" class="inspect-out" style="display:none"></pre>
+        </div>
+      </section>
+
+      <!-- GPU & VRAM -->
+      <section class="view" id="view-gpu">
+        <div class="card">
+          <h2>Detected Hardware &amp; Live VRAM</h2>
+          <div id="gpu-cards" class="grid"></div>
+        </div>
+      </section>
+
+      <!-- LIVE CHAT -->
+      <section class="view" id="view-chat">
+        <div class="card">
+          <h2>Live Streaming Inference Chat</h2>
+          <div class="row" style="margin-bottom:0.75rem">
+            <label class="muted">Model:</label>
+            <select id="chat-model" style="min-width:220px"></select>
+            <label class="muted">Temp:</label>
+            <input id="chat-temp" type="number" step="0.1" min="0" max="2" value="0.7" style="width:76px" />
+            <label class="muted">Max Tokens:</label>
+            <input id="chat-max" type="number" min="16" max="4096" value="1024" style="width:90px" />
+            <button class="btn-sec" id="btn-clear-chat">Clear</button>
+          </div>
+          <div id="chat-box"></div>
+          <div class="row">
+            <input id="chat-input" style="flex:1" placeholder="Type a message and press Enter..." />
+            <button class="btn" id="btn-send">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGS & METRICS -->
+      <section class="view" id="view-batch">
+        <div class="card">
+          <h2>Live Runtime Logs</h2>
+          <div id="runtime-logs" style="max-height:420px;overflow-y:auto"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = window.location.origin.startsWith("http")
+      ? window.location.origin
+      : "http://127.0.0.1:11435";
+    document.getElementById("endpoint-label").textContent = API_BASE.replace(/^https?:\/\//, "");
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const view = btn.dataset.view;
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        const target = document.getElementById(`view-${view}`);
+        if (target) target.classList.add("active");
+        refreshAll();
+      });
+    });
+
+    function fmtBytes(b) {
+      if (!b) return "0 B";
+      const units = ["B", "KB", "MB", "GB", "TB"];
+      let i = 0, n = b;
+      while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
+      return `${n.toFixed(i >= 2 ? 1 : 0)} ${units[i]}`;
+    }
+
+    async function refreshHealth() {
+      const dot = document.getElementById("api-dot");
+      const status = document.getElementById("api-status");
+      try {
+        const res = await fetch(`${API_BASE}/health`);
+        if (res.ok) {
+          dot.classList.add("online");
+          status.textContent = "ATLAS API Online";
+        } else {
+          dot.classList.remove("online");
+          status.textContent = `ATLAS API (${res.status})`;
+        }
+      } catch {
+        dot.classList.remove("online");
+        status.textContent = "ATLAS API Offline";
+      }
+    }
+
+    async function refreshHardware() {
+      try {
+        const res = await fetch(`${API_BASE}/v1/atlas/hardware`);
+        if (!res.ok) return;
+        const hw = await res.json();
+        document.getElementById("backend-label").textContent = hw.selected_backend || "cpu-native";
+        document.getElementById("tps-label").textContent = `${(hw.last_tokens_per_sec || 0).toFixed(1)} tok/s`;
+        const box = document.getElementById("gpu-cards");
+        if (!hw.gpus || !hw.gpus.length) {
+          box.innerHTML = `<div class="muted">No CUDA GPU detected — running on CPU (${hw.cpu_count} threads).</div>`;
+          return;
+        }
+        box.innerHTML = hw.gpus.map((g) => {
+          const pct = Math.min(100, Math.round((g.used_vram_mb / Math.max(1, g.total_vram_mb)) * 100));
+          return `
+            <div class="card" style="margin:0">
+              <div class="muted">${g.device} · ${g.bf16_supported ? "BF16" : "FP16"}</div>
+              <div style="font-weight:700;margin:0.25rem 0">${g.name}</div>
+              <div class="muted">${g.used_vram_mb} / ${g.total_vram_mb} MB used (ATLAS: ${g.atlas_allocated_mb} MB)</div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>`;
+        }).join("");
+      } catch {}
+    }
+
+    async function refreshModels() {
+      try {
+        const res = await fetch(`${API_BASE}/v1/atlas/models`);
+        if (!res.ok) return;
+        const { models } = await res.json();
+        document.getElementById("model-count").textContent = String(models.length);
+
+        const sel = document.getElementById("chat-model");
+        const prev = sel.value;
+        sel.innerHTML = models.length
+          ? models.map((m) => `<option value="${m.alias}">${m.alias} (${m.loaded ? m.device : "unloaded"})</option>`).join("")
+          : `<option value="">No models registered</option>`;
+        if (prev && models.some((m) => m.alias === prev)) sel.value = prev;
+
+        const tbody = document.getElementById("models-tbody");
+        if (!models.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="muted">No models registered yet. Register a path above or scan a folder.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = models.map((m) => `
+          <tr>
+            <td><strong>${m.alias}</strong><div class="muted" style="font-size:0.76rem">${m.path}</div></td>
+            <td><span class="badge">${m.format}</span></td>
+            <td>${fmtBytes(m.size_bytes)}</td>
+            <td>${m.loaded
+              ? `<span class="badge ok">LOADED (${m.device}, ${m.dtype}, ${m.vram_mb} MB)</span>`
+              : `<span class="badge warn">UNLOADED</span>`}</td>
+            <td class="row">
+              ${m.loaded
+                ? `<button class="btn-sec" onclick="unloadModel('${m.alias}')">Unload</button>`
+                : `<button class="btn" onclick="loadModel('${m.alias}')">Load GPU</button>`}
+              <button class="btn-sec" onclick="inspectModel('${m.alias}')">Inspect</button>
+              <button class="btn-sec" onclick="planModel('${m.alias}')">Plan</button>
+              <button class="btn-sec btn-danger" onclick="unregisterModel('${m.alias}')">Unregister</button>
+            </td>
+          </tr>`).join("");
+      } catch {}
+    }
+
+    async function refreshLogs() {
+      try {
+        const res = await fetch(`${API_BASE}/v1/atlas/logs`);
+        if (!res.ok) return;
+        const { logs } = await res.json();
+        const box = document.getElementById("runtime-logs");
+        box.innerHTML = logs.slice().reverse().map((l) =>
+          `<div class="log-line">[${l.ts}] <strong>${l.level}</strong> (${l.component}): ${l.message}</div>`
+        ).join("") || `<div class="muted">No log events yet.</div>`;
+      } catch {}
+    }
+
+    async function loadModel(alias) {
+      const msg = document.getElementById("reg-msg");
+      msg.textContent = `Loading ${alias} onto GPU...`;
+      const res = await fetch(`${API_BASE}/v1/atlas/models/${encodeURIComponent(alias)}/load`, { method: "POST", headers: {"Content-Type":"application/json"}, body: "{}" });
+      const data = await res.json();
+      msg.textContent = res.ok ? `Loaded ${alias} in ${data.load_seconds}s (${data.dtype}, ${data.vram_mb} MB VRAM)` : `Error: ${data.error}`;
+      refreshAll();
+    }
+
+    async function unloadModel(alias) {
+      await fetch(`${API_BASE}/v1/atlas/models/${encodeURIComponent(alias)}/unload`, { method: "POST", headers: {"Content-Type":"application/json"}, body: "{}" });
+      refreshAll();
+    }
+
+    async function unregisterModel(alias) {
+      await fetch(`${API_BASE}/v1/atlas/models/${encodeURIComponent(alias)}`, { method: "DELETE" });
+      refreshAll();
+    }
+
+    async function inspectModel(alias) {
+      const box = document.getElementById("inspect-box");
+      box.style.display = "block";
+      box.textContent = "Inspecting headers (zero weight loading)...";
+      const res = await fetch(`${API_BASE}/v1/atlas/models/${encodeURIComponent(alias)}/inspect`);
+      box.textContent = JSON.stringify(await res.json(), null, 2);
+    }
+
+    async function planModel(alias) {
+      const box = document.getElementById("inspect-box");
+      box.style.display = "block";
+      box.textContent = "Computing 2xGPU + CPU placement plan & Phase 2 compatibility...";
+      const [pRes, cRes] = await Promise.all([
+        fetch(`${API_BASE}/v1/atlas/models/${encodeURIComponent(alias)}/plan`),
+        fetch(`${API_BASE}/v1/atlas/models/${encodeURIComponent(alias)}/compat`),
+      ]);
+      box.textContent = JSON.stringify({ plan: await pRes.json(), compat: await cRes.json() }, null, 2);
+    }
+
+    window.loadModel = loadModel;
+    window.unloadModel = unloadModel;
+    window.unregisterModel = unregisterModel;
+    window.inspectModel = inspectModel;
+    window.planModel = planModel;
+
+    document.getElementById("btn-register").addEventListener("click", async () => {
+      const path = document.getElementById("reg-path").value.trim().replace(/^["']|["']$/g, "");
+      const alias = document.getElementById("reg-alias").value.trim();
+      const msg = document.getElementById("reg-msg");
+      if (!path) { msg.textContent = "Enter a model path first."; return; }
+      msg.textContent = "Registering...";
+      try {
+        const res = await fetch(`${API_BASE}/v1/atlas/register`, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({ path, alias: alias || undefined }),
+        });
+        const data = await res.json();
+        msg.textContent = res.ok ? `Registered ${data.alias} (zero-copy reference)` : `Error: ${data.error}`;
+      } catch (e) {
+        msg.textContent = `Error: ${e.message}`;
+      }
+      refreshAll();
+    });
+
+    function renderDiscovered(items) {
+      const box = document.getElementById("disc-results");
+      box.innerHTML = "";
+      if (!items.length) {
+        box.innerHTML = `<div class="muted">No GGUF or Safetensors models found.</div>`;
+        return;
+      }
+      items.forEach((m) => {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.style.cssText = "justify-content:space-between;padding:0.45rem 0;border-bottom:1px solid var(--border)";
+        const info = document.createElement("div");
+        const srcBadge = m.source ? `<span class="badge ok">${m.source}</span> ` : "";
+        info.innerHTML = `${srcBadge}<span class="badge"></span> <strong></strong> <span class="muted"></span>`;
+        info.querySelectorAll(".badge")[m.source ? 1 : 0].textContent = m.format;
+        info.querySelector("strong").textContent = fmtBytes(m.size_bytes);
+        info.querySelector(".muted").textContent = m.alias ? `${m.alias} (${m.path})` : m.path;
+        const btn = document.createElement("button");
+        btn.className = "btn-sec";
+        btn.textContent = "Register";
+        btn.addEventListener("click", () => quickRegister(m.path, btn, m.alias));
+        row.appendChild(info);
+        row.appendChild(btn);
+        box.appendChild(row);
+      });
+    }
+
+    document.getElementById("btn-discover").addEventListener("click", async () => {
+      const p = document.getElementById("disc-path").value.trim().replace(/^["']|["']$/g, "");
+      const box = document.getElementById("disc-results");
+      if (!p) { box.innerHTML = `<div class="muted">Enter a folder path or click Auto-Scan.</div>`; return; }
+      box.innerHTML = `<div class="muted">Scanning ${p}...</div>`;
+      const res = await fetch(`${API_BASE}/v1/atlas/discover`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ paths: [p], max_depth: 3 }),
+      });
+      const data = await res.json();
+      if (!res.ok) { box.innerHTML = `<div class="muted">Error: ${data.error}</div>`; return; }
+      renderDiscovered(data.discovered || []);
+    });
+
+    document.getElementById("btn-discover-auto").addEventListener("click", async () => {
+      const box = document.getElementById("disc-results");
+      box.innerHTML = `<div class="muted">Scanning Ollama, LM Studio, HuggingFace Hub &amp; local model folders...</div>`;
+      const res = await fetch(`${API_BASE}/v1/atlas/discover/auto`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ max_depth: 4 }),
+      });
+      const data = await res.json();
+      if (!res.ok) { box.innerHTML = `<div class="muted">Error: ${data.error}</div>`; return; }
+      renderDiscovered(data.discovered || []);
+    });
+
+    (async () => {
+      try {
+        const res = await fetch(`${API_BASE}/v1/atlas/discover/defaults`);
+        if (res.ok) {
+          const { roots } = await res.json();
+          const local = (roots || []).find((r) => r.source === "local") || (roots || [])[0];
+          if (local && !document.getElementById("disc-path").value) {
+            document.getElementById("disc-path").value = local.path;
+          }
+        }
+      } catch {}
+    })();
+
+    window.quickRegister = async (path, btn, preferredAlias) => {
+      const name = preferredAlias || path.split(/[\\/]/).pop().replace(/\.(gguf|safetensors)$/i, "");
+      const msg = document.getElementById("reg-msg");
+      if (btn) { btn.disabled = true; btn.textContent = "Registering..."; }
+      try {
+        const res = await fetch(`${API_BASE}/v1/atlas/register`, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({ path, alias: name }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          if (btn) { btn.textContent = "Registered ✓"; }
+          msg.textContent = `Registered ${data.alias} (zero-copy reference)`;
+        } else {
+          if (btn) { btn.disabled = false; btn.textContent = "Register"; }
+          msg.textContent = `Register note (${name}): ${data.error}`;
+        }
+      } catch (e) {
+        if (btn) { btn.disabled = false; btn.textContent = "Register"; }
+        msg.textContent = `Error: ${e.message}`;
+      }
+      refreshAll();
+    };
+
+    // Live Streaming Chat
+    const chatHistory = [];
+    const chatBox = document.getElementById("chat-box");
+    function appendBubble(role, text) {
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
+    }
+
+    document.getElementById("btn-clear-chat").addEventListener("click", () => {
+      chatHistory.length = 0;
+      chatBox.innerHTML = "";
+    });
+
+    async function sendChat() {
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      const model = document.getElementById("chat-model").value;
+      if (!text || !model) return;
+      input.value = "";
+      chatHistory.push({ role: "user", content: text });
+      appendBubble("user", text);
+      const botDiv = appendBubble("assistant", "...");
+      const btn = document.getElementById("btn-send");
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${API_BASE}/v1/chat/completions`, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+            model,
+            messages: chatHistory,
+            stream: true,
+            temperature: parseFloat(document.getElementById("chat-temp").value || "0.7"),
+            max_tokens: parseInt(document.getElementById("chat-max").value || "256", 10),
+          }),
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          botDiv.textContent = `Error: ${err.error?.message || JSON.stringify(err)}`;
+          return;
+        }
+        botDiv.textContent = "";
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = "";
+        let full = "";
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const lines = buf.split("\n");
+          buf = lines.pop() || "";
+          for (const line of lines) {
+            if (!line.startsWith("data: ")) continue;
+            const payload = line.slice(6).trim();
+            if (payload === "[DONE]") continue;
+            try {
+              const evt = JSON.parse(payload);
+              const delta = evt.choices?.[0]?.delta?.content || "";
+              if (delta) {
+                full += delta;
+                botDiv.textContent = full;
+                chatBox.scrollTop = chatBox.scrollHeight;
+              }
+            } catch {}
+          }
+        }
+        chatHistory.push({ role: "assistant", content: full });
+      } catch (e) {
+        botDiv.textContent = `Error: ${e.message}`;
+      } finally {
+        btn.disabled = false;
+        refreshHardware();
+        refreshLogs();
+      }
+    }
+
+    document.getElementById("btn-send").addEventListener("click", sendChat);
+    document.getElementById("chat-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
+    });
+
+    function refreshAll() {
+      refreshHealth();
+      refreshModels();
+      refreshHardware();
+      refreshLogs();
+    }
+    refreshAll();
+    setInterval(refreshAll, 5000);
+  </script>
+</body>
+</html>

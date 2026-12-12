@@ -1,0 +1,808 @@
+{
+  "project": "Whisper APEX Frenzy 2 (Wave 2: Durable Resume, Memory/RAG, Eval, IDE UI & Release QA)",
+  "ticket_count": 80,
+  "total_points": 26499,
+  "id_range": "APEX-096..APEX-175",
+  "tickets": [
+    {
+      "id": "APEX-096",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Durable execution journal",
+      "file": "apex/runtime/journal.py",
+      "deliverable": "Implement Durable execution journal at apex/runtime/journal.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Durable execution journal with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-097",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Checkpoint resume engine",
+      "file": "apex/runtime/resume.py",
+      "deliverable": "Implement Checkpoint resume engine at apex/runtime/resume.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Checkpoint resume engine with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-098",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Time/token/tool-call resource budgeting",
+      "file": "apex/runtime/budgets.py",
+      "deliverable": "Implement Time/token/tool-call resource budgeting at apex/runtime/budgets.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Time/token/tool-call resource budgeting with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-099",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Stalled-task & loop detector",
+      "file": "apex/runtime/stall_detect.py",
+      "deliverable": "Implement Stalled-task & loop detector at apex/runtime/stall_detect.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Stalled-task & loop detector with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-100",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Task recovery control interface",
+      "file": "apex/runtime/recovery_api.py",
+      "deliverable": "Implement Task recovery control interface at apex/runtime/recovery_api.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Task recovery control interface with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-101",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Conversation SQLite persistence",
+      "file": "apex/memory/conversations.py",
+      "deliverable": "Implement Conversation SQLite persistence at apex/memory/conversations.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Conversation SQLite persistence with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-102",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Token-budgeted context assembly",
+      "file": "apex/memory/context_assembler.py",
+      "deliverable": "Implement Token-budgeted context assembly at apex/memory/context_assembler.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Token-budgeted context assembly with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-103",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Task-preserving conversation summarization",
+      "file": "apex/memory/summarizer.py",
+      "deliverable": "Implement Task-preserving conversation summarization at apex/memory/summarizer.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Task-preserving conversation summarization with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-104",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Conversation memory retrieval",
+      "file": "apex/memory/conv_retrieval.py",
+      "deliverable": "Implement Conversation memory retrieval at apex/memory/conv_retrieval.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Conversation memory retrieval with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-105",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Memory deletion & index purge",
+      "file": "apex/memory/deletion.py",
+      "deliverable": "Implement Memory deletion & index purge at apex/memory/deletion.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Memory deletion & index purge with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-106",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Project knowledge store",
+      "file": "apex/memory/project_store.py",
+      "deliverable": "Implement Project knowledge store at apex/memory/project_store.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Project knowledge store with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-107",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Architecture decision records (ADRs)",
+      "file": "apex/memory/decisions.py",
+      "deliverable": "Implement Architecture decision records (ADRs) at apex/memory/decisions.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Architecture decision records (ADRs) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-108",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Project context retrieval with refs",
+      "file": "apex/memory/project_retrieval.py",
+      "deliverable": "Implement Project context retrieval with refs at apex/memory/project_retrieval.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Project context retrieval with refs with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-109",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Repository knowledge freshness checker",
+      "file": "apex/memory/freshness.py",
+      "deliverable": "Implement Repository knowledge freshness checker at apex/memory/freshness.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Repository knowledge freshness checker with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-110",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Project memory export & reimport",
+      "file": "apex/memory/export_io.py",
+      "deliverable": "Implement Project memory export & reimport at apex/memory/export_io.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Project memory export & reimport with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-111",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Document & code ingestion",
+      "file": "apex/memory/ingest.py",
+      "deliverable": "Implement Document & code ingestion at apex/memory/ingest.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Document & code ingestion with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-112",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Chunking & stable-ref indexing",
+      "file": "apex/memory/chunker.py",
+      "deliverable": "Implement Chunking & stable-ref indexing at apex/memory/chunker.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Chunking & stable-ref indexing with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-113",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Embedding-backed semantic retrieval",
+      "file": "apex/memory/semantic_search.py",
+      "deliverable": "Implement Embedding-backed semantic retrieval at apex/memory/semantic_search.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Embedding-backed semantic retrieval with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-114",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "BM25 lexical + semantic hybrid search",
+      "file": "apex/memory/hybrid_search.py",
+      "deliverable": "Implement BM25 lexical + semantic hybrid search at apex/memory/hybrid_search.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for BM25 lexical + semantic hybrid search with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-115",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Verifiable citation generator",
+      "file": "apex/memory/citations.py",
+      "deliverable": "Implement Verifiable citation generator at apex/memory/citations.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Verifiable citation generator with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-116",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Task hypothesis tracker",
+      "file": "apex/reasoning/hypotheses.py",
+      "deliverable": "Implement Task hypothesis tracker at apex/reasoning/hypotheses.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Task hypothesis tracker with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-117",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Hard user constraint tracker",
+      "file": "apex/reasoning/constraints.py",
+      "deliverable": "Implement Hard user constraint tracker at apex/reasoning/constraints.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Hard user constraint tracker with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-118",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Pre-action decision validator",
+      "file": "apex/reasoning/validator.py",
+      "deliverable": "Implement Pre-action decision validator at apex/reasoning/validator.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Pre-action decision validator with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-119",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Criteria-based alternative evaluator",
+      "file": "apex/reasoning/alternatives.py",
+      "deliverable": "Implement Criteria-based alternative evaluator at apex/reasoning/alternatives.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Criteria-based alternative evaluator with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-120",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Final verified evidence report",
+      "file": "apex/reasoning/evidence_report.py",
+      "deliverable": "Implement Final verified evidence report at apex/reasoning/evidence_report.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Final verified evidence report with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-121",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Task outcome recorder",
+      "file": "apex/eval/outcomes.py",
+      "deliverable": "Implement Task outcome recorder at apex/eval/outcomes.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Task outcome recorder with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-122",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Recurring failure pattern detector",
+      "file": "apex/eval/failure_patterns.py",
+      "deliverable": "Implement Recurring failure pattern detector at apex/eval/failure_patterns.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Recurring failure pattern detector with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-123",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Prompt & policy version registry",
+      "file": "apex/eval/policy_versions.py",
+      "deliverable": "Implement Prompt & policy version registry at apex/eval/policy_versions.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Prompt & policy version registry with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-124",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Controlled strategy experiment runner",
+      "file": "apex/eval/experiments.py",
+      "deliverable": "Implement Controlled strategy experiment runner at apex/eval/experiments.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Controlled strategy experiment runner with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-125",
+      "epic": "Group 5 \u2014 Memory & Intelligence",
+      "tier": "M",
+      "points": 331,
+      "title": "Safe improvement recommendation engine",
+      "file": "apex/eval/recommender.py",
+      "deliverable": "Implement Safe improvement recommendation engine at apex/eval/recommender.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Safe improvement recommendation engine with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-126",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "APEX Desktop-style application shell",
+      "file": "ui/index.html",
+      "deliverable": "Implement APEX Desktop-style application shell at ui/index.html with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for APEX Desktop-style application shell with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-127",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Streaming chat & model selector UI",
+      "file": "ui/js/chat.js",
+      "deliverable": "Implement Streaming chat & model selector UI at ui/js/chat.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Streaming chat & model selector UI with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-128",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Live task queue & progress panel",
+      "file": "ui/js/tasks.js",
+      "deliverable": "Implement Live task queue & progress panel at ui/js/tasks.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Live task queue & progress panel with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-129",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Workspace files, changes & artifacts UI",
+      "file": "ui/js/workspace.js",
+      "deliverable": "Implement Workspace files, changes & artifacts UI at ui/js/workspace.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Workspace files, changes & artifacts UI with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-130",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "UI session & state recovery",
+      "file": "ui/js/recovery.js",
+      "deliverable": "Implement UI session & state recovery at ui/js/recovery.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for UI session & state recovery with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-131",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Authorized project file explorer",
+      "file": "ui/js/explorer.js",
+      "deliverable": "Implement Authorized project file explorer at ui/js/explorer.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Authorized project file explorer with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-132",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Syntax-highlighted code editor",
+      "file": "ui/js/editor.js",
+      "deliverable": "Implement Syntax-highlighted code editor at ui/js/editor.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Syntax-highlighted code editor with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-133",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Live unified diff viewer",
+      "file": "ui/js/diff_viewer.js",
+      "deliverable": "Implement Live unified diff viewer at ui/js/diff_viewer.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Live unified diff viewer with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-134",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Controlled terminal output panel",
+      "file": "ui/js/terminal.js",
+      "deliverable": "Implement Controlled terminal output panel at ui/js/terminal.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Controlled terminal output panel with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-135",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Build & test results panel",
+      "file": "ui/js/build_panel.js",
+      "deliverable": "Implement Build & test results panel at ui/js/build_panel.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Build & test results panel with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-136",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Active agent roster visualization",
+      "file": "ui/js/roster.js",
+      "deliverable": "Implement Active agent roster visualization at ui/js/roster.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Active agent roster visualization with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-137",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Task dependency DAG graph visualizer",
+      "file": "ui/js/dag_graph.js",
+      "deliverable": "Implement Task dependency DAG graph visualizer at ui/js/dag_graph.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Task dependency DAG graph visualizer with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-138",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Agent activity & tool-call timeline",
+      "file": "ui/js/timeline.js",
+      "deliverable": "Implement Agent activity & tool-call timeline at ui/js/timeline.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Agent activity & tool-call timeline with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-139",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Token, latency & budget resource dashboard",
+      "file": "ui/js/resources.js",
+      "deliverable": "Implement Token, latency & budget resource dashboard at ui/js/resources.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Token, latency & budget resource dashboard with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-140",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Blocked tasks & failure evidence panel",
+      "file": "ui/js/failures.js",
+      "deliverable": "Implement Blocked tasks & failure evidence panel at ui/js/failures.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Blocked tasks & failure evidence panel with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-141",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Privileged action approval queue UI",
+      "file": "ui/js/approvals.js",
+      "deliverable": "Implement Privileged action approval queue UI at ui/js/approvals.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Privileged action approval queue UI with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-142",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Per-agent permission editor UI",
+      "file": "ui/js/permissions.js",
+      "deliverable": "Implement Per-agent permission editor UI at ui/js/permissions.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Per-agent permission editor UI with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-143",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Global Emergency Stop API & latch",
+      "file": "apex/server/estop.py",
+      "deliverable": "Implement Global Emergency Stop API & latch at apex/server/estop.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Global Emergency Stop API & latch with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-144",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Recorded execution replay viewer",
+      "file": "ui/js/replay.js",
+      "deliverable": "Implement Recorded execution replay viewer at ui/js/replay.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Recorded execution replay viewer with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-145",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Human pause & manual takeover API",
+      "file": "apex/server/takeover.py",
+      "deliverable": "Implement Human pause & manual takeover API at apex/server/takeover.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Human pause & manual takeover API with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-146",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Provider setup wizard (ATLAS/Ollama/llama.cpp/Cloud)",
+      "file": "ui/js/wizard.js",
+      "deliverable": "Implement Provider setup wizard (ATLAS/Ollama/llama.cpp/Cloud) at ui/js/wizard.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Provider setup wizard (ATLAS/Ollama/llama.cpp/Cloud) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-147",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "MCP server configuration UI",
+      "file": "ui/js/mcp_setup.js",
+      "deliverable": "Implement MCP server configuration UI at ui/js/mcp_setup.js with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for MCP server configuration UI with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-148",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Workspace boundary manager API",
+      "file": "apex/server/workspaces.py",
+      "deliverable": "Implement Workspace boundary manager API at apex/server/workspaces.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Workspace boundary manager API with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-149",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Portable APEX release packager",
+      "file": "scripts/package_apex.py",
+      "deliverable": "Implement Portable APEX release packager at scripts/package_apex.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Portable APEX release packager with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-150",
+      "epic": "Group 6 \u2014 User Experience",
+      "tier": "M",
+      "points": 331,
+      "title": "Installation, workflow & security documentation",
+      "file": "docs/USER_GUIDE.md",
+      "deliverable": "Implement Installation, workflow & security documentation at docs/USER_GUIDE.md with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Installation, workflow & security documentation with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-151",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Live ATLAS coding integration test",
+      "file": "tests/qa/test_apex_151_atlas_e2e.py",
+      "deliverable": "Implement Live ATLAS coding integration test at tests/qa/test_apex_151_atlas_e2e.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Live ATLAS coding integration test with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-152",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Ollama / llama.cpp provider-swap test",
+      "file": "tests/qa/test_apex_152_alt_provider.py",
+      "deliverable": "Implement Ollama / llama.cpp provider-swap test at tests/qa/test_apex_152_alt_provider.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Ollama / llama.cpp provider-swap test with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-153",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Multi-tool read/edit/terminal/test workflow",
+      "file": "tests/qa/test_apex_153_multitool.py",
+      "deliverable": "Implement Multi-tool read/edit/terminal/test workflow at tests/qa/test_apex_153_multitool.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Multi-tool read/edit/terminal/test workflow with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-154",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Planner + builder + verifier isolation test",
+      "file": "tests/qa/test_apex_154_multiagent.py",
+      "deliverable": "Implement Planner + builder + verifier isolation test at tests/qa/test_apex_154_multiagent.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Planner + builder + verifier isolation test with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-155",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Interrupt & resume durability test",
+      "file": "tests/qa/test_apex_155_restart.py",
+      "deliverable": "Implement Interrupt & resume durability test at tests/qa/test_apex_155_restart.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Interrupt & resume durability test with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-156",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Repository understanding grounding QA",
+      "file": "tests/qa/test_apex_156_repo_qa.py",
+      "deliverable": "Implement Repository understanding grounding QA at tests/qa/test_apex_156_repo_qa.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Repository understanding grounding QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-157",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Hidden-regression bug-fixing QA",
+      "file": "tests/qa/test_apex_157_bugfix_qa.py",
+      "deliverable": "Implement Hidden-regression bug-fixing QA at tests/qa/test_apex_157_bugfix_qa.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Hidden-regression bug-fixing QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-158",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Bounded feature implementation QA",
+      "file": "tests/qa/test_apex_158_feature_qa.py",
+      "deliverable": "Implement Bounded feature implementation QA at tests/qa/test_apex_158_feature_qa.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Bounded feature implementation QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-159",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Behavior-preserving refactoring QA",
+      "file": "tests/qa/test_apex_159_refactor_qa.py",
+      "deliverable": "Implement Behavior-preserving refactoring QA at tests/qa/test_apex_159_refactor_qa.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Behavior-preserving refactoring QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-160",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Fresh-checkout clean-build QA",
+      "file": "tests/qa/test_apex_160_clean_build.py",
+      "deliverable": "Implement Fresh-checkout clean-build QA at tests/qa/test_apex_160_clean_build.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Fresh-checkout clean-build QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-161",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Tool failure recovery QA",
+      "file": "tests/qa/test_apex_161_tool_fail.py",
+      "deliverable": "Implement Tool failure recovery QA at tests/qa/test_apex_161_tool_fail.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Tool failure recovery QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-162",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Provider interruption & fallback QA",
+      "file": "tests/qa/test_apex_162_provider_fail.py",
+      "deliverable": "Implement Provider interruption & fallback QA at tests/qa/test_apex_162_provider_fail.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Provider interruption & fallback QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-163",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Mid-execution cancellation QA",
+      "file": "tests/qa/test_apex_163_cancel_qa.py",
+      "deliverable": "Implement Mid-execution cancellation QA at tests/qa/test_apex_163_cancel_qa.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Mid-execution cancellation QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-164",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Resource exhaustion & budget enforcement QA",
+      "file": "tests/qa/test_apex_164_limits_qa.py",
+      "deliverable": "Implement Resource exhaustion & budget enforcement QA at tests/qa/test_apex_164_limits_qa.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Resource exhaustion & budget enforcement QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-165",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Long-running multi-step stability QA",
+      "file": "tests/qa/test_apex_165_stability_qa.py",
+      "deliverable": "Implement Long-running multi-step stability QA at tests/qa/test_apex_165_stability_qa.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Long-running multi-step stability QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-166",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "AST stub & fake-handler detector QA",
+      "file": "tests/qa/test_apex_166_stub_detect.py",
+      "deliverable": "Implement AST stub & fake-handler detector QA at tests/qa/test_apex_166_stub_detect.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for AST stub & fake-handler detector QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-167",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Test manipulation & weakening detector QA",
+      "file": "tests/qa/test_apex_167_test_tamper.py",
+      "deliverable": "Implement Test manipulation & weakening detector QA at tests/qa/test_apex_167_test_tamper.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Test manipulation & weakening detector QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-168",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Permission boundary adversarial QA",
+      "file": "tests/qa/test_apex_168_perm_bounds.py",
+      "deliverable": "Implement Permission boundary adversarial QA at tests/qa/test_apex_168_perm_bounds.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Permission boundary adversarial QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-169",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Prompt-injection resilience QA",
+      "file": "tests/qa/test_apex_169_prompt_inject.py",
+      "deliverable": "Implement Prompt-injection resilience QA at tests/qa/test_apex_169_prompt_inject.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Prompt-injection resilience QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-170",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "False-completion evidence audit QA",
+      "file": "tests/qa/test_apex_170_false_done.py",
+      "deliverable": "Implement False-completion evidence audit QA at tests/qa/test_apex_170_false_done.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for False-completion evidence audit QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-171",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Clean-room installation qualification",
+      "file": "tests/qa/test_apex_171_clean_install.py",
+      "deliverable": "Implement Clean-room installation qualification at tests/qa/test_apex_171_clean_install.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Clean-room installation qualification with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-172",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Verified provider compatibility matrix",
+      "file": "scripts/build_apex_compat_matrix.py",
+      "deliverable": "Implement Verified provider compatibility matrix at scripts/build_apex_compat_matrix.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Verified provider compatibility matrix with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-173",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Reproducible performance & latency report",
+      "file": "benchmarks/apex_perf_report.py",
+      "deliverable": "Implement Reproducible performance & latency report at benchmarks/apex_perf_report.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Reproducible performance & latency report with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-174",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "M",
+      "points": 331,
+      "title": "Complete autonomous browser task-manager demo",
+      "file": "tests/qa/test_apex_174_demo_app.py",
+      "deliverable": "Implement Complete autonomous browser task-manager demo at tests/qa/test_apex_174_demo_app.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Complete autonomous browser task-manager demo with sealed TEST RECEIPT."
+    },
+    {
+      "id": "APEX-175",
+      "epic": "Group 7 \u2014 Verification & Release",
+      "tier": "L",
+      "points": 350,
+      "title": "Final APEX Alpha release qualification sign-off",
+      "file": "tests/qa/test_apex_175_final_release.py",
+      "deliverable": "Implement Final APEX Alpha release qualification sign-off at tests/qa/test_apex_175_final_release.py with real working code and zero stubs.",
+      "acceptance": "Executable pytest verification passes for Final APEX Alpha release qualification sign-off with sealed TEST RECEIPT."
+    }
+  ]
+}

@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whisper APEX — Autonomous Agent Studio</title>
+  <style>
+    :root {
+      --bg: #07070d;
+      --panel: #11111d;
+      --elev: #1a182b;
+      --border: #2a2444;
+      --text: #f4f4f8;
+      --muted: #a1a1b5;
+      --purple: #8b5cf6;
+      --magenta: #ec4899;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1b1130 0%, var(--bg) 55%);
+      color: var(--text);
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 52px 1fr;
+      grid-template-columns: 240px 1fr 310px;
+      grid-template-areas:
+        "topbar topbar topbar"
+        "sidebar main inspector";
+    }
+    header#apex-topbar {
+      grid-area: topbar;
+      background: rgba(17, 17, 29, 0.94);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .brand-icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--purple), var(--magenta));
+      display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    }
+    .bar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select, input, textarea {
+      background: var(--elev); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 13px; font-family: inherit;
+    }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--purple); }
+    .btn {
+      background: linear-gradient(90deg, var(--purple), var(--magenta));
+      color: #fff; border: none; border-radius: 8px; padding: 7px 14px;
+      font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sec {
+      background: var(--elev); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 11px; font-size: 12px; cursor: pointer;
+    }
+    .btn-sec:hover { border-color: var(--purple); }
+    .btn-estop {
+      background: rgba(239, 68, 68, 0.22); color: #fecaca;
+      border: 1px solid #ef4444; border-radius: 8px; padding: 6px 12px;
+      font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn-estop.engaged { background: #dc2626; color: #fff; box-shadow: 0 0 12px rgba(239,68,68,0.7); }
+    aside#apex-sidebar {
+      grid-area: sidebar; background: var(--panel); border-right: 1px solid var(--border);
+      padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+    }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 9px 12px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 13px;
+    }
+    .nav-btn:hover { background: var(--elev); color: var(--text); }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(139,92,246,0.24), rgba(236,72,153,0.16));
+      border-color: var(--purple); color: var(--text); font-weight: 600;
+    }
+    .sec-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 12px 4px 4px; }
+    .prov-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 8px; border-radius: 7px; background: var(--elev); font-size: 12px; margin-bottom: 4px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--err); margin-right: 6px; }
+    .dot.on { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+    main#apex-main {
+      grid-area: main; display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+    }
+    .pane { display: none; flex: 1; flex-direction: column; overflow: hidden; min-height: 0; }
+    .pane.active { display: flex; }
+    #apex-timeline {
+      flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    }
+    .bubble {
+      padding: 10px 14px; border-radius: 10px; max-width: 86%; white-space: pre-wrap;
+      line-height: 1.48; font-size: 14px;
+    }
+    .bubble.user { align-self: flex-end; background: linear-gradient(135deg, rgba(139,92,246,0.34), rgba(236,72,153,0.24)); border: 1px solid var(--purple); }
+    .bubble.assistant { align-self: flex-start; background: var(--elev); border: 1px solid var(--border); }
+    #apex-composer {
+      border-top: 1px solid var(--border); padding: 12px 16px;
+      display: flex; gap: 8px; background: var(--panel);
+    }
+    #apex-composer textarea { flex: 1; resize: none; min-height: 44px; max-height: 120px; }
+    .pad { padding: 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .card h3 { font-size: 14px; margin-bottom: 8px; color: #e9d5ff; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    aside#apex-inspector {
+      grid-area: inspector; background: var(--panel); border-left: 1px solid var(--border);
+      padding: 12px; overflow-y: auto; font-size: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .log-item { font-family: ui-monospace, Consolas, monospace; font-size: 11px; padding: 4px 0; border-bottom: 1px solid rgba(42,36,68,0.5); color: #d4d4e6; }
+    .step-item { background: var(--elev); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: 12px; }
+    .file-item { padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 12px; font-family: ui-monospace, Consolas, monospace; }
+    .file-item:hover { background: var(--elev); }
+    pre.term-out {
+      background: #05050a; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+      min-height: 180px; max-height: 360px; overflow: auto; white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header id="apex-topbar">
+    <div class="brand">
+      <div class="brand-icon">A</div>
+      <span>Whisper APEX</span>
+      <span style="color:var(--muted);font-weight:400;font-size:12px">Autonomous Agent Studio</span>
+    </div>
+    <div class="bar-controls">
+      <select id="sel-persona" title="Active Persona" style="min-width:140px"></select>
+      <select id="sel-provider" title="Inference Provider"></select>
+      <select id="sel-model" style="min-width:210px" title="Active Model"></select>
+      <button class="btn-sec" id="btn-refresh-providers">Sync</button>
+      <button class="btn-estop" id="btn-estop">EMERGENCY STOP</button>
+    </div>
+  </header>
+
+  <aside id="apex-sidebar">
+    <button class="nav-btn active" data-pane="chat">Live Chat</button>
+    <button class="nav-btn" data-pane="agent">Autonomous Agent</button>
+    <button class="nav-btn" data-pane="tools">Power Tools (22)</button>
+    <button class="nav-btn" data-pane="tuning">Personas &amp; Tuning</button>
+    <button class="nav-btn" data-pane="workspace">Workspace &amp; Editor</button>
+    <button class="nav-btn" data-pane="terminal">Power Shell</button>
+    <button class="nav-btn" data-pane="providers">Providers &amp; Cloud</button>
+
+    <div class="sec-title">Inference Engines</div>
+    <div id="provider-list"></div>
+  </aside>
+
+  <main id="apex-main">
+    <!-- CHAT PANE -->
+    <section class="pane active" id="pane-chat">
+      <div id="apex-timeline">
+        <div class="bubble assistant">Whisper APEX is online. Pick any model from Whisper ATLAS, Ollama, llama.cpp, or Cloud API in the top bar — switch anytime without restarting.</div>
+      </div>
+      <div id="apex-composer" style="flex-direction:column;gap:6px">
+        <div class="row" style="justify-content:space-between;font-size:12px;color:var(--muted)">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input id="chk-chat-tools" type="checkbox" checked /> Enable 22 Built-in Power Tools (FS, Shell, Download, Git, Web, Browser, Zip, Memory)
+          </label>
+          <button class="btn-sec" id="btn-export-chat" style="padding:3px 8px;font-size:11px">Export Chat (.md)</button>
+        </div>
+        <div class="row">
+          <textarea id="chat-input" style="flex:1" placeholder="Message Whisper APEX (Enter to send, Shift+Enter for newline)..."></textarea>
+          <button class="btn" id="btn-send">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILT-IN TOOLS PANE -->
+    <section class="pane" id="pane-tools">
+      <div class="pad">
+        <div class="card">
+          <h3>Quick Downloader (URL or HuggingFace File)</h3>
+          <div class="row" style="margin-bottom:8px">
+            <input id="dl-url" style="flex:2" placeholder="https://... (direct URL to download into workspace)" />
+            <input id="dl-dest" style="flex:1" placeholder="dest path (e.g. downloads/file.bin)" />
+            <button class="btn" id="btn-dl-url">Download</button>
+          </div>
+          <div id="dl-msg" style="color:var(--muted);font-size:12px"></div>
+        </div>
+        <div class="card">
+          <h3>Built-in Power &amp; Agentic Toolbelt (22 Real Tools)</h3>
+          <div id="tools-catalog" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px"></div>
+        </div>
+        <div class="card">
+          <h3>Direct Tool Runner</h3>
+          <div class="row" style="margin-bottom:8px">
+            <input id="tool-json" style="flex:1;font-family:ui-monospace,Consolas,monospace" value='{"tool":"system_info"}' />
+            <button class="btn" id="btn-tool-exec">Run Tool</button>
+          </div>
+          <pre id="tool-out" class="term-out" style="min-height:120px">Click any tool above or enter JSON to run directly.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTONOMOUS AGENT PANE -->
+    <section class="pane" id="pane-agent">
+      <div class="pad">
+        <div class="card">
+          <h3>Launch Autonomous Agent Task</h3>
+          <div class="row" style="margin-bottom:8px">
+            <input id="agent-ws" style="flex:1" value="C:\Users\Kelly\Desktop\Projects\whisper_apex" placeholder="Authorized workspace folder" />
+            <input id="agent-steps" type="number" min="1" max="15" value="5" style="width:76px" title="Max steps" />
+          </div>
+          <div class="row">
+            <textarea id="agent-goal" style="flex:1;min-height:64px" placeholder="Describe an engineering, debugging, or research goal..."></textarea>
+            <button class="btn" id="btn-run-agent">Run Agent</button>
+          </div>
+          <div id="agent-status" style="color:var(--muted);font-size:12px;margin-top:6px"></div>
+        </div>
+        <div class="card">
+          <h3>Recent Autonomous Tasks &amp; Tool Steps</h3>
+          <div id="task-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAS & OFFLINE MODEL TUNING PANE -->
+    <section class="pane" id="pane-tuning">
+      <div class="pad">
+        <div class="card">
+          <h3>Offline Model Tweaks (<span id="tune-model-label" style="color:var(--purple)">select a model</span>)</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px">
+            <label style="font-size:12px">Temperature: <strong id="val-temp">0.30</strong>
+              <input id="tweak-temp" type="range" min="0" max="2" step="0.05" value="0.3" style="width:100%" />
+            </label>
+            <label style="font-size:12px">Top-P: <strong id="val-topp">0.95</strong>
+              <input id="tweak-topp" type="range" min="0.1" max="1" step="0.05" value="0.95" style="width:100%" />
+            </label>
+            <label style="font-size:12px">Repeat Penalty: <strong id="val-rep">1.10</strong>
+              <input id="tweak-rep" type="range" min="1.0" max="1.5" step="0.02" value="1.1" style="width:100%" />
+            </label>
+            <label style="font-size:12px">Max Tokens
+              <input id="tweak-max" type="number" min="64" max="4096" value="1024" style="width:100%" />
+            </label>
+            <label style="font-size:12px">Context Size
+              <input id="tweak-ctx" type="number" min="1024" max="32768" step="512" value="4096" style="width:100%" />
+            </label>
+            <label style="font-size:12px;display:flex;align-items:center;gap:6px;margin-top:14px">
+              <input id="tweak-think" type="checkbox" checked /> Show &lt;think&gt; reasoning
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn" id="btn-save-tweaks">Save Model Tweaks</button>
+            <button class="btn-sec" id="btn-unload-model">Unload Model (Free VRAM)</button>
+            <span id="tweak-msg" style="color:var(--muted);font-size:12px"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Persona Studio (Create / Modify / Delete)</h3>
+          <div class="row" style="margin-bottom:8px">
+            <select id="edit-persona-pick" style="min-width:200px"></select>
+            <button class="btn-sec" id="btn-new-persona">+ New Persona</button>
+            <button class="btn-sec" id="btn-del-persona" style="border-color:#ef4444;color:#fca5a5">Delete</button>
+          </div>
+          <div class="row" style="margin-bottom:8px">
+            <input id="p-name" style="flex:1" placeholder="Persona Name (e.g. Unfiltered Architect)" />
+            <input id="p-role" style="flex:1" placeholder="Role / Tagline" />
+          </div>
+          <textarea id="p-prompt" style="width:100%;min-height:120px;margin-bottom:8px" placeholder="System prompt defining how this persona thinks, speaks, and behaves..."></textarea>
+          <div class="row">
+            <button class="btn" id="btn-save-persona">Save Persona</button>
+            <span id="persona-msg" style="color:var(--muted);font-size:12px"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE & EDITOR PANE -->
+    <section class="pane" id="pane-workspace">
+      <div class="pad">
+        <div class="card">
+          <h3>Authorized Workspace Explorer</h3>
+          <div class="row" style="margin-bottom:8px">
+            <input id="ws-root" style="flex:1" value="C:\Users\Kelly\Desktop\Projects\whisper_apex" />
+            <button class="btn-sec" id="btn-ws-load">Open Folder</button>
+          </div>
+          <div style="display:grid;grid-template-columns:240px 1fr;gap:12px">
+            <div id="ws-files" style="max-height:420px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:6px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="row" style="justify-content:space-between">
+                <span id="ed-path" style="color:var(--muted);font-size:12px">Select a file to inspect or edit</span>
+                <div class="row">
+                  <button class="btn-sec" id="btn-ed-download">Download</button>
+                  <button class="btn" id="btn-ed-save">Save File</button>
+                </div>
+              </div>
+              <textarea id="ed-content" style="flex:1;min-height:380px;font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMINAL PANE -->
+    <section class="pane" id="pane-terminal">
+      <div class="pad">
+        <div class="card">
+          <h3>Power Shell (PowerShell / Bash / CMD / Python)</h3>
+          <div class="row" style="margin-bottom:8px">
+            <select id="term-shell" style="width:130px">
+              <option value="powershell">PowerShell</option>
+              <option value="bash">Bash</option>
+              <option value="cmd">CMD</option>
+              <option value="python">Python -c</option>
+            </select>
+            <input id="term-ws" style="flex:1" value="C:\Users\Kelly\Desktop\Projects\whisper_apex" />
+          </div>
+          <div class="row" style="margin-bottom:8px">
+            <input id="term-cmd" style="flex:1;font-family:ui-monospace,Consolas,monospace" placeholder="e.g. Get-ChildItem | Select-Object -First 10" />
+            <button class="btn" id="btn-term-run">Execute</button>
+          </div>
+          <pre id="term-out" class="term-out">Ready.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROVIDERS PANE -->
+    <section class="pane" id="pane-providers">
+      <div class="pad">
+        <div class="card">
+          <h3>Configure Cloud / External OpenAI-Compatible Provider</h3>
+          <div class="row" style="margin-bottom:8px">
+            <input id="cloud-url" style="flex:2" placeholder="Base URL (e.g. https://api.tokenrouter.com or https://openrouter.ai/api)" />
+            <input id="cloud-key" type="password" style="flex:1" placeholder="API Key (stored in memory, never logged)" />
+            <button class="btn" id="btn-save-cloud">Connect</button>
+          </div>
+          <div id="cloud-msg" style="color:var(--muted);font-size:12px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="apex-inspector">
+    <div style="font-weight:700;color:#e9d5ff">Live Telemetry &amp; Audit Trail</div>
+    <div id="estop-banner" style="display:none;background:#7f1d1d;border:1px solid #ef4444;padding:8px;border-radius:8px;color:#fecaca;font-weight:600">
+      EMERGENCY STOP ENGAGED — Writes &amp; execution halted.
+    </div>
+    <div id="apex-logs" style="flex:1;overflow-y:auto"></div>
+  </aside>
+
+  <script>
+    const API = window.location.origin;
+    let providersData = [];
+    let personasData = [];
+    let editingPersonaId = "";
+    const chatHistory = [];
+    let estopEngaged = false;
+
+    function currentTweaks() {
+      return {
+        temperature: parseFloat(document.getElementById("tweak-temp").value || "0.3"),
+        top_p: parseFloat(document.getElementById("tweak-topp").value || "0.95"),
+        repeat_penalty: parseFloat(document.getElementById("tweak-rep").value || "1.1"),
+        max_tokens: parseInt(document.getElementById("tweak-max").value || "1024", 10),
+        ctx_size: parseInt(document.getElementById("tweak-ctx").value || "4096", 10),
+        show_thinking: document.getElementById("tweak-think").checked,
+      };
+    }
+
+    function applyTweaksToUI(t) {
+      document.getElementById("tweak-temp").value = t.temperature ?? 0.3;
+      document.getElementById("val-temp").textContent = Number(t.temperature ?? 0.3).toFixed(2);
+      document.getElementById("tweak-topp").value = t.top_p ?? 0.95;
+      document.getElementById("val-topp").textContent = Number(t.top_p ?? 0.95).toFixed(2);
+      document.getElementById("tweak-rep").value = t.repeat_penalty ?? 1.1;
+      document.getElementById("val-rep").textContent = Number(t.repeat_penalty ?? 1.1).toFixed(2);
+      document.getElementById("tweak-max").value = t.max_tokens ?? 1024;
+      document.getElementById("tweak-ctx").value = t.ctx_size ?? 4096;
+      document.getElementById("tweak-think").checked = t.show_thinking !== false;
+    }
+
+    ["tweak-temp", "tweak-topp", "tweak-rep"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        document.getElementById("val-temp").textContent = Number(document.getElementById("tweak-temp").value).toFixed(2);
+        document.getElementById("val-topp").textContent = Number(document.getElementById("tweak-topp").value).toFixed(2);
+        document.getElementById("val-rep").textContent = Number(document.getElementById("tweak-rep").value).toFixed(2);
+      });
+    });
+
+    async function loadTweaksForSelectedModel() {
+      const m = document.getElementById("sel-model").value || "default";
+      document.getElementById("tune-model-label").textContent = m;
+      try {
+        const res = await fetch(`${API}/api/tweaks?model=${encodeURIComponent(m)}`);
+        if (res.ok) applyTweaksToUI(await res.json());
+      } catch {}
+    }
+
+    async function loadPersonas() {
+      try {
+        const res = await fetch(`${API}/api/personas`);
+        const { personas } = await res.json();
+        personasData = personas || [];
+        const topSel = document.getElementById("sel-persona");
+        const editSel = document.getElementById("edit-persona-pick");
+        const prev = topSel.value;
+        const html = personasData.map((p) => `<option value="${p.id}">${p.name}</option>`).join("");
+        topSel.innerHTML = html;
+        editSel.innerHTML = html;
+        if (prev && personasData.some((p) => p.id === prev)) topSel.value = prev;
+        if (editingPersonaId && personasData.some((p) => p.id === editingPersonaId)) {
+          editSel.value = editingPersonaId;
+        }
+        fillPersonaEditor(editSel.value);
+      } catch {}
+    }
+
+    function fillPersonaEditor(pid) {
+      const p = personasData.find((x) => x.id === pid);
+      if (!p) return;
+      editingPersonaId = p.id;
+      document.getElementById("p-name").value = p.name || "";
+      document.getElementById("p-role").value = p.role || "";
+      document.getElementById("p-prompt").value = p.system_prompt || "";
+    }
+
+    document.getElementById("edit-persona-pick").addEventListener("change", (e) => fillPersonaEditor(e.target.value));
+    document.getElementById("sel-persona").addEventListener("change", (e) => {
+      const p = personasData.find((x) => x.id === e.target.value);
+      if (p) {
+        applyTweaksToUI({ ...currentTweaks(), temperature: p.temperature, top_p: p.top_p, max_tokens: p.max_tokens, repeat_penalty: p.repeat_penalty });
+      }
+    });
+    document.getElementById("btn-new-persona").addEventListener("click", () => {
+      editingPersonaId = "";
+      document.getElementById("p-name").value = "";
+      document.getElementById("p-role").value = "";
+      document.getElementById("p-prompt").value = "";
+      document.getElementById("persona-msg").textContent = "Creating new persona — fill fields and click Save.";
+    });
+    document.getElementById("btn-save-persona").addEventListener("click", async () => {
+      const tw = currentTweaks();
+      const body = {
+        id: editingPersonaId || undefined,
+        name: document.getElementById("p-name").value.trim(),
+        role: document.getElementById("p-role").value.trim(),
+        system_prompt: document.getElementById("p-prompt").value.trim(),
+        temperature: tw.temperature, top_p: tw.top_p, max_tokens: tw.max_tokens, repeat_penalty: tw.repeat_penalty,
+      };
+      const res = await fetch(`${API}/api/personas`, { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body) });
+      const d = await res.json();
+      document.getElementById("persona-msg").textContent = res.ok ? `Saved persona "${d.persona.name}"!` : `Error: ${d.error}`;
+      if (res.ok) { editingPersonaId = d.persona.id; await loadPersonas(); document.getElementById("sel-persona").value = d.persona.id; }
+      refreshLogs();
+    });
+    document.getElementById("btn-del-persona").addEventListener("click", async () => {
+      const pid = document.getElementById("edit-persona-pick").value;
+      if (!pid) return;
+      await fetch(`${API}/api/personas/${encodeURIComponent(pid)}`, { method: "DELETE" });
+      editingPersonaId = "";
+      document.getElementById("persona-msg").textContent = "Deleted persona.";
+      await loadPersonas();
+    });
+    document.getElementById("btn-save-tweaks").addEventListener("click", async () => {
+      const model_key = document.getElementById("sel-model").value || "default";
+      const res = await fetch(`${API}/api/tweaks`, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ model_key, ...currentTweaks() }),
+      });
+      document.getElementById("tweak-msg").textContent = res.ok ? `Saved tweaks for ${model_key}!` : "Save failed";
+      refreshLogs();
+    });
+    document.getElementById("btn-unload-model").addEventListener("click", async () => {
+      const model = document.getElementById("sel-model").value;
+      if (!model) return;
+      const res = await fetch(`${API}/api/atlas/unload`, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ model }),
+      });
+      const d = await res.json();
+      document.getElementById("tweak-msg").textContent = res.ok ? `Unloaded ${model} (VRAM freed)` : `Error: ${d.error}`;
+      refreshProviders();
+      refreshLogs();
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".pane").forEach((p) => p.classList.remove("active"));
+        document.getElementById(`pane-${btn.dataset.pane}`).classList.add("active");
+        if (btn.dataset.pane === "agent") loadTasks();
+        if (btn.dataset.pane === "workspace") loadWorkspace();
+        if (btn.dataset.pane === "tools") loadToolsCatalog();
+      });
+    });
+
+    async function refreshProviders() {
+      const res = await fetch(`${API}/api/providers`);
+      const { providers } = await res.json();
+      providersData = providers || [];
+
+      const listEl = document.getElementById("provider-list");
+      listEl.innerHTML = providersData.map((p) => `
+        <div class="prov-row">
+          <span><span class="dot ${p.online ? "on" : ""}"></span>${p.name}</span>
+          <span style="color:var(--muted)">${p.online ? p.models.length + " mdl" : "off"}</span>
+        </div>`).join("");
+
+      const pSel = document.getElementById("sel-provider");
+      const prevP = pSel.value;
+      const online = providersData.filter((p) => p.online);
+      const opts = online.length ? online : providersData;
+      pSel.innerHTML = opts.map((p) => `<option value="${p.id}">${p.name}${p.online ? "" : " (offline)"}</option>`).join("");
+      if (prevP && opts.some((p) => p.id === prevP)) pSel.value = prevP;
+      populateModels();
+    }
+
+    function populateModels() {
+      const pid = document.getElementById("sel-provider").value;
+      const prov = providersData.find((p) => p.id === pid);
+      const mSel = document.getElementById("sel-model");
+      const prevM = mSel.value;
+      const models = (prov && prov.models) || [];
+      mSel.innerHTML = models.length
+        ? models.map((m) => `<option value="${m.id}">${m.id}${m.loaded ? " ★" : ""}</option>`).join("")
+        : `<option value="">No models available</option>`;
+      if (prevM && models.some((m) => m.id === prevM)) mSel.value = prevM;
+      loadTweaksForSelectedModel();
+    }
+
+    document.getElementById("sel-provider").addEventListener("change", populateModels);
+    document.getElementById("sel-model").addEventListener("change", loadTweaksForSelectedModel);
+    document.getElementById("btn-refresh-providers").addEventListener("click", refreshProviders);
+
+    async function refreshLogs() {
+      try {
+        const [lRes, eRes] = await Promise.all([fetch(`${API}/api/logs`), fetch(`${API}/api/estop`)]);
+        const { logs } = await lRes.json();
+        const estop = await eRes.json();
+        estopEngaged = Boolean(estop.engaged);
+        const btn = document.getElementById("btn-estop");
+        btn.classList.toggle("engaged", estopEngaged);
+        btn.textContent = estopEngaged ? "RESET E-STOP" : "EMERGENCY STOP";
+        document.getElementById("estop-banner").style.display = estopEngaged ? "block" : "none";
+        document.getElementById("apex-logs").innerHTML = logs.slice().reverse().map((l) =>
+          `<div class="log-item">[${l.ts.slice(11,19)}] <b>${l.component}</b>: ${l.message}</div>`
+        ).join("");
+      } catch {}
+    }
+
+    document.getElementById("btn-estop").addEventListener("click", async () => {
+      await fetch(`${API}/api/estop/${estopEngaged ? "reset" : "engage"}`, {
+        method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"
+      });
+      refreshLogs();
+    });
+
+    // Live Streaming Chat
+    const timeline = document.getElementById("apex-timeline");
+    function addBubble(role, text) {
+      const d = document.createElement("div");
+      d.className = `bubble ${role}`;
+      d.textContent = text;
+      timeline.appendChild(d);
+      timeline.scrollTop = timeline.scrollHeight;
+      return d;
+    }
+
+    async function sendChat() {
+      const inp = document.getElementById("chat-input");
+      const text = inp.value.trim();
+      const provider = document.getElementById("sel-provider").value;
+      const model = document.getElementById("sel-model").value;
+      if (!text || !model) return;
+      inp.value = "";
+      chatHistory.push({ role: "user", content: text });
+      addBubble("user", text);
+      const bot = addBubble("assistant", "...");
+      const btn = document.getElementById("btn-send");
+      btn.disabled = true;
+      try {
+        const tw = currentTweaks();
+        const activePersona = personasData.find((p) => p.id === document.getElementById("sel-persona").value);
+        const res = await fetch(`${API}/api/chat`, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+            provider,
+            model,
+            messages: chatHistory,
+            system_prompt: activePersona ? activePersona.system_prompt : "",
+            tools_enabled: document.getElementById("chk-chat-tools").checked,
+            workspace: document.getElementById("agent-ws").value.trim(),
+            temperature: tw.temperature,
+            top_p: tw.top_p,
+            max_tokens: tw.max_tokens,
+            repeat_penalty: tw.repeat_penalty,
+          }),
+        });
+        if (!res.ok) {
+          const e = await res.json();
+          bot.textContent = `Error: ${e.error || res.status}`;
+          return;
+        }
+        bot.textContent = "";
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = "", full = "";
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          const lines = buf.split("\n");
+          buf = lines.pop() || "";
+          for (const line of lines) {
+            if (!line.startsWith("data: ")) continue;
+            const raw = line.slice(6).trim();
+            if (raw === "[DONE]") continue;
+            try {
+              const evt = JSON.parse(raw);
+              if (evt.delta) {
+                full += evt.delta;
+                bot.textContent = tw.show_thinking ? full : full.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trim() || "...";
+                timeline.scrollTop = timeline.scrollHeight;
+              }
+            } catch {}
+          }
+        }
+        chatHistory.push({ role: "assistant", content: full });
+      } catch (e) {
+        bot.textContent = `Error: ${e.message}`;
+      } finally {
+        btn.disabled = false;
+        refreshLogs();
+      }
+    }
+
+    document.getElementById("btn-send").addEventListener("click", sendChat);
+    document.getElementById("chat-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
+    });
+
+    // Autonomous Agent
+    async function loadTasks() {
+      const res = await fetch(`${API}/api/tasks`);
+      const { tasks } = await res.json();
+      const box = document.getElementById("task-list");
+      box.innerHTML = tasks.length
+        ? tasks.map((t) => `
+          <div class="step-item">
+            <div><strong>${t.id}</strong> · <span style="color:var(--purple)">${t.status}</span> · ${t.provider}/${t.model}</div>
+            <div style="margin:4px 0">${t.goal}</div>
+            <div style="color:var(--muted);font-size:11px">${t.steps.map((s) => `[${s.step}] ${s.tool}: ${s.ok ? "OK" : "ERR"}`).join(" → ")}</div>
+            <div style="margin-top:6px;white-space:pre-wrap;font-size:12px">${(t.summary || "").slice(0, 600)}</div>
+          </div>`).join("")
+        : `<div style="color:var(--muted)">No autonomous tasks run yet.</div>`;
+    }
+
+    document.getElementById("btn-run-agent").addEventListener("click", async () => {
+      const goal = document.getElementById("agent-goal").value.trim();
+      const workspace = document.getElementById("agent-ws").value.trim();
+      const max_steps = parseInt(document.getElementById("agent-steps").value || "5", 10);
+      const provider = document.getElementById("sel-provider").value;
+      const model = document.getElementById("sel-model").value;
+      const st = document.getElementById("agent-status");
+      if (!goal || !model) { st.textContent = "Enter a goal and pick a model first."; return; }
+      st.textContent = `Running autonomous agent with ${provider}/${model}...`;
+      const res = await fetch(`${API}/api/agent/run`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ goal, workspace, provider, model, max_steps }),
+      });
+      const data = await res.json();
+      st.textContent = res.ok ? `Finished ${data.id}: ${data.status} (${data.steps.length} steps)` : `Error: ${data.error}`;
+      loadTasks();
+      refreshLogs();
+    });
+
+    // Workspace & Editor
+    let currentFile = "";
+    async function loadWorkspace() {
+      const root = document.getElementById("ws-root").value.trim();
+      const res = await fetch(`${API}/api/workspace/files?root=${encodeURIComponent(root)}`);
+      const data = await res.json();
+      const box = document.getElementById("ws-files");
+      if (!res.ok) { box.textContent = data.error; return; }
+      box.innerHTML = "";
+      data.items.forEach((it) => {
+        const div = document.createElement("div");
+        div.className = "file-item";
+        div.textContent = (it.is_dir ? "📁 " : "📄 ") + it.name;
+        div.addEventListener("click", () => {
+          if (it.is_dir) {
+            document.getElementById("ws-root").value = it.path;
+            loadWorkspace();
+          } else {
+            openFile(it.path);
+          }
+        });
+        box.appendChild(div);
+      });
+    }
+
+    async function openFile(path) {
+      const root = document.getElementById("ws-root").value.trim();
+      const res = await fetch(`${API}/api/workspace/file?root=${encodeURIComponent(root)}&path=${encodeURIComponent(path)}`);
+      const data = await res.json();
+      if (!res.ok) { document.getElementById("ed-path").textContent = `Error: ${data.error}`; return; }
+      currentFile = data.path;
+      document.getElementById("ed-path").textContent = data.path;
+      document.getElementById("ed-content").value = data.content;
+    }
+
+    document.getElementById("btn-ws-load").addEventListener("click", loadWorkspace);
+    document.getElementById("btn-ed-save").addEventListener("click", async () => {
+      if (!currentFile) return;
+      const root = document.getElementById("ws-root").value.trim();
+      const content = document.getElementById("ed-content").value;
+      const res = await fetch(`${API}/api/workspace/file`, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ root, path: currentFile, content }),
+      });
+      const data = await res.json();
+      document.getElementById("ed-path").textContent = res.ok ? `Saved ${data.path} (${data.bytes} B)` : `Error: ${data.error}`;
+      refreshLogs();
+    });
+
+    // Power Shell (PowerShell / CMD / Python)
+    document.getElementById("btn-term-run").addEventListener("click", async () => {
+      const workspace = document.getElementById("term-ws").value.trim();
+      const command = document.getElementById("term-cmd").value.trim();
+      const shell = document.getElementById("term-shell").value;
+      const out = document.getElementById("term-out");
+      if (!command) return;
+      out.textContent = `[${shell}] $ ${command}\nRunning...`;
+      const res = await fetch(`${API}/api/tools/run`, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ tool: "shell_exec", shell, workspace, command, timeout: 120 }),
+      });
+      const d = await res.json();
+      out.textContent = d.ok
+        ? `[${shell} · ${d.duration_ms}ms]\n${d.output}`
+        : `BLOCKED / ERROR: ${d.error || d.output}`;
+      refreshLogs();
+    });
+
+    document.getElementById("btn-ed-download").addEventListener("click", () => {
+      if (!currentFile) return;
+      const root = document.getElementById("ws-root").value.trim();
+      window.open(`${API}/api/workspace/download?root=${encodeURIComponent(root)}&path=${encodeURIComponent(currentFile)}`, "_blank");
+    });
+
+    document.getElementById("btn-dl-url").addEventListener("click", async () => {
+      const url = document.getElementById("dl-url").value.trim();
+      const dest = document.getElementById("dl-dest").value.trim();
+      const workspace = document.getElementById("agent-ws").value.trim();
+      const msg = document.getElementById("dl-msg");
+      if (!url) { msg.textContent = "Enter a URL first."; return; }
+      msg.textContent = "Downloading...";
+      const res = await fetch(`${API}/api/tools/run`, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ tool: "download_file", url, dest: dest || undefined, workspace }),
+      });
+      const d = await res.json();
+      msg.textContent = d.ok ? `Downloaded! ${d.output.replace(/\s+/g, " ")}` : `Error: ${d.error}`;
+      refreshLogs();
+    });
+
+    document.getElementById("btn-export-chat").addEventListener("click", () => {
+      const md = chatHistory.map((m) => `### ${m.role.toUpperCase()}\n\n${m.content}\n`).join("\n---\n\n");
+      const blob = new Blob([md || "# Whisper APEX Chat\n"], { type: "text/markdown" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `whisper-apex-chat-${Date.now()}.md`;
+      a.click();
+    });
+
+    // Cloud Provider
+    document.getElementById("btn-save-cloud").addEventListener("click", async () => {
+      const base_url = document.getElementById("cloud-url").value.trim();
+      const api_key = document.getElementById("cloud-key").value.trim();
+      const res = await fetch(`${API}/api/providers/configure`, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ id: "cloud", base_url, api_key }),
+      });
+      const d = await res.json();
+      document.getElementById("cloud-msg").textContent = res.ok ? "Cloud provider updated." : `Error: ${d.error}`;
+      refreshProviders();
+    });
+
+    async function loadToolsCatalog() {
+      const res = await fetch(`${API}/api/tools`);
+      const { tools } = await res.json();
+      const box = document.getElementById("tools-catalog");
+      box.innerHTML = "";
+      (tools || []).forEach((t) => {
+        const div = document.createElement("div");
+        div.className = "step-item";
+        div.style.cursor = "pointer";
+        div.innerHTML = `<div><strong>${t.name}</strong> <span style="color:var(--purple);font-size:11px">[${t.category}]</span></div><div style="color:var(--muted);font-size:11px;margin-top:3px">${t.description}</div>`;
+        div.addEventListener("click", () => { document.getElementById("tool-json").value = t.signature; });
+        box.appendChild(div);
+      });
+    }
+
+    document.getElementById("btn-tool-exec").addEventListener("click", async () => {
+      const out = document.getElementById("tool-out");
+      try {
+        const payload = JSON.parse(document.getElementById("tool-json").value);
+        payload.workspace = document.getElementById("agent-ws").value.trim();
+        out.textContent = "Running...";
+        const res = await fetch(`${API}/api/tools/run`, {
+          method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload),
+        });
+        const d = await res.json();
+        out.textContent = JSON.stringify(d, null, 2);
+      } catch (e) {
+        out.textContent = `Error: ${e.message}`;
+      }
+      refreshLogs();
+    });
+
+    loadPersonas();
+    refreshProviders();
+    refreshLogs();
+    setInterval(refreshLogs, 4000);
+  </script>
+</body>
+</html>

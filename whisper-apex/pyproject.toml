@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whisper-apex"
+version = "1.0.0"
+description = "Universal Autonomous AI Agent & Studio — coding, power-shell, browser/web, MCP, persistent memory, persona studio, and offline model tuning powered by Whisper ATLAS, Ollama, llama.cpp, and cloud APIs."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Patrick Kelly Young", email = "patrickkellyyoung-ai@users.noreply.github.com" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+apex = "apex.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["apex*"]

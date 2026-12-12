@@ -1,0 +1,11 @@
+[package]
+name = "atlas_core"
+version = "0.1.0"
+edition = "2021"
+description = "Whisper ATLAS native zero-copy model storage, GGUF/Safetensors parsers, and CPU/CUDA kernels"
+
+[lib]
+name = "atlas_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]

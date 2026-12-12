@@ -1,0 +1,30 @@
+//! Quantization and dequantization kernels for Whisper ATLAS.
+
+pub mod dtypes;
+pub mod gemv_q23_k;
+pub mod gemv_q4_k;
+pub mod gemv_q6_k;
+pub mod gemv_iq2;
+pub mod gemv_iq4_nl;
+pub mod iq2_xs;
+pub mod iq3_xxs;
+pub mod iq_tables;
+pub mod simd_iquants;
+pub mod q3_k;
+pub mod q4_legacy;
+pub mod q5_k;
+pub mod q5_legacy;
+pub mod q4_k;
+pub mod q6_k;
+pub mod q8_k;
+pub mod simd_kquants;
+pub mod q2_k;
+pub mod gemv_q5_k;
+pub mod iq4_nl;
+pub mod iq4_xs;
+pub mod ffi_quant;
+pub mod iq3_s;
+pub mod iq2_s;
+pub mod gemv_iq4_xs;
+pub mod gemv_iq3;
+pub mod ffi_iquant;

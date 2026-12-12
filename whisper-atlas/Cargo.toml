@@ -1,0 +1,3 @@
+[workspace]
+members = ["atlas_core"]
+resolver = "2"

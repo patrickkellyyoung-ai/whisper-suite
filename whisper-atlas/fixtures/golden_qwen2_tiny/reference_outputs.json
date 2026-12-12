@@ -1,0 +1,36 @@
+{
+  "seed": 20991,
+  "prompt_ids": [
+    1,
+    12,
+    34,
+    56,
+    78
+  ],
+  "expected_greedy_next_8": [
+    15,
+    211,
+    47,
+    211,
+    47,
+    211,
+    47,
+    211
+  ],
+  "logits_shape": [
+    1,
+    5,
+    256
+  ],
+  "last_token_top5_ids": [
+    15,
+    159,
+    255,
+    78,
+    18
+  ],
+  "tensor_count": 27,
+  "bias_tensor_count": 6,
+  "model_f32_gguf_sha256": "f6c572383c9117b94188a286a4496e652a961b8b03219cebaa002567bbec92d1",
+  "single_safetensors_sha256": "ef1669ebe5326ce7e3ceb7252892dc07d2ffd5fbec802ce2996ad250824412ed"
+}

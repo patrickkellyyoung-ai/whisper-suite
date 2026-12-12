@@ -1,0 +1,762 @@
+# Whisper ATLAS — Frenzy 1: ATLAS Core + Torch-CUDA Alpha
+
+Architecture: **Hybrid B + D** — Rust Native Core (`atlas_core` via `cargo` + `memmap2`) + Python Control Plane (`atlas`) + Pluggable GPU Backends (`torch-cuda` in Frenzy 1, PyTorch-free `native-cuda` in Frenzy 2).
+Every ticket is sized for **5–20 minutes** of real code + real executable test + sealed receipt. Zero stubs, zero duplicate model weights.
+- **Total Tickets**: **182** (`S=61`, `M=101`, `L=19`, `XL=1`)
+- **Total Agora Points (60/100/150/200 calibrated)**: **55,860 pts** *(avg 306.9 pts/ticket; ~36,309 pts on 60/80 scale)*
+
+
+## Epic 1 — Core Runtime Interfaces, Lifecycle, Errors & Config (18 tickets)
+
+- **`ATLAS-001`** (`S` · `210 pts`) — **Typed AtlasError hierarchy & error codes**
+  - File: `atlas/errors.py`
+  - Deliverable: Define structured AtlasError subclasses for invalid model, unsupported arch, unsupported dtype, OOM, backend failure, cancellation, and IO.
+  - Acceptance: Unit tests assert every error exposes code, subsystem, message, and optional cause.
+- **`ATLAS-002`** (`M` · `330 pts`) — **RuntimeState lifecycle state machine**
+  - File: `atlas/lifecycle.py`
+  - Deliverable: Implement CREATED->INITIALIZING->READY->STOPPING->STOPPED/FAILED transitions with strict transition validation and shutdown hooks.
+  - Acceptance: 100 consecutive init/shutdown cycles pass with zero leaked hooks or invalid transitions.
+- **`ATLAS-003`** (`M` · `330 pts`) — **Versioned TOML/JSON configuration schema**
+  - File: `atlas/config.py`
+  - Deliverable: Define AtlasConfig dataclass with schema validation for model roots, ports, thread counts, GPU limits, and default sampling.
+  - Acceptance: Invalid ports, negative memory limits, or bad roots fail validation before startup.
+- **`ATLAS-004`** (`S` · `210 pts`) — **Configuration precedence resolver**
+  - File: `atlas/config_loader.py`
+  - Deliverable: Merge built-in defaults < config file < env vars (ATLAS_*) < CLI overrides and expose effective config provenance.
+  - Acceptance: Automated precedence test verifies conflicting values resolve in exact documented order.
+- **`ATLAS-005`** (`M` · `330 pts`) — **Named model execution profiles**
+  - File: `atlas/profiles.py`
+  - Deliverable: Implement ExecutionProfile (device policy, context_len, batch_limit, kv_dtype, sampling defaults) with JSON persistence.
+  - Acceptance: Three profiles attach to one model without altering source files.
+- **`ATLAS-006`** (`S` · `210 pts`) — **Safe runtime configuration reload**
+  - File: `atlas/config_reload.py`
+  - Deliverable: Differentiate hot-reloadable fields (log_level, max_queue) from restart-required fields (port, backend).
+  - Acceptance: Hot fields update live; unsafe fields return restart_required=True without mutating active state.
+- **`ATLAS-007`** (`M` · `330 pts`) — **Runtime diagnostics & metrics collector**
+  - File: `atlas/diagnostics.py`
+  - Deliverable: Track loaded models, active sessions, measured RAM/VRAM, queued requests, and generated token counters.
+  - Acceptance: Diagnostics distinguish measured values from estimates and update on mock lifecycle events.
+- **`ATLAS-008`** (`S` · `210 pts`) — **Hardware capability detector (CPU/SIMD/GPU)**
+  - File: `atlas/hardware.py`
+  - Deliverable: Detect OS, CPU cores, AVX2/AVX-512 flags, RAM, CUDA GPUs, VRAM free/total, and backend availability.
+  - Acceptance: Report separates hardware detection from backend init status.
+- **`ATLAS-009`** (`M` · `330 pts`) — **Rust `atlas_core` error & status C-ABI**
+  - File: `atlas_core/src/error.rs`
+  - Deliverable: Define repr(C) AtlasStatus codes and thread-local last-error string retrieval for FFI callers.
+  - Acceptance: cargo test verifies error propagation across C-ABI boundary.
+- **`ATLAS-010`** (`M` · `330 pts`) — **Python ctypes/FFI loader for `atlas_core.dll`**
+  - File: `atlas/native_bridge.py`
+  - Deliverable: Load compiled `atlas_core.dll` safely with ABI version check (`atlas_core_abi_version() == 1`).
+  - Acceptance: Bridge loads real compiled DLL and rejects mismatched ABI versions.
+- **`ATLAS-011`** (`S` · `210 pts`) — **Structured JSONL runtime logger**
+  - File: `atlas/logging_util.py`
+  - Deliverable: Create subsystem-tagged JSONL + console logger with configurable verbosity.
+  - Acceptance: Log test verifies JSON validity and subsystem filtering.
+- **`ATLAS-012`** (`M` · `330 pts`) — **Protected acceptance test runner wrapper**
+  - File: `tests/run_protected.py`
+  - Deliverable: Execute pytest + cargo test + mutation anti-cheat scan and emit sealed JSON verification report.
+  - Acceptance: Deliberately failing test causes non-zero exit code.
+- **`ATLAS-013`** (`S` · `210 pts`) — **Golden fixture loader helper**
+  - File: `tests/fixture_helpers.py`
+  - Deliverable: Provide deterministic paths and SHA-256 verification for `fixtures/golden_llama_tiny`.
+  - Acceptance: Asserts all 4 golden formats and corrupt fixtures exist and match expected hashes.
+- **`ATLAS-014`** (`M` · `330 pts`) — **Mock runtime integration harness**
+  - File: `tests/test_epic1_runtime.py`
+  - Deliverable: Instantiate mock TensorSource, Tokenizer, Architecture, and Backend to verify full lifecycle wiring.
+  - Acceptance: No execution subsystem imports HTTP or dashboard modules.
+- **`ATLAS-015`** (`S` · `210 pts`) — **No-copy filesystem snapshot auditor**
+  - File: `atlas/nocopy_audit.py`
+  - Deliverable: Capture recursive file list, sizes, and mtimes before/after any operation and detect unauthorized weight writes.
+  - Acceptance: Detects a synthetic 1MB duplicate file write and passes when zero weight files are added.
+- **`ATLAS-016`** (`M` · `330 pts`) — **Session ID & cancellation token primitive**
+  - File: `atlas/cancellation.py`
+  - Deliverable: Thread-safe CancellationToken supporting cooperative checks, callbacks, and timeouts.
+  - Acceptance: Concurrent cancellation test terminates target token without affecting sibling tokens.
+- **`ATLAS-017`** (`S` · `210 pts`) — **Model compatibility report formatter**
+  - File: `atlas/compat_report.py`
+  - Deliverable: Render 6-stage honest compatibility ladder (DISCOVERED..INFERENCE_VERIFIED) to JSON and CLI table.
+  - Acceptance: Recognized-but-unsupported model never reports supported=True.
+- **`ATLAS-018`** (`L` · `480 pts`) — **Epic 1 end-to-end integration & verification suite**
+  - File: `tests/test_epic1_integration.py`
+  - Deliverable: Verify lifecycle, config precedence, native DLL ABI, diagnostics, and no-copy auditor together.
+  - Acceptance: All Epic 1 tests pass with zero warnings.
+
+## Epic 2 — Reference-Based SQLite Registry & Source Monitoring (18 tickets)
+
+- **`ATLAS-019`** (`M` · `330 pts`) — **SQLite registry schema & migrations**
+  - File: `atlas/registry_db.py`
+  - Deliverable: Create versioned SQLite WAL schema for models, profiles, fingerprints, and compatibility states.
+  - Acceptance: Schema initializes cleanly and survives repeated migrations.
+- **`ATLAS-020`** (`M` · `330 pts`) — **Canonical path & lightweight fingerprint generator**
+  - File: `atlas/fingerprint.py`
+  - Deliverable: Compute fast partial fingerprint (file size + first/last 64KB SHA-256 + shard manifest hash) without reading full multi-GB weights.
+  - Acceptance: Fingerprints a fixture in <10ms without copying or full-file allocation.
+- **`ATLAS-021`** (`M` · `330 pts`) — **Reference-based model registration**
+  - File: `atlas/registry.py`
+  - Deliverable: Implement `register_model(path, alias)` storing only canonical reference and metadata.
+  - Acceptance: Registers external GGUF and Safetensors dir with 0 bytes copied.
+- **`ATLAS-022`** (`S` · `210 pts`) — **Model unregister & metadata update**
+  - File: `atlas/registry.py`
+  - Deliverable: Implement `unregister_model(id)` and `rename_model(id, alias)` touching only SQLite rows.
+  - Acceptance: Unregistering deletes zero source files on disk.
+- **`ATLAS-023`** (`M` · `330 pts`) — **Shared multi-profile model references**
+  - File: `atlas/registry.py`
+  - Deliverable: Attach multiple execution profiles to one physical model record.
+  - Acceptance: 3 profiles share 1 source path; filesystem audit proves zero duplicate weights.
+- **`ATLAS-024`** (`M` · `330 pts`) — **Source availability monitor (AVAILABLE/MISSING/CHANGED)**
+  - File: `atlas/source_monitor.py`
+  - Deliverable: Check existence, permissions, size, mtime, and fingerprint drift against registered record.
+  - Acceptance: Moving or modifying a fixture immediately transitions state to MISSING or CHANGED.
+- **`ATLAS-025`** (`S` · `210 pts`) — **Permission & symlink safety validator**
+  - File: `atlas/source_monitor.py`
+  - Deliverable: Detect broken symlinks, unreadable paths, and directory traversal outside allowed roots.
+  - Acceptance: Broken symlink returns INVALID/PERMISSION_DENIED safely.
+- **`ATLAS-026`** (`M` · `330 pts`) — **Registry export/import (metadata only)**
+  - File: `atlas/registry_io.py`
+  - Deliverable: Export/import registry JSON backup referencing paths without embedding weights.
+  - Acceptance: Round-trip export/import restores all models and profiles.
+- **`ATLAS-027`** (`S` · `210 pts`) — **Registry search & filter API**
+  - File: `atlas/registry.py`
+  - Deliverable: Filter registered models by format, architecture, availability, and max estimated RAM.
+  - Acceptance: Filter queries return exact matching subsets.
+- **`ATLAS-028`** (`M` · `330 pts`) — **Directory recursive model scanner**
+  - File: `atlas/discovery.py`
+  - Deliverable: Recursively scan configured roots with max_depth, ignore globs, and cancellation token.
+  - Acceptance: Accurately discovers GGUF files and Safetensors dirs while ignoring junk files.
+- **`ATLAS-029`** (`M` · `330 pts`) — **Binary magic-byte format detector**
+  - File: `atlas/format_detect.py`
+  - Deliverable: Detect GGUF (`GGUF` magic) and Safetensors (valid JSON header length) independent of filename extension.
+  - Acceptance: Renamed valid GGUF is recognized; fake `.gguf` text file returns UNKNOWN.
+- **`ATLAS-030`** (`M` · `330 pts`) — **Metadata-only model inspector**
+  - File: `atlas/inspector.py`
+  - Deliverable: Extract arch, layers, d_model, heads, tensor count, dtypes, and byte size without loading tensor payloads.
+  - Acceptance: Peak memory stays <10MB while inspecting fixtures.
+- **`ATLAS-031`** (`M` · `330 pts`) — **Searchable discovered-model index**
+  - File: `atlas/model_index.py`
+  - Deliverable: Persist discovery index in SQLite with fast rebuild and multi-field filtering.
+  - Acceptance: Deleting index never alters model files; rebuild is deterministic.
+- **`ATLAS-032`** (`S` · `210 pts`) — **Incomplete shard directory detector**
+  - File: `atlas/discovery.py`
+  - Deliverable: Detect Safetensors directories missing one or more shards referenced in `model.safetensors.index.json`.
+  - Acceptance: Incomplete fixture is flagged with exact missing shard filename.
+- **`ATLAS-033`** (`M` · `330 pts`) — **Batch directory auto-registration workflow**
+  - File: `atlas/discovery.py`
+  - Deliverable: Optional register-all-discovered helper skipping already-registered canonical paths.
+  - Acceptance: Running twice is idempotent and creates zero duplicates.
+- **`ATLAS-034`** (`S` · `210 pts`) — **Registry concurrency stress test**
+  - File: `tests/test_registry_concurrency.py`
+  - Deliverable: Run 8 threads reading/updating registry simultaneously under SQLite WAL.
+  - Acceptance: Zero database-locked errors or corrupted rows.
+- **`ATLAS-035`** (`S` · `210 pts`) — **No-copy registration proof test**
+  - File: `tests/test_registry_nocopy.py`
+  - Deliverable: Wrap registration of GGUF + sharded Safetensors with NoCopyAuditor.
+  - Acceptance: Zero weight files created outside source directory.
+- **`ATLAS-036`** (`L` · `480 pts`) — **Epic 2 end-to-end discovery & registry suite**
+  - File: `tests/test_epic2_integration.py`
+  - Deliverable: Discover, inspect, register, monitor drift, restart, and unregister across all fixtures.
+  - Acceptance: All Epic 2 tests pass 100%.
+
+## Epic 3 — Rust `atlas_core` Zero-Copy GGUF Reader (22 tickets)
+
+- **`ATLAS-037`** (`M` · `330 pts`) — **Add read-only OS memory-mapping module in Rust**
+  - File: `atlas_core/src/mmap_file.rs`
+  - Deliverable: Implement cross-platform read-only file mapping (`CreateFileMapping`/`MapViewOfFile` on Windows, `mmap` on Unix) with RAII Drop.
+  - Acceptance: Maps golden GGUF read-only and cleanly unmaps on drop.
+- **`ATLAS-038`** (`M` · `330 pts`) — **Safe bounds-checked binary cursor**
+  - File: `atlas_core/src/cursor.rs`
+  - Deliverable: Implement little-endian u8/u32/u64/f32/string reader rejecting out-of-bounds lengths before allocation.
+  - Acceptance: Truncated buffer returns Err instead of panicking.
+- **`ATLAS-039`** (`M` · `330 pts`) — **GGUF v2/v3 header parser**
+  - File: `atlas_core/src/gguf/header.rs`
+  - Deliverable: Parse magic, version (2 or 3), tensor_count, and kv_count with upper-bound sanity checks.
+  - Acceptance: Valid golden GGUF parses; `bad_magic.gguf` and `truncated.gguf` fail cleanly.
+- **`ATLAS-040`** (`L` · `480 pts`) — **GGUF metadata KV value decoder**
+  - File: `atlas_core/src/gguf/metadata.rs`
+  - Deliverable: Decode all 13 GGUF value types including nested STRING/INT/FLOAT arrays.
+  - Acceptance: All golden fixture metadata keys match expected values exactly.
+- **`ATLAS-041`** (`M` · `330 pts`) — **GGUF tensor info table parser**
+  - File: `atlas_core/src/gguf/tensors.rs`
+  - Deliverable: Parse tensor names, ndims, shape, GGML dtype, and relative byte offset.
+  - Acceptance: All 21 tensors in `model_f32.gguf` resolve with exact shapes.
+- **`ATLAS-042`** (`M` · `330 pts`) — **GGUF alignment & tensor byte-range validator**
+  - File: `atlas_core/src/gguf/tensors.rs`
+  - Deliverable: Compute aligned `data_start`, verify every tensor's `[start, end)` fits inside file length.
+  - Acceptance: Out-of-bounds offset fixture is rejected before mapping views.
+- **`ATLAS-043`** (`M` · `330 pts`) — **GGUF quantization descriptor table (F32/F16/BF16/Q8_0/Q4_0/I8)**
+  - File: `atlas_core/src/gguf/quant.rs`
+  - Deliverable: Define block sizes, byte widths, and supported flags for GGML dtypes.
+  - Acceptance: Unsupported GGML types return explicit UnsupportedDType error.
+- **`ATLAS-044`** (`M` · `330 pts`) — **Zero-copy GGUF tensor view accessor**
+  - File: `atlas_core/src/gguf/reader.rs`
+  - Deliverable: Return borrowed byte slices `&[u8]` directly into the `mmap` region with reference-counted mapping handle.
+  - Acceptance: Read float values match PyTorch reference weights to 0.0 error.
+- **`ATLAS-045`** (`M` · `330 pts`) — **GGUF metadata-only open mode**
+  - File: `atlas_core/src/gguf/reader.rs`
+  - Deliverable: Parse header + KVs + tensor table without touching tensor data pages.
+  - Acceptance: Completes in <2ms on golden fixtures.
+- **`ATLAS-046`** (`M` · `330 pts`) — **Expose GGUF reader C-ABI (`atlas_gguf_open/close/info/view`)**
+  - File: `atlas_core/src/gguf/ffi.rs`
+  - Deliverable: Export safe opaque handle C functions returning metadata JSON, tensor list JSON, and raw pointer+len view.
+  - Acceptance: C-ABI roundtrip test passes from Rust.
+- **`ATLAS-047`** (`M` · `330 pts`) — **Python `GgufTensorSource` wrapping `atlas_core`**
+  - File: `atlas/sources/gguf_source.py`
+  - Deliverable: Implement `TensorSource` ABC backed by `atlas_core` zero-copy memoryview.
+  - Acceptance: Reads all 21 tensors from `model_f32.gguf` and `model_q8_0.gguf`.
+- **`ATLAS-048`** (`S` · `210 pts`) — **GGUF embedded tokenizer metadata extractor**
+  - File: `atlas/sources/gguf_source.py`
+  - Deliverable: Extract `tokenizer.ggml.tokens`, `scores`, `merges`, `bos_token_id`, `eos_token_id`.
+  - Acceptance: Correctly extracts embedded tokenizer metadata when present.
+- **`ATLAS-049`** (`S` · `210 pts`) — **GGUF architecture key normalizer**
+  - File: `atlas/sources/gguf_source.py`
+  - Deliverable: Normalize `llama.*` / `qwen2.*` keys into canonical `ArchConfig` dict.
+  - Acceptance: Golden GGUF produces identical `ArchConfig` to `config.json`.
+- **`ATLAS-050`** (`M` · `330 pts`) — **GGUF Q8_0 / I8 scale extraction & descriptor**
+  - File: `atlas/sources/gguf_source.py`
+  - Deliverable: Parse block scales or `atlas.q8_scales_json` for quantized fixtures.
+  - Acceptance: Dequantized `model_q8_0.gguf` weights match F32 within max_abs < 0.02.
+- **`ATLAS-051`** (`S` · `210 pts`) — **GGUF reference-counted lifetime stress test**
+  - File: `atlas_core/tests/gguf_lifetime.rs`
+  - Deliverable: Open/read/close 200 times in a loop and across threads.
+  - Acceptance: Zero leaks, zero use-after-free, file handle cleanly released on Windows.
+- **`ATLAS-052`** (`M` · `330 pts`) — **GGUF corrupt & fuzz-input safety tests**
+  - File: `atlas_core/tests/gguf_corrupt.rs`
+  - Deliverable: Test bad magic, huge kv_count, truncated string, overlapping/OOB offsets.
+  - Acceptance: Every corrupt input returns structured error without panic.
+- **`ATLAS-053`** (`S` · `210 pts`) — **GGUF vs Safetensors parity check helper**
+  - File: `tests/test_gguf_parity.py`
+  - Deliverable: Verify every tensor read from `model_f32.gguf` matches `single_safetensors/model.safetensors` bit-for-bit.
+  - Acceptance: Max absolute difference is exactly 0.0 across all 21 tensors.
+- **`ATLAS-054`** (`S` · `210 pts`) — **GGUF file-immutability audit test**
+  - File: `tests/test_gguf_nocopy.py`
+  - Deliverable: Verify SHA-256 of source GGUF and workspace file list are unchanged after full load/unload.
+  - Acceptance: Hash identical and zero extra weight files created.
+- **`ATLAS-055`** (`M` · `330 pts`) — **GGUF partial-read benchmark & diagnostics**
+  - File: `tests/bench_gguf_open.py`
+  - Deliverable: Measure metadata open latency and resident memory.
+  - Acceptance: Reports honest measured ms and MB.
+- **`ATLAS-056`** (`S` · `210 pts`) — **GGUF unsupported-quant error UX test**
+  - File: `tests/test_gguf_errors.py`
+  - Deliverable: Verify synthetic IQ1_S tensor triggers clear `UNSUPPORTED_DTYPE` message.
+  - Acceptance: Returns typed AtlasError with exact tensor name and dtype.
+- **`ATLAS-057`** (`S` · `210 pts`) — **Rust `atlas_core` release build script**
+  - File: `scripts/build_atlas_core.py`
+  - Deliverable: Build `atlas_core` DLL via `cargo build --release` and copy artifact to `atlas/_native/`.
+  - Acceptance: Produces loadable `atlas_core.dll` cleanly.
+- **`ATLAS-058`** (`L` · `480 pts`) — **Epic 3 full GGUF Rust+Python integration suite**
+  - File: `tests/test_epic3_gguf.py`
+  - Deliverable: Run cargo tests + Python GgufTensorSource tests + parity + no-copy tests.
+  - Acceptance: 100% pass with zero warnings.
+
+## Epic 4 — Rust `atlas_core` Zero-Copy Safetensors & Sharded Loader (20 tickets)
+
+- **`ATLAS-059`** (`M` · `330 pts`) — **Safetensors header length & JSON parser in Rust**
+  - File: `atlas_core/src/safetensors/header.rs`
+  - Deliverable: Read u64 header length (capped at 100MB), parse tensor entries, shapes, dtypes, and data_offsets.
+  - Acceptance: Valid fixture parses; `bad_header.safetensors` rejected safely.
+- **`ATLAS-060`** (`M` · `330 pts`) — **Safetensors offset & overlap validator**
+  - File: `atlas_core/src/safetensors/header.rs`
+  - Deliverable: Validate `start <= end`, monotonic bounds inside file size, and byte-size == numel * dtype_width.
+  - Acceptance: Overlapping or truncated tensor regions fail cleanly.
+- **`ATLAS-061`** (`M` · `330 pts`) — **Zero-copy Safetensors `mmap` tensor view**
+  - File: `atlas_core/src/safetensors/reader.rs`
+  - Deliverable: Return borrowed `&[u8]` slices directly into read-only mapped Safetensors file.
+  - Acceptance: Read tensors match PyTorch golden reference with 0.0 error.
+- **`ATLAS-062`** (`M` · `330 pts`) — **Safetensors F16/BF16/F32 dtype validation**
+  - File: `atlas_core/src/safetensors/dtypes.rs`
+  - Deliverable: Validate F32, F16, BF16, I8, U8, I32 and reject unsupported dtypes explicitly.
+  - Acceptance: Known numeric vectors decode accurately.
+- **`ATLAS-063`** (`M` · `330 pts`) — **Safetensors C-ABI FFI exports**
+  - File: `atlas_core/src/safetensors/ffi.rs`
+  - Deliverable: Export `atlas_st_open/close/list/view` opaque handle functions.
+  - Acceptance: C-ABI unit test passes.
+- **`ATLAS-064`** (`M` · `330 pts`) — **Python `SafetensorsTensorSource` (single file)**
+  - File: `atlas/sources/safetensors_source.py`
+  - Deliverable: Implement `TensorSource` ABC over `atlas_core` zero-copy views + sibling `config.json`.
+  - Acceptance: Reads all 21 tensors from `single_safetensors/` with 0 bytes copied.
+- **`ATLAS-065`** (`L` · `480 pts`) — **Sharded Safetensors index (`model.safetensors.index.json`) loader**
+  - File: `atlas/sources/sharded_safetensors.py`
+  - Deliverable: Resolve logical tensor names across N shard files with lazy per-shard mmap opening.
+  - Acceptance: Reads all 21 tensors seamlessly across 2 shards without merging files.
+- **`ATLAS-066`** (`S` · `210 pts`) — **Missing-shard & corrupted-shard error diagnostics**
+  - File: `atlas/sources/sharded_safetensors.py`
+  - Deliverable: Report exact missing shard filename and affected tensor names.
+  - Acceptance: Removing shard 2 produces structured `MISSING_SHARD` error.
+- **`ATLAS-067`** (`M` · `330 pts`) — **Universal `open_tensor_source(path)` factory**
+  - File: `atlas/sources/factory.py`
+  - Deliverable: Auto-detect GGUF vs single Safetensors vs sharded Safetensors and return unified `TensorSource`.
+  - Acceptance: Same inspection code runs identically on all 3 golden fixtures.
+- **`ATLAS-068`** (`M` · `330 pts`) — **Declarative logical tensor name mapper**
+  - File: `atlas/sources/name_map.py`
+  - Deliverable: Map HF (`model.layers.0.self_attn.q_proj.weight`) and GGUF (`blk.0.attn_q.weight`) names to canonical logical names.
+  - Acceptance: Both naming conventions resolve to identical logical keys.
+- **`ATLAS-069`** (`M` · `330 pts`) — **Reference-counted `TensorSource` lifetime manager**
+  - File: `atlas/sources/lifetime.py`
+  - Deliverable: Track active tensor views and release OS mmap handles only when refcount reaches 0.
+  - Acceptance: 200 load/unload cycles release all Windows file handles cleanly.
+- **`ATLAS-070`** (`S` · `210 pts`) — **Source integrity re-check before execution**
+  - File: `atlas/sources/integrity.py`
+  - Deliverable: Verify file size & mtime haven't changed since registration before creating execution buffers.
+  - Acceptance: Modified file is rejected before inference.
+- **`ATLAS-071`** (`S` · `210 pts`) — **BF16->F32 & F16->F32 deterministic converter**
+  - File: `atlas_core/src/convert.rs`
+  - Deliverable: Fast conversion helpers for backends requiring F32/F16.
+  - Acceptance: Bit-exact test against IEEE-754 / BF16 vectors.
+- **`ATLAS-072`** (`S` · `210 pts`) — **Safetensors corrupt header & fuzz tests**
+  - File: `atlas_core/tests/st_corrupt.rs`
+  - Deliverable: Test huge header_len, invalid UTF-8, negative offsets, OOB offsets.
+  - Acceptance: Zero panics; structured errors returned.
+- **`ATLAS-073`** (`S` · `210 pts`) — **Sharded vs single Safetensors bit-parity test**
+  - File: `tests/test_st_parity.py`
+  - Deliverable: Assert every tensor in `sharded_safetensors` equals `single_safetensors` bit-for-bit.
+  - Acceptance: 0.0 max difference across all 21 tensors.
+- **`ATLAS-074`** (`S` · `210 pts`) — **Sharded no-copy & no-merge audit test**
+  - File: `tests/test_st_nocopy.py`
+  - Deliverable: Verify opening and reading sharded model creates zero merged files.
+  - Acceptance: NoCopyAuditor reports 0 weight writes.
+- **`ATLAS-075`** (`M` · `330 pts`) — **Universal tensor inspection CLI helper**
+  - File: `atlas/sources/inspect_util.py`
+  - Deliverable: Dump tensor table (name, shape, dtype, MB, shard) identically for GGUF and Safetensors.
+  - Acceptance: Produces identical schema output for both formats.
+- **`ATLAS-076`** (`S` · `210 pts`) — **Lazy shard eviction test**
+  - File: `tests/test_shard_lazy.py`
+  - Deliverable: Verify only shard 1 is mapped when only shard 1 tensors are requested.
+  - Acceptance: Open shard count equals 1 until shard 2 tensor is accessed.
+- **`ATLAS-077`** (`S` · `210 pts`) — **Cross-format metadata normalizer**
+  - File: `atlas/sources/meta_norm.py`
+  - Deliverable: Unify GGUF KV metadata and HF `config.json` into a single `ModelMetadata` object.
+  - Acceptance: Golden GGUF and Golden Safetensors yield identical `ModelMetadata`.
+- **`ATLAS-078`** (`L` · `480 pts`) — **Epic 4 full Safetensors & Universal TensorSource suite**
+  - File: `tests/test_epic4_sources.py`
+  - Deliverable: End-to-end tests across GGUF, single ST, sharded ST, and corrupt fixtures.
+  - Acceptance: All Epic 4 tests pass.
+
+## Epic 5 — Architecture Registry, Compatibility Engine & Tokenization (22 tickets)
+
+- **`ATLAS-079`** (`M` · `330 pts`) — **Pluggable `ArchitectureRegistry`**
+  - File: `atlas/arch/registry.py`
+  - Deliverable: Register/lookup `ModelArchitecture` plugins by canonical arch ID without modifying core runtime.
+  - Acceptance: Minimal dummy test architecture registers and validates cleanly.
+- **`ATLAS-080`** (`M` · `330 pts`) — **Architecture identifier from GGUF & HF config**
+  - File: `atlas/arch/identify.py`
+  - Deliverable: Identify `llama`, `qwen2`, `mistral`, `gemma`, etc. strictly from metadata—never filenames.
+  - Acceptance: Unknown arch returns None/UNKNOWN rather than guessing.
+- **`ATLAS-081`** (`M` · `330 pts`) — **Llama-family architecture plugin**
+  - File: `atlas/arch/llama.py`
+  - Deliverable: Define required tensors, GQA/RoPE/RMSNorm/SwiGLU config validation, and logical tensor map for Llama.
+  - Acceptance: Validates all 3 golden Llama fixtures to `TENSORS_SUPPORTED`.
+- **`ATLAS-082`** (`M` · `330 pts`) — **Qwen2-family architecture plugin**
+  - File: `atlas/arch/qwen2.py`
+  - Deliverable: Support Qwen2 attention QKV biases, sliding window metadata, and config validation.
+  - Acceptance: Validates Qwen2 fixture and rejects missing bias tensors.
+- **`ATLAS-083`** (`M` · `330 pts`) — **Pre-execution architecture & tensor validator**
+  - File: `atlas/arch/validator.py`
+  - Deliverable: Verify layer count, d_model/n_heads divisibility, even head_dim, required tensors, and shapes before allocation.
+  - Acceptance: Incomplete fixture fails cleanly before allocating KV cache.
+- **`ATLAS-084`** (`M` · `330 pts`) — **6-Stage Honest Compatibility Evaluator**
+  - File: `atlas/arch/compat.py`
+  - Deliverable: Evaluate DISCOVERED -> PARSED -> ARCH_RECOGNIZED -> TENSORS_SUPPORTED -> BACKEND_SUPPORTED -> INFERENCE_VERIFIED with exact failure reasons.
+  - Acceptance: Unsupported arch/quant produces actionable explanation.
+- **`ATLAS-085`** (`M` · `330 pts`) — **Tokenizer asset discovery (HF & GGUF)**
+  - File: `atlas/tokenizer/discover.py`
+  - Deliverable: Locate `tokenizer.json`, `tokenizer_config.json`, or embedded GGUF vocab beside original model without copying.
+  - Acceptance: Finds sibling tokenizer assets cleanly.
+- **`ATLAS-086`** (`M` · `330 pts`) — **BPE tokenizer wrapper (`tokenizers` + pure fallback)**
+  - File: `atlas/tokenizer/bpe.py`
+  - Deliverable: Implement `TokenizerAdapter` with exact encode/decode, BOS/EOS handling, and special tokens.
+  - Acceptance: Roundtrip & token IDs match reference tokenizer.
+- **`ATLAS-087`** (`M` · `330 pts`) — **GGUF-embedded vocab BPE tokenizer**
+  - File: `atlas/tokenizer/gguf_tok.py`
+  - Deliverable: Build runnable tokenizer directly from `tokenizer.ggml.tokens` & `merges` inside GGUF.
+  - Acceptance: Encodes/decodes sample text identically to reference.
+- **`ATLAS-088`** (`M` · `330 pts`) — **Chat template engine (ChatML, Llama-3, raw)**
+  - File: `atlas/tokenizer/chat_template.py`
+  - Deliverable: Format system/user/assistant/tool messages into model-specific prompt strings; reject unsupported roles.
+  - Acceptance: Reference conversations match expected formatted strings.
+- **`ATLAS-089`** (`S` · `210 pts`) — **Special-token & stop-token resolver**
+  - File: `atlas/tokenizer/specials.py`
+  - Deliverable: Resolve BOS, EOS, EOT (`<|eot_id|>`, `<|im_end|>`) IDs from config + tokenizer.
+  - Acceptance: Correctly returns all stop token IDs for Llama-3 and Qwen2.
+- **`ATLAS-090`** (`S` · `210 pts`) — **Byte-fallback & UTF-8 incremental stream decoder**
+  - File: `atlas/tokenizer/stream_decode.py`
+  - Deliverable: Buffer partial multi-byte UTF-8 tokens during streaming so emojis/unicode never emit replacement chars.
+  - Acceptance: Streaming multi-byte UTF-8 sequence decodes cleanly token-by-token.
+- **`ATLAS-091`** (`M` · `330 pts`) — **Tokenizer determinism & corpus parity test**
+  - File: `tests/test_tokenizer_parity.py`
+  - Deliverable: Compare encoded IDs against reference across ASCII, code, JSON, and Unicode.
+  - Acceptance: 100% exact token ID match.
+- **`ATLAS-092`** (`S` · `210 pts`) — **Architecture config schema validator**
+  - File: `atlas/arch/config_schema.py`
+  - Deliverable: Validate numeric ranges (rope_theta > 0, eps > 0, vocab_size > 0).
+  - Acceptance: Invalid negative/zero hyperparams fail with typed error.
+- **`ATLAS-093`** (`M` · `330 pts`) — **Execution preflight gate**
+  - File: `atlas/preflight.py`
+  - Deliverable: Combine source integrity, arch validation, tokenizer check, backend check, and VRAM/RAM budget check.
+  - Acceptance: Blocks unsupported runs before heavy allocation.
+- **`ATLAS-094`** (`S` · `210 pts`) — **Compatibility matrix JSON generator**
+  - File: `atlas/arch/matrix.py`
+  - Deliverable: Emit machine-readable matrix of tested (format, arch, dtype, backend) tuples.
+  - Acceptance: Only verified combinations are marked verified=True.
+- **`ATLAS-095`** (`S` · `210 pts`) — **Unknown-architecture graceful rejection test**
+  - File: `tests/test_unknown_arch.py`
+  - Deliverable: Feed synthetic `mamba_v99` metadata and assert honest `PARSED` (not runnable) status.
+  - Acceptance: Explains exact reason without crashing.
+- **`ATLAS-096`** (`S` · `210 pts`) — **Missing-tensor rejection test**
+  - File: `tests/test_missing_tensor.py`
+  - Deliverable: Drop `model.layers.1.mlp.down_proj.weight` and verify preflight fails cleanly.
+  - Acceptance: Reports exact missing tensor name.
+- **`ATLAS-097`** (`S` · `210 pts`) — **Chat template edge-case tests**
+  - File: `tests/test_chat_templates.py`
+  - Deliverable: Test empty system prompt, multi-turn alternation, and tool-call messages.
+  - Acceptance: All template cases match expected output.
+- **`ATLAS-098`** (`S` · `210 pts`) — **Tokenizer zero-copy asset audit**
+  - File: `tests/test_tok_nocopy.py`
+  - Deliverable: Verify tokenizer discovery never copies model or vocab files.
+  - Acceptance: Zero files written.
+- **`ATLAS-099`** (`S` · `210 pts`) — **Qwen2 synthetic fixture generator**
+  - File: `scripts/generate_qwen2_fixture.py`
+  - Deliverable: Generate tiny 2-layer Qwen2 fixture with QKV biases + expected logits for regression testing.
+  - Acceptance: Produces verified Qwen2 golden fixture.
+- **`ATLAS-100`** (`L` · `480 pts`) — **Epic 5 full Architecture & Tokenizer verification suite**
+  - File: `tests/test_epic5_arch_tok.py`
+  - Deliverable: Verify Llama + Qwen2 identification, compatibility ladder, preflight, and tokenization.
+  - Acceptance: All Epic 5 tests pass.
+
+## Epic 6 — CPU Kernels (Rust `atlas_core`) + Quantized Q8_0/Q4_0 Execution (26 tickets)
+
+- **`ATLAS-101`** (`M` · `330 pts`) — **Runtime tensor descriptor & stride layout in Rust**
+  - File: `atlas_core/src/tensor.rs`
+  - Deliverable: Implement shape, strides, contiguity check, and view slicing.
+  - Acceptance: Shape/stride/non-contiguous view tests pass.
+- **`ATLAS-102`** (`M` · `330 pts`) — **Reference CPU FP32 MatMul kernel in Rust**
+  - File: `atlas_core/src/ops/matmul.rs`
+  - Deliverable: Implement cache-blocked tiled F32 `C = A @ B^T` kernel.
+  - Acceptance: Matches NumPy/PyTorch reference within atol=1e-5.
+- **`ATLAS-103`** (`L` · `480 pts`) — **Multi-threaded CPU MatMul dispatch (parallel rows)**
+  - File: `atlas_core/src/ops/matmul_par.rs`
+  - Deliverable: Parallelize outer rows across configurable CPU thread pool without data races.
+  - Acceptance: Bit-equivalent to single-thread matmul; measurable speedup on 512x512.
+- **`ATLAS-104`** (`M` · `330 pts`) — **Elementwise ops (Add, Mul, Scale, SiLU, GELU)**
+  - File: `atlas_core/src/ops/elementwise.rs`
+  - Deliverable: Implement exact elementwise math and SwiGLU activation.
+  - Acceptance: Matches PyTorch reference within atol=1e-6.
+- **`ATLAS-105`** (`M` · `330 pts`) — **RMSNorm & LayerNorm CPU kernels**
+  - File: `atlas_core/src/ops/norm.rs`
+  - Deliverable: Implement RMSNorm (`x * rsqrt(mean(x^2)+eps) * w`) and LayerNorm.
+  - Acceptance: Matches golden reference fixtures within atol=1e-6.
+- **`ATLAS-106`** (`M` · `330 pts`) — **Rotary Position Embedding (RoPE) CPU kernel**
+  - File: `atlas_core/src/ops/rope.rs`
+  - Deliverable: Implement configurable `rope_theta` and position offset RoPE.
+  - Acceptance: Matches PyTorch RoPE at positions 0, 1, 17, 128.
+- **`ATLAS-107`** (`M` · `330 pts`) — **Numerically stable Softmax & Causal Mask**
+  - File: `atlas_core/src/ops/softmax.rs`
+  - Deliverable: Implement max-subtracted softmax and causal `-inf` masking.
+  - Acceptance: Handles extreme logits without NaN/Inf.
+- **`ATLAS-108`** (`L` · `480 pts`) — **Grouped-Query Causal Attention (GQA) CPU kernel**
+  - File: `atlas_core/src/ops/attention.rs`
+  - Deliverable: Implement Q/K/V head grouping, scaled dot-product, causal mask, and weighted V sum.
+  - Acceptance: Matches PyTorch SDPA on golden GQA fixture within atol=1e-5.
+- **`ATLAS-109`** (`M` · `330 pts`) — **Token embedding lookup kernel**
+  - File: `atlas_core/src/ops/embed.rs`
+  - Deliverable: Bounds-checked embedding lookup directly from mapped F32/F16/Q8 weights.
+  - Acceptance: Out-of-range token ID returns structured error.
+- **`ATLAS-110`** (`L` · `480 pts`) — **Q8_0 / I8 quantized CPU MatMul kernel**
+  - File: `atlas_core/src/ops/quant_q8.rs`
+  - Deliverable: Implement real int8 quantized dot-product + scale multiplication.
+  - Acceptance: Matches dequantized F32 matmul within documented tolerance.
+- **`ATLAS-111`** (`L` · `480 pts`) — **Q4_0 nibble-packed quantized CPU MatMul kernel**
+  - File: `atlas_core/src/ops/quant_q4.rs`
+  - Deliverable: Implement real 4-bit block dequant-on-the-fly MatMul (32-weight blocks + f16 scale).
+  - Acceptance: Matches dequantized reference within documented tolerance.
+- **`ATLAS-112`** (`M` · `330 pts`) — **Quantized kernel dtype dispatch router**
+  - File: `atlas_core/src/ops/dispatch.rs`
+  - Deliverable: Route MatMul by weight dtype (F32, F16, Q8_0, Q4_0) and reject unsupported dtypes.
+  - Acceptance: Unsupported dtype fails explicitly instead of silently casting.
+- **`ATLAS-113`** (`M` · `330 pts`) — **CPU aligned buffer allocator & memory accounting**
+  - File: `atlas_core/src/alloc.rs`
+  - Deliverable: 64-byte aligned buffer pool tracking live allocated bytes.
+  - Acceptance: Allocated bytes return to 0 after drop.
+- **`ATLAS-114`** (`M` · `330 pts`) — **Complete Llama Transformer block in Rust**
+  - File: `atlas_core/src/model/block.rs`
+  - Deliverable: Wire RMSNorm -> QKV -> RoPE -> GQA -> O_proj -> Residual -> RMSNorm -> SwiGLU -> Residual.
+  - Acceptance: Matches golden single-block reference output within atol=1e-4.
+- **`ATLAS-115`** (`L` · `480 pts`) — **Complete Llama forward pass in Rust (`atlas_core`)**
+  - File: `atlas_core/src/model/llama.rs`
+  - Deliverable: Execute embeddings -> N blocks -> final norm -> lm_head logits directly from `TensorSource`.
+  - Acceptance: Matches `expected_logits_f32.npy` within max_abs < 1e-4.
+- **`ATLAS-116`** (`M` · `330 pts`) — **Contiguous KV Cache in Rust**
+  - File: `atlas_core/src/kv_cache.rs`
+  - Deliverable: Allocate/append/read/reset per-layer K/V buffers with byte accounting.
+  - Acceptance: Cached step-by-step decode matches full-sequence prefill logits within 1e-4.
+- **`ATLAS-117`** (`M` · `330 pts`) — **C-ABI CPU Backend FFI (`atlas_cpu_load/forward/unload`)**
+  - File: `atlas_core/src/backend_cpu_ffi.rs`
+  - Deliverable: Expose Rust CPU model loading, KV cache session, and forward pass to Python.
+  - Acceptance: Python loads golden GGUF via Rust CPU backend and gets exact logits.
+- **`ATLAS-118`** (`M` · `330 pts`) — **Python `CpuNativeBackend` implementing `ExecutionBackend`**
+  - File: `atlas/backends/cpu_native.py`
+  - Deliverable: Wrap `atlas_core` CPU FFI behind `ExecutionBackend` ABC.
+  - Acceptance: Passes full backend contract test without PyTorch.
+- **`ATLAS-119`** (`M` · `330 pts`) — **Numerical comparison harness**
+  - File: `atlas/qa/numerical.py`
+  - Deliverable: Compare candidate logits vs golden reference reporting max_abs, mean_abs, relative_err, and top-5 agreement.
+  - Acceptance: Deliberately perturbed tensor fails harness.
+- **`ATLAS-120`** (`S` · `210 pts`) — **CPU Q8_0 end-to-end golden model test**
+  - File: `tests/test_cpu_q8_golden.py`
+  - Deliverable: Run `model_q8_0.gguf` through `CpuNativeBackend` and verify top-1 token agreement with golden F32.
+  - Acceptance: Top-1 token matches golden reference.
+- **`ATLAS-121`** (`S` · `210 pts`) — **CPU Safetensors end-to-end golden model test**
+  - File: `tests/test_cpu_st_golden.py`
+  - Deliverable: Run `single_safetensors` and `sharded_safetensors` through `CpuNativeBackend`.
+  - Acceptance: Logits match `expected_logits_f32.npy` within 1e-4.
+- **`ATLAS-122`** (`S` · `210 pts`) — **CPU memory-release leak test**
+  - File: `tests/test_cpu_mem_release.py`
+  - Deliverable: Load and unload golden model 25 times checking RSS and allocator byte counter.
+  - Acceptance: Allocator returns to 0 bytes; RSS stabilizes.
+- **`ATLAS-123`** (`M` · `330 pts`) — **CPU execution micro-benchmark**
+  - File: `tests/bench_cpu_kernels.py`
+  - Deliverable: Measure prompt tok/s, decode tok/s, load ms, and RAM MB for F32 and Q8_0.
+  - Acceptance: Emits honest JSON benchmark report with CPU info.
+- **`ATLAS-124`** (`S` · `210 pts`) — **Qwen2 block support in `atlas_core`**
+  - File: `atlas_core/src/model/qwen2.rs`
+  - Deliverable: Add optional QKV bias addition for Qwen2 architecture.
+  - Acceptance: Matches Qwen2 golden fixture logits within 1e-4.
+- **`ATLAS-125`** (`S` · `210 pts`) — **CPU thread-count configurability test**
+  - File: `tests/test_cpu_threads.py`
+  - Deliverable: Verify 1-thread vs 4-thread produces identical logits.
+  - Acceptance: Max diff < 1e-5.
+- **`ATLAS-126`** (`L` · `480 pts`) — **Epic 6 full Rust CPU & Quantization verification suite**
+  - File: `tests/test_epic6_cpu.py`
+  - Deliverable: Run all cargo kernel tests + Python golden GGUF/Safetensors/Q8_0 tests.
+  - Acceptance: 100% pass.
+
+## Epic 7 — Pluggable GPU Backend #1 (`torch-cuda` on Dual RTX 3050s) (20 tickets)
+
+- **`ATLAS-127`** (`M` · `330 pts`) — **Backend registry & auto-selector**
+  - File: `atlas/backends/registry.py`
+  - Deliverable: Register `cpu-native` and `torch-cuda`, probe availability, and select best backend per profile.
+  - Acceptance: Falls back to `cpu-native` cleanly if CUDA disabled.
+- **`ATLAS-128`** (`M` · `330 pts`) — **Zero-copy mmap->tensor bridge (`torch.frombuffer`)**
+  - File: `atlas/backends/torch_bridge.py`
+  - Deliverable: Create PyTorch CPU tensor views directly over `atlas_core` mmap memoryviews with zero disk copies.
+  - Acceptance: Zero extra files created; tensor values match bit-for-bit.
+- **`ATLAS-129`** (`M` · `330 pts`) — **CUDA device probe & dual-RTX-3050 allocator info**
+  - File: `atlas/backends/torch_cuda_device.py`
+  - Deliverable: Enumerate CUDA devices, free/total VRAM, compute capability, BF16/FP16 support.
+  - Acceptance: Reports both RTX 3050 cards accurately.
+- **`ATLAS-130`** (`L` · `480 pts`) — **Llama/Qwen2 `TorchCudaModel` executing directly from `TensorSource`**
+  - File: `atlas/backends/torch_cuda_model.py`
+  - Deliverable: Build model layers on GPU directly from zero-copy mmap tensor views (F32/F16/BF16/Q8_0 dequant on load).
+  - Acceptance: Matches `expected_logits_f32.npy` on CUDA within atol=1e-4.
+- **`ATLAS-131`** (`M` · `330 pts`) — **GPU KV Cache with per-session VRAM accounting**
+  - File: `atlas/backends/torch_kv_cache.py`
+  - Deliverable: Pre-allocate per-layer GPU K/V tensors with exact byte tracking and explicit `.free()`.
+  - Acceptance: Cached GPU decode matches uncached prefill within 1e-4.
+- **`ATLAS-132`** (`L` · `480 pts`) — **Dual-RTX-3050 layer-split & partial CPU/GPU offloading**
+  - File: `atlas/backends/torch_offload.py`
+  - Deliverable: Place layers `0..k` on `cuda:0`, `k..m` on `cuda:1`, and overflow layers on `cpu` per memory budget.
+  - Acceptance: Mixed `cuda:0 + cuda:1` and `cuda:0 + cpu` runs match golden logits.
+- **`ATLAS-133`** (`M` · `330 pts`) — **CUDA OOM & failure recovery guard**
+  - File: `atlas/backends/torch_cuda_backend.py`
+  - Deliverable: Catch `torch.cuda.OutOfMemoryError`, call `empty_cache()`, and either return structured `OOM` error or explicit CPU fallback.
+  - Acceptance: Simulated OOM never crashes runtime or falsely reports GPU success.
+- **`ATLAS-134`** (`M` · `330 pts`) — **`TorchCudaBackend` implementing `ExecutionBackend`**
+  - File: `atlas/backends/torch_cuda_backend.py`
+  - Deliverable: Full `load_model`, `forward`, `unload_model`, `device_info` implementation.
+  - Acceptance: Passes shared `ExecutionBackend` compliance test suite.
+- **`ATLAS-135`** (`S` · `210 pts`) — **GPU unload & VRAM cleanup verification**
+  - File: `tests/test_gpu_cleanup.py`
+  - Deliverable: Load/infer/unload 10 cycles and assert `torch.cuda.memory_allocated()` returns to baseline.
+  - Acceptance: Zero retained GPU allocations after unload.
+- **`ATLAS-136`** (`S` · `210 pts`) — **CPU vs GPU numerical equivalence test (GGUF)**
+  - File: `tests/test_cpu_gpu_parity_gguf.py`
+  - Deliverable: Run `model_f32.gguf` on `cpu-native` and `torch-cuda` and compare logits.
+  - Acceptance: Max diff < 1e-4.
+- **`ATLAS-137`** (`S` · `210 pts`) — **CPU vs GPU numerical equivalence test (Safetensors)**
+  - File: `tests/test_cpu_gpu_parity_st.py`
+  - Deliverable: Run `sharded_safetensors` on `cpu-native` and `torch-cuda` and compare logits.
+  - Acceptance: Max diff < 1e-4.
+- **`ATLAS-138`** (`M` · `330 pts`) — **Q8_0 GGUF direct execution on `torch-cuda`**
+  - File: `tests/test_gpu_q8.py`
+  - Deliverable: Load `model_q8_0.gguf` directly into `torch-cuda` without converting on disk.
+  - Acceptance: Top-1 tokens match golden reference; NoCopyAuditor passes.
+- **`ATLAS-139`** (`S` · `210 pts`) — **GPU placement diagnostics reporter**
+  - File: `atlas/backends/placement_report.py`
+  - Deliverable: Report per-layer device assignment, resident GPU MB, CPU MB, and KV-cache MB.
+  - Acceptance: Separates virtual mmap size from physical VRAM.
+- **`ATLAS-140`** (`M` · `330 pts`) — **Qwen2 direct execution on `torch-cuda`**
+  - File: `tests/test_gpu_qwen2.py`
+  - Deliverable: Run Qwen2 golden fixture on `torch-cuda`.
+  - Acceptance: Matches reference logits within 1e-4.
+- **`ATLAS-141`** (`S` · `210 pts`) — **CUDA stream synchronization & timing profiler**
+  - File: `atlas/backends/cuda_timer.py`
+  - Deliverable: Measure accurate prefill/decode ms using `torch.cuda.Event`.
+  - Acceptance: Reports real measured GPU execution time.
+- **`ATLAS-142`** (`S` · `210 pts`) — **Backend hot-switch test (CPU <-> GPU)**
+  - File: `tests/test_backend_switch.py`
+  - Deliverable: Unload from CPU, reload same registered model on GPU, generate identical greedy tokens.
+  - Acceptance: Identical token sequence on both backends.
+- **`ATLAS-143`** (`M` · `330 pts`) — **VRAM budget estimator for 7B/8B models on dual 3050s**
+  - File: `atlas/memory/vram_planner.py`
+  - Deliverable: Compute optimal layer split across GPU0/GPU1/CPU given `free_vram - reserve_mb`.
+  - Acceptance: Produces valid split plan for 32-layer model on 2x 8GB cards.
+- **`ATLAS-144`** (`S` · `210 pts`) — **GPU no-copy filesystem audit test**
+  - File: `tests/test_gpu_nocopy.py`
+  - Deliverable: Verify full GPU load + generation creates zero duplicate weight files.
+  - Acceptance: NoCopyAuditor passes.
+- **`ATLAS-145`** (`M` · `330 pts`) — **GPU vs CPU micro-benchmark script**
+  - File: `tests/bench_gpu_vs_cpu.py`
+  - Deliverable: Compare load time, TTFT, prefill tok/s, decode tok/s.
+  - Acceptance: Outputs reproducible JSON benchmark.
+- **`ATLAS-146`** (`L` · `480 pts`) — **Epic 7 full Dual-GPU Backend verification suite**
+  - File: `tests/test_epic7_gpu.py`
+  - Deliverable: All GPU parity, offload, OOM, cleanup, and no-copy tests pass.
+  - Acceptance: 100% pass on RTX 3050 hardware.
+
+## Epic 8 — Sampling, Autoregressive Generation Loop & Lifecycle (18 tickets)
+
+- **`ATLAS-147`** (`S` · `210 pts`) — **Greedy argmax sampler**
+  - File: `atlas/sampling/greedy.py`
+  - Deliverable: Deterministic argmax token selection.
+  - Acceptance: Matches expected token IDs on fixed logits.
+- **`ATLAS-148`** (`M` · `330 pts`) — **Temperature & Top-K sampler**
+  - File: `atlas/sampling/topk.py`
+  - Deliverable: Seeded temperature scaling + top-k truncation.
+  - Acceptance: Deterministic with fixed seed; validates temp >= 0, k >= 1.
+- **`ATLAS-149`** (`M` · `330 pts`) — **Top-P (nucleus) & Min-P sampler**
+  - File: `atlas/sampling/topp.py`
+  - Deliverable: Cumulative probability filtering + renormalization.
+  - Acceptance: Boundary tests (p=0.01, p=1.0) pass.
+- **`ATLAS-150`** (`S` · `210 pts`) — **Repetition & frequency/presence penalty processor**
+  - File: `atlas/sampling/penalties.py`
+  - Deliverable: Penalize recently generated tokens without mutating caller logits.
+  - Acceptance: Verified penalty lowers probability of repeated tokens.
+- **`ATLAS-151`** (`M` · `330 pts`) — **Stop-condition engine (EOS, max_tokens, stop strings, cancel)**
+  - File: `atlas/sampling/stop.py`
+  - Deliverable: Stop cleanly without leaking stop-sequence text in output.
+  - Acceptance: Handles multi-token stop strings and mid-stream cancellation.
+- **`ATLAS-152`** (`L` · `480 pts`) — **Streaming autoregressive generation loop**
+  - File: `atlas/engine/generator.py`
+  - Deliverable: Prefill prompt -> iterative cached decode -> sampler -> incremental UTF-8 token yield.
+  - Acceptance: Generates exact `expected_greedy_next_8` tokens on golden model.
+- **`ATLAS-153`** (`M` · `330 pts`) — **Context-length guard & truncation policy**
+  - File: `atlas/engine/context.py`
+  - Deliverable: Enforce `context_length` with configurable `error` or `sliding_truncate` policy.
+  - Acceptance: Over-limit prompt triggers exact configured behavior.
+- **`ATLAS-154`** (`M` · `330 pts`) — **Model lifecycle state machine**
+  - File: `atlas/engine/lifecycle.py`
+  - Deliverable: Manage UNLOADED/LOADING/READY/FAILED/UNLOADING states per model ID with lock protection.
+  - Acceptance: Invalid state transitions rejected.
+- **`ATLAS-155`** (`M` · `330 pts`) — **Multi-model manager & hot switching**
+  - File: `atlas/engine/model_manager.py`
+  - Deliverable: Hold multiple loaded models or switch cleanly on demand without restarting runtime.
+  - Acceptance: Two distinct golden models generate independently correct output.
+- **`ATLAS-156`** (`M` · `330 pts`) — **Idle model eviction & memory-pressure LRU**
+  - File: `atlas/engine/eviction.py`
+  - Deliverable: Unload least-recently-used idle models when memory budget exceeded or idle TTL expires.
+  - Acceptance: Eviction frees RAM/VRAM without touching source files.
+- **`ATLAS-157`** (`M` · `330 pts`) — **Thread-safe request queue & scheduler**
+  - File: `atlas/engine/scheduler.py`
+  - Deliverable: Queue incoming requests with timestamps, priority, max_concurrency, and cancellation handles.
+  - Acceptance: Concurrent requests stay isolated and never mix tokens.
+- **`ATLAS-158`** (`S` · `210 pts`) — **Scheduler latency & throughput telemetry**
+  - File: `atlas/engine/metrics.py`
+  - Deliverable: Record real queue_ms, prefill_ms, decode_ms, ttft_ms, and tok/s per request.
+  - Acceptance: All metrics derived from real request timestamps.
+- **`ATLAS-159`** (`M` · `330 pts`) — **Mid-generation request cancellation test**
+  - File: `tests/test_cancel_generation.py`
+  - Deliverable: Cancel request A at token 3 while request B completes cleanly.
+  - Acceptance: Request A stops and frees KV cache; Request B succeeds.
+- **`ATLAS-160`** (`S` · `210 pts`) — **Deterministic generation reproducibility test**
+  - File: `tests/test_deterministic_gen.py`
+  - Deliverable: Run same prompt 5 times with greedy & seeded temp sampling.
+  - Acceptance: All 5 runs produce identical token IDs.
+- **`ATLAS-161`** (`S` · `210 pts`) — **Concurrent multi-client isolation test**
+  - File: `tests/test_concurrent_gen.py`
+  - Deliverable: Send 4 concurrent prompts and verify zero cross-talk.
+  - Acceptance: Every response matches its own prompt.
+- **`ATLAS-162`** (`S` · `210 pts`) — **Model switching isolation test**
+  - File: `tests/test_model_switch.py`
+  - Deliverable: Alternate Llama and Qwen2 golden fixtures across 6 requests.
+  - Acceptance: Zero state bleed between models.
+- **`ATLAS-163`** (`S` · `210 pts`) — **Idle eviction resource-recovery test**
+  - File: `tests/test_idle_eviction.py`
+  - Deliverable: Set 1s idle TTL, verify automatic unload and reload on next request.
+  - Acceptance: Memory drops on eviction and next request succeeds.
+- **`ATLAS-164`** (`L` · `480 pts`) — **Epic 8 end-to-end Engine & Lifecycle suite**
+  - File: `tests/test_epic8_engine.py`
+  - Deliverable: Verify generation, sampling, cancellation, multi-model, and eviction.
+  - Acceptance: All Epic 8 tests pass.
+
+## Epic 9 — OpenAI + Ollama HTTP/SSE API, Terminal CLI & Alpha Qualification (18 tickets)
+
+- **`ATLAS-165`** (`M` · `330 pts`) — **Local HTTP server with health & readiness routes**
+  - File: `atlas/api/server.py`
+  - Deliverable: Bind 127.0.0.1 by default with configurable port, body size cap, `/health`, `/ready`, `/metrics`.
+  - Acceptance: Health reflects real RuntimeState.
+- **`ATLAS-166`** (`M` · `330 pts`) — **ATLAS native model management API**
+  - File: `atlas/api/routes_models.py`
+  - Deliverable: Expose `GET /api/models`, `POST /api/models/discover`, `POST /api/models/register`, `DELETE /api/models/{id}`, `POST /api/models/{id}/unload`.
+  - Acceptance: Matches SQLite registry and enforces no-copy.
+- **`ATLAS-167`** (`M` · `330 pts`) — **OpenAI-compatible `GET /v1/models`**
+  - File: `atlas/api/routes_openai.py`
+  - Deliverable: Return OpenAI model list schema from registered models.
+  - Acceptance: Matches OpenAI JSON contract.
+- **`ATLAS-168`** (`L` · `480 pts`) — **OpenAI-compatible `POST /v1/chat/completions` (JSON + SSE)**
+  - File: `atlas/api/routes_openai.py`
+  - Deliverable: Support chat messages, chat template formatting, temperature/top_p/max_tokens/stop, and `stream: true` SSE.
+  - Acceptance: Real streaming chat response from golden model; client disconnect triggers cancellation.
+- **`ATLAS-169`** (`M` · `330 pts`) — **OpenAI-compatible `POST /v1/completions` (JSON + SSE)**
+  - File: `atlas/api/routes_openai.py`
+  - Deliverable: Raw prompt completion endpoint with streaming.
+  - Acceptance: Produces real tokens matching engine.
+- **`ATLAS-170`** (`M` · `330 pts`) — **Ollama-compatible `/api/tags`, `/api/generate`, `/api/chat`**
+  - File: `atlas/api/routes_ollama.py`
+  - Deliverable: Implement core Ollama NDJSON streaming & non-streaming subset.
+  - Acceptance: Ollama-style client lists models and generates real text.
+- **`ATLAS-171`** (`M` · `330 pts`) — **ATLAS CLI: `discover`, `inspect`, `register`, `unregister`, `list`**
+  - File: `atlas/cli/main.py`
+  - Deliverable: Terminal commands managing model references without loading weights.
+  - Acceptance: Original files remain untouched.
+- **`ATLAS-172`** (`M` · `330 pts`) — **ATLAS CLI: `serve` & `status` commands**
+  - File: `atlas/cli/main.py`
+  - Deliverable: Launch local server and display live loaded models, devices, RAM/VRAM, and active requests.
+  - Acceptance: CLI status matches `/metrics`.
+- **`ATLAS-173`** (`M` · `330 pts`) — **ATLAS CLI: interactive streaming `chat` command**
+  - File: `atlas/cli/chat.py`
+  - Deliverable: Multi-turn streaming terminal chat with model selector and sampling flags.
+  - Acceptance: Completes multi-turn real inference.
+- **`ATLAS-174`** (`S` · `210 pts`) — **Global `atlas` CLI launcher wrapper**
+  - File: `scripts/install_atlas_cli.py`
+  - Deliverable: Install `atlas.cmd` onto PATH cleanly.
+  - Acceptance: `atlas --help` works from any prompt.
+- **`ATLAS-175`** (`S` · `210 pts`) — **API error-handling & request-limit safety tests**
+  - File: `tests/test_api_safety.py`
+  - Deliverable: Test oversized payloads, malformed JSON, unknown model ID, and invalid params.
+  - Acceptance: Returns structured 4xx JSON without crashing server.
+- **`ATLAS-176`** (`M` · `330 pts`) — **OpenAI SDK / HTTP streaming integration test**
+  - File: `tests/test_openai_compat.py`
+  - Deliverable: Verify `/v1/models` and streaming `/v1/chat/completions` against live local server.
+  - Acceptance: Receives incremental SSE chunks and `[DONE]`.
+- **`ATLAS-177`** (`M` · `330 pts`) — **Ollama subset integration test**
+  - File: `tests/test_ollama_compat.py`
+  - Deliverable: Verify `/api/tags` and NDJSON `/api/generate` against live local server.
+  - Acceptance: Parses all NDJSON chunks and final `done: true`.
+- **`ATLAS-178`** (`M` · `330 pts`) — **End-to-end GGUF + Safetensors no-copy acceptance test**
+  - File: `tests/test_alpha_e2e.py`
+  - Deliverable: Register GGUF -> generate -> unload -> register Safetensors -> generate -> restart -> verify persistence & 0 duplicate weight files.
+  - Acceptance: All 20+ alpha acceptance assertions pass.
+- **`ATLAS-179`** (`S` · `210 pts`) — **Installation & quickstart documentation**
+  - File: `README.md`
+  - Deliverable: Document prerequisites, Rust build, model registration, CLI, OpenAI/Ollama examples, and troubleshooting.
+  - Acceptance: Clean-room walkthrough verified.
+- **`ATLAS-180`** (`S` · `210 pts`) — **Runnable Python/curl/OpenAI client examples**
+  - File: `examples/client_examples.py`
+  - Deliverable: Working examples for CLI, raw HTTP, OpenAI streaming, and Ollama subset.
+  - Acceptance: All examples execute real inference against golden fixture.
+- **`ATLAS-181`** (`M` · `330 pts`) — **Frenzy 1 adversarial & authenticity audit**
+  - File: `tests/test_frenzy1_audit.py`
+  - Deliverable: Run `mutation_anticheat.py` across `atlas/` and verify zero hardcoded outputs or fake GPU claims.
+  - Acceptance: Audit verdict is PASS.
+- **`ATLAS-182`** (`XL` · `600 pts`) — **Frenzy 1 Alpha Qualification & Release Gate Report**
+  - File: `reports/FRENZY_1_ALPHA_REPORT.md`
+  - Deliverable: Run full test suite (Rust + Python + GPU + No-Copy + API), publish measured results and compatibility matrix.
+  - Acceptance: All release-blocking gates pass.

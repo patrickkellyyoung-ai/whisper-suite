@@ -1,0 +1,151 @@
+{
+  "schema": "atlas-benchmark-v1",
+  "generated_at": "2026-12-12T05:53:45.227391+00:00",
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.12.10",
+    "cpu_logical": 24,
+    "cpu_physical": 24,
+    "total_ram_mb": 64900.7,
+    "available_ram_mb": 18607.4,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3050",
+        "total_mb": 6144.0,
+        "used_mb": 5101.0
+      },
+      {
+        "name": "NVIDIA GeForce RTX 3050",
+        "total_mb": 6144.0,
+        "used_mb": 4001.0
+      }
+    ]
+  },
+  "git_sha": null,
+  "git_dirty": null,
+  "runs": [
+    {
+      "schema": "atlas-benchmark-v1",
+      "model": "synthetic:numpy-matmul",
+      "backend": "synthetic:numpy-matmul",
+      "load_ms": 17.339,
+      "ttft_ms": 0.257,
+      "prefill_tps": 621661.012,
+      "decode_tps": 19922.965,
+      "peak_ram_mb": 41.9,
+      "peak_vram_mb": 5101.0,
+      "hardware": {
+        "os": "Windows 11",
+        "machine": "AMD64",
+        "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+        "python": "3.12.10",
+        "cpu_logical": 24,
+        "cpu_physical": 24,
+        "total_ram_mb": 64900.7,
+        "available_ram_mb": 18607.4,
+        "gpus": [
+          {
+            "name": "NVIDIA GeForce RTX 3050",
+            "total_mb": 6144.0,
+            "used_mb": 5101.0
+          },
+          {
+            "name": "NVIDIA GeForce RTX 3050",
+            "total_mb": 6144.0,
+            "used_mb": 4001.0
+          }
+        ]
+      },
+      "git_sha": null,
+      "git_dirty": null,
+      "prompt_tokens": 128,
+      "generated_tokens": 16,
+      "prefill_ms": 0.206,
+      "decode_ms": 0.753,
+      "timestamp": "2026-12-12T05:53:44.857548+00:00"
+    },
+    {
+      "schema": "atlas-benchmark-v1",
+      "model": "synthetic:numpy-matmul",
+      "backend": "synthetic:numpy-matmul",
+      "load_ms": 5.425,
+      "ttft_ms": 0.184,
+      "prefill_tps": 928882.428,
+      "decode_tps": 19716.088,
+      "peak_ram_mb": 41.9,
+      "peak_vram_mb": 5101.0,
+      "hardware": {
+        "os": "Windows 11",
+        "machine": "AMD64",
+        "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+        "python": "3.12.10",
+        "cpu_logical": 24,
+        "cpu_physical": 24,
+        "total_ram_mb": 64900.7,
+        "available_ram_mb": 18607.4,
+        "gpus": [
+          {
+            "name": "NVIDIA GeForce RTX 3050",
+            "total_mb": 6144.0,
+            "used_mb": 5101.0
+          },
+          {
+            "name": "NVIDIA GeForce RTX 3050",
+            "total_mb": 6144.0,
+            "used_mb": 4001.0
+          }
+        ]
+      },
+      "git_sha": null,
+      "git_dirty": null,
+      "prompt_tokens": 128,
+      "generated_tokens": 16,
+      "prefill_ms": 0.138,
+      "decode_ms": 0.761,
+      "timestamp": "2026-12-12T05:53:45.042253+00:00"
+    },
+    {
+      "schema": "atlas-benchmark-v1",
+      "model": "synthetic:numpy-matmul",
+      "backend": "synthetic:numpy-matmul",
+      "load_ms": 5.417,
+      "ttft_ms": 0.145,
+      "prefill_tps": 1306122.201,
+      "decode_tps": 20056.157,
+      "peak_ram_mb": 41.9,
+      "peak_vram_mb": 5101.0,
+      "hardware": {
+        "os": "Windows 11",
+        "machine": "AMD64",
+        "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+        "python": "3.12.10",
+        "cpu_logical": 24,
+        "cpu_physical": 24,
+        "total_ram_mb": 64900.7,
+        "available_ram_mb": 18607.4,
+        "gpus": [
+          {
+            "name": "NVIDIA GeForce RTX 3050",
+            "total_mb": 6144.0,
+            "used_mb": 5101.0
+          },
+          {
+            "name": "NVIDIA GeForce RTX 3050",
+            "total_mb": 6144.0,
+            "used_mb": 4001.0
+          }
+        ]
+      },
+      "git_sha": null,
+      "git_dirty": null,
+      "prompt_tokens": 128,
+      "generated_tokens": 16,
+      "prefill_ms": 0.098,
+      "decode_ms": 0.748,
+      "timestamp": "2026-12-12T05:53:45.226874+00:00"
+    }
+  ],
+  "markdown": "# Whisper ATLAS benchmark\n\n- Schema: `atlas-benchmark-v1`\n- Hardware: Windows 11, 24 logical CPUs, 64900.7 MB RAM, GPUs: NVIDIA GeForce RTX 3050 (6144 MB); NVIDIA GeForce RTX 3050 (6144 MB)\n- Git SHA: `unavailable` (dirty: n/a)\n- Timestamp: 2026-12-12T05:53:44.857548+00:00\n\n| Run | Model | Backend | Load ms | TTFT ms | Prefill tok/s | Decode tok/s | Peak RAM MB | Peak VRAM MB |\n|---:|---|---|---:|---:|---:|---:|---:|---:|\n| 1 | synthetic:numpy-matmul | synthetic:numpy-matmul | 17.34 | 0.26 | 621661.01 | 19922.96 | 41.9 | 5101.0 |\n| 2 | synthetic:numpy-matmul | synthetic:numpy-matmul | 5.42 | 0.18 | 928882.43 | 19716.09 | 41.9 | 5101.0 |\n| 3 | synthetic:numpy-matmul | synthetic:numpy-matmul | 5.42 | 0.14 | 1306122.20 | 20056.16 | 41.9 | 5101.0 |\n"
+}

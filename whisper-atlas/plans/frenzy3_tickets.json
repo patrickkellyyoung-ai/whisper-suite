@@ -1,0 +1,1408 @@
+{
+  "project": "Whisper ATLAS Phase 2 (Frenzy 3)",
+  "ticket_count": 140,
+  "total_points": 47160,
+  "id_range": "ATLAS-303..ATLAS-442",
+  "tickets": [
+    {
+      "id": "ATLAS-303",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "GGML v3 complete dtype registry & block metadata",
+      "file": "atlas_core/src/quant/dtypes.rs",
+      "deliverable": "Define GGML type IDs 0..39 (F32, F16, BF16, Q4_0..Q8_0, Q2_K..Q8_K, IQ1_S..IQ4_XS) with exact block_size and byte_size.",
+      "acceptance": "cargo test quant::dtypes verifies every GGML block size & byte stride against llama.cpp spec."
+    },
+    {
+      "id": "ATLAS-304",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Python GGUF dtype registry & byte-size calculator",
+      "file": "atlas/quant/ggml_types.py",
+      "deliverable": "Expose GGML dtype table, block geometry, and tensor byte-size validation for all K-quants and I-quants.",
+      "acceptance": "pytest tests/test_ggml_types.py verifies all 25+ GGML types and rejects unknown type IDs cleanly."
+    },
+    {
+      "id": "ATLAS-305",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Update GGUF tensor reader for all GGML v3 dtypes",
+      "file": "atlas/sources/gguf_source.py",
+      "deliverable": "Allow GGUFSource to expose K-quant and I-quant tensors as packed read-only mmap byte views without raising UNSUPPORTED_DTYPE.",
+      "acceptance": "pytest tests/test_gguf_v3_dtypes.py opens real K-quant/I-quant GGUF headers and verifies exact byte ranges."
+    },
+    {
+      "id": "ATLAS-306",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q4_0 and Q4_1 block dequantizer",
+      "file": "atlas_core/src/quant/q4_legacy.rs",
+      "deliverable": "Implement exact Q4_0 (18B/32) and Q4_1 (20B/32) f32 dequantization with zero heap copies.",
+      "acceptance": "cargo test quant::q4_legacy matches reference scalar vectors within 1e-5 max abs error."
+    },
+    {
+      "id": "ATLAS-307",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q5_0 and Q5_1 block dequantizer",
+      "file": "atlas_core/src/quant/q5_legacy.rs",
+      "deliverable": "Implement exact Q5_0 (22B/32) and Q5_1 (24B/32) 5-bit high-bit unpacking and f32 dequantization.",
+      "acceptance": "cargo test quant::q5_legacy verifies bit-accurate 5-bit unpacking across signed/unsigned edge values."
+    },
+    {
+      "id": "ATLAS-308",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q4_K super-block (256) dequantizer",
+      "file": "atlas_core/src/quant/q4_k.rs",
+      "deliverable": "Implement exact GGML Q4_K (144B/256) 6-bit scale/min unpacking and f32 dequantization.",
+      "acceptance": "cargo test quant::q4_k matches independent Python reference Q4_K block decoder within 1e-5."
+    },
+    {
+      "id": "ATLAS-309",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q5_K super-block (256) dequantizer",
+      "file": "atlas_core/src/quant/q5_k.rs",
+      "deliverable": "Implement exact GGML Q5_K (176B/256) 6-bit scale/min + qh high-bit unpacking and f32 dequantization.",
+      "acceptance": "cargo test quant::q5_k matches reference Q5_K decoder across random and boundary blocks."
+    },
+    {
+      "id": "ATLAS-310",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q6_K super-block (256) dequantizer",
+      "file": "atlas_core/src/quant/q6_k.rs",
+      "deliverable": "Implement exact GGML Q6_K (210B/256) ql/qh 6-bit signed unpacking with i8 sub-scales and fp16 super-scale.",
+      "acceptance": "cargo test quant::q6_k matches reference Q6_K decoder within 1e-5 across all 256 elements."
+    },
+    {
+      "id": "ATLAS-311",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q3_K super-block (256) dequantizer",
+      "file": "atlas_core/src/quant/q3_k.rs",
+      "deliverable": "Implement exact GGML Q3_K (110B/256) hmask + qs 3-bit unpacking and 6-bit scale decoding.",
+      "acceptance": "cargo test quant::q3_k matches reference Q3_K decoder within 1e-5."
+    },
+    {
+      "id": "ATLAS-312",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q2_K super-block (256) dequantizer",
+      "file": "atlas_core/src/quant/q2_k.rs",
+      "deliverable": "Implement exact GGML Q2_K (84B/256) 2-bit unpacking with 4-bit scale/min nibbles.",
+      "acceptance": "cargo test quant::q2_k matches reference Q2_K decoder within 1e-5."
+    },
+    {
+      "id": "ATLAS-313",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q8_K super-block (256) activation quantizer",
+      "file": "atlas_core/src/quant/q8_k.rs",
+      "deliverable": "Implement on-the-fly f32->Q8_K quantization with block sum (bsums) for fast integer dot products.",
+      "acceptance": "cargo test quant::q8_k verifies round-trip error and exact bsums accumulation."
+    },
+    {
+      "id": "ATLAS-314",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q4_K x Q8_K integer dot-product GEMV kernel",
+      "file": "atlas_core/src/quant/gemv_q4_k.rs",
+      "deliverable": "Implement direct quantized dot product and matrix-vector multiply for Q4_K weights without full f32 expansion.",
+      "acceptance": "cargo test quant::gemv_q4_k matches dequantized f32 matmul within 1e-3 relative error."
+    },
+    {
+      "id": "ATLAS-315",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q5_K x Q8_K integer dot-product GEMV kernel",
+      "file": "atlas_core/src/quant/gemv_q5_k.rs",
+      "deliverable": "Implement direct quantized GEMV for Q5_K weights with Q8_K activations.",
+      "acceptance": "cargo test quant::gemv_q5_k matches dequantized f32 matmul within 1e-3 relative error."
+    },
+    {
+      "id": "ATLAS-316",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q6_K x Q8_K integer dot-product GEMV kernel",
+      "file": "atlas_core/src/quant/gemv_q6_k.rs",
+      "deliverable": "Implement direct quantized GEMV for Q6_K weights (used by token_embd & output.weight in GGUF).",
+      "acceptance": "cargo test quant::gemv_q6_k matches dequantized f32 matmul within 1e-3 relative error."
+    },
+    {
+      "id": "ATLAS-317",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust Q3_K and Q2_K GEMV kernels",
+      "file": "atlas_core/src/quant/gemv_q23_k.rs",
+      "deliverable": "Implement quantized GEMV kernels for Q2_K and Q3_K super-blocks.",
+      "acceptance": "cargo test quant::gemv_q23_k matches f32 reference within 2e-3 relative error."
+    },
+    {
+      "id": "ATLAS-318",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust AVX2 SIMD acceleration for Q4_K and Q6_K GEMV",
+      "file": "atlas_core/src/quant/simd_kquants.rs",
+      "deliverable": "Add runtime-dispatched AVX2 SIMD inner loops for Q4_K and Q6_K dot products with portable fallback.",
+      "acceptance": "cargo test quant::simd_kquants verifies SIMD vs scalar parity within 1e-5 and benchmarks speedup."
+    },
+    {
+      "id": "ATLAS-319",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Python vectorized Q4_K/Q5_K/Q6_K block dequantizer",
+      "file": "atlas/quant/k_quants.py",
+      "deliverable": "Implement vectorized NumPy/PyTorch dequantization for Q4_K, Q5_K, Q6_K, Q3_K, Q2_K, Q5_0, Q5_1, Q8_0.",
+      "acceptance": "pytest tests/test_k_quants_py.py verifies bit-for-bit parity with Rust dequantizers."
+    },
+    {
+      "id": "ATLAS-320",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Quantized embedding row lookup without full table dequant",
+      "file": "atlas/quant/quant_embedding.py",
+      "deliverable": "Dequantize only the requested token rows from Q6_K/Q4_K/Q8_0/BF16 mmap embedding tensors.",
+      "acceptance": "pytest tests/test_quant_embedding.py verifies exact row parity and <5MB peak RAM on 150k vocab."
+    },
+    {
+      "id": "ATLAS-321",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Rust quantized row-slicing API for C ABI",
+      "file": "atlas_core/src/quant/ffi_quant.rs",
+      "deliverable": "Expose C ABI functions atlas_dequant_rows and atlas_quant_gemv for all K-quants.",
+      "acceptance": "cargo test quant::ffi_quant verifies C ABI round-trip for Q4_K, Q5_K, Q6_K, Q8_0."
+    },
+    {
+      "id": "ATLAS-322",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Python ctypes bridge to Rust K-quant kernels",
+      "file": "atlas/quant/rust_bridge.py",
+      "deliverable": "Load atlas_core shared library and route K-quant dequant/GEMV calls with pure-Python fallback.",
+      "acceptance": "pytest tests/test_quant_rust_bridge.py verifies identical outputs on Rust and fallback paths."
+    },
+    {
+      "id": "ATLAS-323",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "Quantized matmul dispatcher for mixed-quant GGUF layers",
+      "file": "atlas/quant/dispatcher.py",
+      "deliverable": "Automatically route per-tensor matmuls across F32/F16/BF16/Q8_0/Q5_0/Q5_1/Q2_K..Q6_K.",
+      "acceptance": "pytest tests/test_quant_dispatcher.py executes a mixed-quant layer (Q4_K + Q6_K + F32 norms)."
+    },
+    {
+      "id": "ATLAS-324",
+      "epic": "Epic 15 \u2014 K-Quant & Legacy Quant Engine",
+      "tier": "M",
+      "points": 330,
+      "title": "K-Quant numerical parity & synthetic GGUF fixture generator",
+      "file": "tests/test_kquant_parity.py",
+      "deliverable": "Generate deterministic Q4_K/Q5_K/Q6_K/Q3_K/Q2_K GGUF fixtures and verify full linear-layer parity.",
+      "acceptance": "pytest tests/test_kquant_parity.py passes all K-quant block and GEMV accuracy checks."
+    },
+    {
+      "id": "ATLAS-325",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "GGML I-Quant non-linear lookup tables (kvalues_iq4nl & grids)",
+      "file": "atlas_core/src/quant/iq_tables.rs",
+      "deliverable": "Implement exact GGML IQ4_NL 16-entry non-linear LUT and IQ2/IQ3 codebook grids.",
+      "acceptance": "cargo test quant::iq_tables validates every table checksum and symmetry invariant."
+    },
+    {
+      "id": "ATLAS-326",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust IQ4_NL (18B/32) block dequantizer",
+      "file": "atlas_core/src/quant/iq4_nl.rs",
+      "deliverable": "Implement exact IQ4_NL non-linear 4-bit dequantization using kvalues_iq4nl.",
+      "acceptance": "cargo test quant::iq4_nl matches reference IQ4_NL values within 1e-6."
+    },
+    {
+      "id": "ATLAS-327",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust IQ4_XS (136B/256) super-block dequantizer",
+      "file": "atlas_core/src/quant/iq4_xs.rs",
+      "deliverable": "Implement exact IQ4_XS 256-weight super-block dequantizer with 6-bit sub-scales (scales_l + scales_h).",
+      "acceptance": "cargo test quant::iq4_xs matches reference IQ4_XS values across all 8 sub-blocks."
+    },
+    {
+      "id": "ATLAS-328",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust IQ3_S (110B/256) super-block dequantizer",
+      "file": "atlas_core/src/quant/iq3_s.rs",
+      "deliverable": "Implement exact IQ3_S grid index + sign bit + 4-bit sub-scale dequantization.",
+      "acceptance": "cargo test quant::iq3_s matches reference IQ3_S block outputs within 1e-5."
+    },
+    {
+      "id": "ATLAS-329",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust IQ3_XXS (98B/256) super-block dequantizer",
+      "file": "atlas_core/src/quant/iq3_xxs.rs",
+      "deliverable": "Implement exact IQ3_XXS 3-bit importance-quantized grid + sign decoding.",
+      "acceptance": "cargo test quant::iq3_xxs matches reference IQ3_XXS outputs within 1e-5."
+    },
+    {
+      "id": "ATLAS-330",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust IQ2_S (82B/256) super-block dequantizer",
+      "file": "atlas_core/src/quant/iq2_s.rs",
+      "deliverable": "Implement exact IQ2_S 2-bit grid + sign + scale dequantization.",
+      "acceptance": "cargo test quant::iq2_s matches reference IQ2_S outputs within 1e-5."
+    },
+    {
+      "id": "ATLAS-331",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust IQ2_XS (74B/256) super-block dequantizer",
+      "file": "atlas_core/src/quant/iq2_xs.rs",
+      "deliverable": "Implement exact IQ2_XS 2-bit codebook + sign + 4-bit scale dequantization.",
+      "acceptance": "cargo test quant::iq2_xs matches reference IQ2_XS outputs within 1e-5."
+    },
+    {
+      "id": "ATLAS-332",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust IQ4_XS x Q8_K quantized GEMV kernel",
+      "file": "atlas_core/src/quant/gemv_iq4_xs.rs",
+      "deliverable": "Implement direct IQ4_XS matrix-vector multiply using kvalues_iq4nl and Q8_K activations.",
+      "acceptance": "cargo test quant::gemv_iq4_xs matches dequantized f32 matmul within 1e-3 relative error."
+    },
+    {
+      "id": "ATLAS-333",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust IQ4_NL x Q8_0 quantized GEMV kernel",
+      "file": "atlas_core/src/quant/gemv_iq4_nl.rs",
+      "deliverable": "Implement direct IQ4_NL matrix-vector multiply with Q8_0 activation blocks.",
+      "acceptance": "cargo test quant::gemv_iq4_nl matches f32 reference within 1e-3 relative error."
+    },
+    {
+      "id": "ATLAS-334",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust IQ3_S and IQ3_XXS GEMV kernels",
+      "file": "atlas_core/src/quant/gemv_iq3.rs",
+      "deliverable": "Implement quantized GEMV kernels for IQ3_S and IQ3_XXS super-blocks.",
+      "acceptance": "cargo test quant::gemv_iq3 matches dequantized f32 reference within 2e-3."
+    },
+    {
+      "id": "ATLAS-335",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust IQ2_S and IQ2_XS GEMV kernels",
+      "file": "atlas_core/src/quant/gemv_iq2.rs",
+      "deliverable": "Implement quantized GEMV kernels for IQ2_S and IQ2_XS super-blocks.",
+      "acceptance": "cargo test quant::gemv_iq2 matches dequantized f32 reference within 2e-3."
+    },
+    {
+      "id": "ATLAS-336",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Rust AVX2 SIMD acceleration for IQ4_XS/IQ4_NL",
+      "file": "atlas_core/src/quant/simd_iquants.rs",
+      "deliverable": "Add AVX2 pshufb table-lookup acceleration for IQ4_XS and IQ4_NL dot products.",
+      "acceptance": "cargo test quant::simd_iquants verifies bit-exact parity with scalar IQ4 kernels."
+    },
+    {
+      "id": "ATLAS-337",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Python vectorized IQ4_XS and IQ4_NL dequantizer",
+      "file": "atlas/quant/i_quants.py",
+      "deliverable": "Implement vectorized PyTorch/NumPy dequantizers for IQ4_XS, IQ4_NL, IQ3_S, IQ3_XXS, IQ2_S, IQ2_XS.",
+      "acceptance": "pytest tests/test_i_quants_py.py verifies exact parity with Rust I-quant decoders."
+    },
+    {
+      "id": "ATLAS-338",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "C ABI exports for I-quant dequant & GEMV",
+      "file": "atlas_core/src/quant/ffi_iquant.rs",
+      "deliverable": "Expose atlas_dequant_iquant and atlas_gemv_iquant via C ABI.",
+      "acceptance": "cargo test quant::ffi_iquant passes all 6 I-quant type round-trips."
+    },
+    {
+      "id": "ATLAS-339",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Wire I-quants into Python QuantDispatcher",
+      "file": "atlas/quant/iquant_dispatch.py",
+      "deliverable": "Register all I-quant types in QuantDispatcher for seamless mixed-precision execution.",
+      "acceptance": "pytest tests/test_iquant_dispatch.py runs mixed IQ4_XS + Q5_K + Q6_K + F32 layer."
+    },
+    {
+      "id": "ATLAS-340",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "Real-header IQ4_XS tensor slice verification on disk",
+      "file": "tests/test_real_iq4_slice.py",
+      "deliverable": "Verify zero-copy mmap dequantization of real IQ4_XS/Q6_K tensors from synthetic & local GGUF headers without copying files.",
+      "acceptance": "pytest tests/test_real_iq4_slice.py confirms finite values, exact shape, and zero disk writes."
+    },
+    {
+      "id": "ATLAS-341",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "I-Quant memory footprint & bandwidth benchmark",
+      "file": "benchmarks/bench_iquants.py",
+      "deliverable": "Benchmark GB/s effective bandwidth and peak RAM for IQ4_XS, IQ4_NL, IQ3_S vs FP16.",
+      "acceptance": "pytest tests/test_bench_iquants.py runs benchmark and validates JSON report schema."
+    },
+    {
+      "id": "ATLAS-342",
+      "epic": "Epic 16 \u2014 I-Quant Engine (IQ4_XS/NL, IQ3, IQ2)",
+      "tier": "L",
+      "points": 350,
+      "title": "I-Quant numerical accuracy & edge-case suite",
+      "file": "tests/test_iquant_accuracy.py",
+      "deliverable": "Test NaN/Inf/subnormal scale handling, zero blocks, and misaligned tail blocks across all I-quants.",
+      "acceptance": "pytest tests/test_iquant_accuracy.py passes all edge cases without crashes or NaNs."
+    },
+    {
+      "id": "ATLAS-343",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "Packed GPU quantized tensor buffer container",
+      "file": "atlas/backends/cuda_quant_buffer.py",
+      "deliverable": "Store raw packed GGUF uint8 blocks directly in CUDA VRAM (no FP32 expansion on load) with byte accounting.",
+      "acceptance": "pytest tests/test_cuda_quant_buffer.py verifies 4x-8x VRAM savings vs FP16 on RTX 3050."
+    },
+    {
+      "id": "ATLAS-344",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA Q4_K on-the-fly dequant & GEMV kernel",
+      "file": "atlas/backends/cuda_q4_k.py",
+      "deliverable": "Implement GPU-resident Q4_K block dequantization and batched linear projection in BF16/FP16 on CUDA.",
+      "acceptance": "pytest tests/test_cuda_q4_k.py matches CPU Q4_K reference within 1e-3 on cuda:0."
+    },
+    {
+      "id": "ATLAS-345",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA Q5_K on-the-fly dequant & GEMV kernel",
+      "file": "atlas/backends/cuda_q5_k.py",
+      "deliverable": "Implement GPU-resident Q5_K block dequantization and linear projection on CUDA.",
+      "acceptance": "pytest tests/test_cuda_q5_k.py matches CPU Q5_K reference within 1e-3 on cuda:0."
+    },
+    {
+      "id": "ATLAS-346",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA Q6_K on-the-fly dequant & GEMV kernel",
+      "file": "atlas/backends/cuda_q6_k.py",
+      "deliverable": "Implement GPU-resident Q6_K block dequantization and lm_head/linear projection on CUDA.",
+      "acceptance": "pytest tests/test_cuda_q6_k.py matches CPU Q6_K reference within 1e-3 on cuda:0."
+    },
+    {
+      "id": "ATLAS-347",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA Q3_K and Q2_K on-the-fly dequant & GEMV",
+      "file": "atlas/backends/cuda_q23_k.py",
+      "deliverable": "Implement GPU-resident Q3_K and Q2_K block dequantization and linear projection on CUDA.",
+      "acceptance": "pytest tests/test_cuda_q23_k.py matches CPU reference within 2e-3 on cuda:0."
+    },
+    {
+      "id": "ATLAS-348",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA IQ4_XS on-the-fly dequant & GEMV kernel",
+      "file": "atlas/backends/cuda_iq4_xs.py",
+      "deliverable": "Implement GPU-resident IQ4_XS LUT dequantization and linear projection on CUDA.",
+      "acceptance": "pytest tests/test_cuda_iq4_xs.py matches CPU IQ4_XS reference within 1e-3 on cuda:0."
+    },
+    {
+      "id": "ATLAS-349",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA IQ4_NL on-the-fly dequant & GEMV kernel",
+      "file": "atlas/backends/cuda_iq4_nl.py",
+      "deliverable": "Implement GPU-resident IQ4_NL LUT dequantization and linear projection on CUDA.",
+      "acceptance": "pytest tests/test_cuda_iq4_nl.py matches CPU IQ4_NL reference within 1e-3 on cuda:0."
+    },
+    {
+      "id": "ATLAS-350",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA IQ3_S/IQ3_XXS/IQ2_S/IQ2_XS dequant & GEMV",
+      "file": "atlas/backends/cuda_iq23.py",
+      "deliverable": "Implement GPU-resident IQ2/IQ3 codebook dequantization and linear projection on CUDA.",
+      "acceptance": "pytest tests/test_cuda_iq23.py matches CPU reference within 2e-3 on cuda:0."
+    },
+    {
+      "id": "ATLAS-351",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA Q5_0, Q5_1, and Q8_0 packed linear kernels",
+      "file": "atlas/backends/cuda_q_legacy.py",
+      "deliverable": "Implement GPU-resident Q5_0, Q5_1, and Q8_0 packed block linear layers on CUDA.",
+      "acceptance": "pytest tests/test_cuda_q_legacy.py matches CPU reference within 1e-3 on cuda:0."
+    },
+    {
+      "id": "ATLAS-352",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "Chunked tile dequant-GEMM for large prefill batches",
+      "file": "atlas/backends/cuda_tiled_quant.py",
+      "deliverable": "Tile output rows during prefill so scratchpad VRAM stays bounded under 64MB on 6GB GPUs.",
+      "acceptance": "pytest tests/test_cuda_tiled_quant.py verifies peak scratch VRAM < 64MB and exact parity."
+    },
+    {
+      "id": "ATLAS-353",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "Unified QuantLinear nn.Module for CUDA and CPU",
+      "file": "atlas/backends/quant_linear.py",
+      "deliverable": "Drop-in nn.Module holding packed mmap/VRAM weights for any GGML dtype with transparent forward().",
+      "acceptance": "pytest tests/test_quant_linear.py runs forward on cuda:0 and cpu across 8 quant types."
+    },
+    {
+      "id": "ATLAS-354",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "Pinned host-to-device async DMA streamer for packed weights",
+      "file": "atlas/backends/pinned_dma.py",
+      "deliverable": "Stream packed quantized tensors from read-only mmap via pinned host staging ring to cuda:0/cuda:1.",
+      "acceptance": "pytest tests/test_pinned_dma.py verifies async stream transfer integrity and zero leaks."
+    },
+    {
+      "id": "ATLAS-355",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA quantized embedding table (row-wise on-GPU lookup)",
+      "file": "atlas/backends/cuda_quant_embed.py",
+      "deliverable": "Keep Q6_K/Q4_K/Q8_0/BF16 embeddings packed in VRAM or pinned RAM and dequantize only active token IDs.",
+      "acceptance": "pytest tests/test_cuda_quant_embed.py matches full dequantized embedding within 1e-4."
+    },
+    {
+      "id": "ATLAS-356",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "Fused CUDA RMSNorm + Residual + QK-Norm ops",
+      "file": "atlas/backends/cuda_norms.py",
+      "deliverable": "Implement FP32-accumulated RMSNorm, Gemma-style (1+w) RMSNorm, and per-head QK-Norm for Qwen3/Gemma4.",
+      "acceptance": "pytest tests/test_cuda_norms.py matches reference norms within 1e-5 on BF16/FP16."
+    },
+    {
+      "id": "ATLAS-357",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA GeGLU & SwiGLU quantized FFN block",
+      "file": "atlas/backends/cuda_ffn.py",
+      "deliverable": "Support both SwiGLU (Llama/Qwen/DeepSeek) and GeGLU (Gemma4) over QuantLinear projections.",
+      "acceptance": "pytest tests/test_cuda_ffn.py verifies both SwiGLU and GeGLU parity within 1e-3."
+    },
+    {
+      "id": "ATLAS-358",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "Multi-GPU CUDA device transfer & peer sync helper",
+      "file": "atlas/backends/cuda_p2p.py",
+      "deliverable": "Transfer hidden states between cuda:0 and cuda:1 cleanly across split-layer boundaries.",
+      "acceptance": "pytest tests/test_cuda_p2p.py runs multi-GPU activation handoff on 2x RTX 3050 (or skips if 1 GPU)."
+    },
+    {
+      "id": "ATLAS-359",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA quantized kernel throughput & VRAM benchmark",
+      "file": "benchmarks/bench_cuda_quants.py",
+      "deliverable": "Measure tokens/sec and VRAM usage of QuantLinear (Q4_K, Q6_K, IQ4_XS) vs FP16 on RTX 3050.",
+      "acceptance": "pytest tests/test_bench_cuda_quants.py records real GPU timings and confirms >3x VRAM reduction."
+    },
+    {
+      "id": "ATLAS-360",
+      "epic": "Epic 17 \u2014 CUDA Quantized Kernels",
+      "tier": "L",
+      "points": 360,
+      "title": "CUDA OOM guard & automatic CPU quantized fallback",
+      "file": "atlas/backends/cuda_quant_oom.py",
+      "deliverable": "Catch CUDA OOM during packed buffer allocation and cleanly spill remaining layers to CPU QuantLinear.",
+      "acceptance": "pytest tests/test_cuda_quant_oom.py simulates 6GB VRAM cap and verifies clean hybrid execution."
+    },
+    {
+      "id": "ATLAS-361",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "MoE configuration & router specification",
+      "file": "atlas/moe/config.py",
+      "deliverable": "Define MoEConfig (num_experts, top_k, norm_topk_prob, shared_experts, routing_func: softmax/sigmoid).",
+      "acceptance": "pytest tests/test_moe_config.py parses MoE metadata from all 8 GGUF MoE architecture families."
+    },
+    {
+      "id": "ATLAS-362",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Softmax & Sigmoid top-k MoE router with renormalization",
+      "file": "atlas/moe/router.py",
+      "deliverable": "Implement exact top-k expert gating (Mixtral/Qwen2MoE softmax, DeepSeek/Qwen3.5 sigmoid + bias).",
+      "acceptance": "pytest tests/test_moe_router.py matches reference routing indices and weights within 1e-6."
+    },
+    {
+      "id": "ATLAS-363",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "3D stacked expert tensor slicer for GGUF (ffn_*_exps.weight)",
+      "file": "atlas/moe/expert_slice.py",
+      "deliverable": "Slice individual expert i from packed 3D GGUF expert tensors [n_experts, out, in] via zero-copy mmap offset.",
+      "acceptance": "pytest tests/test_moe_expert_slice.py verifies exact byte offset for expert 0..255 with zero copies."
+    },
+    {
+      "id": "ATLAS-364",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Per-expert QuantLinear executor (single-expert FFN)",
+      "file": "atlas/moe/expert_ffn.py",
+      "deliverable": "Execute gate/up/down FFN for one active expert directly from its packed quantized byte slice.",
+      "acceptance": "pytest tests/test_moe_expert_ffn.py matches dense FFN reference within 1e-3."
+    },
+    {
+      "id": "ATLAS-365",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Shared expert + routed expert combiner (Qwen2MoE/DeepSeek)",
+      "file": "atlas/moe/shared_expert.py",
+      "deliverable": "Execute always-on shared expert (with optional sigmoid gate) and sum with weighted top-k routed experts.",
+      "acceptance": "pytest tests/test_moe_shared_expert.py verifies exact output parity with reference Qwen2MoE layer."
+    },
+    {
+      "id": "ATLAS-366",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Lazy on-demand mmap expert loader",
+      "file": "atlas/moe/lazy_loader.py",
+      "deliverable": "Load only the top-k selected experts per token from mmap without ever materializing inactive experts.",
+      "acceptance": "pytest tests/test_moe_lazy_loader.py proves only k/256 experts touch RAM/VRAM per forward step."
+    },
+    {
+      "id": "ATLAS-367",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Bounded LRU expert cache in VRAM and pinned RAM",
+      "file": "atlas/moe/expert_cache.py",
+      "deliverable": "Cache hot experts up to configurable VRAM/RAM byte budget with deterministic LRU eviction.",
+      "acceptance": "pytest tests/test_moe_expert_cache.py enforces strict byte ceiling and reports hit/miss rates."
+    },
+    {
+      "id": "ATLAS-368",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Batched token-to-expert permutation & scatter-add",
+      "file": "atlas/moe/dispatch.py",
+      "deliverable": "Group prefill tokens by selected expert ID to maximize GEMM efficiency and scatter-add weighted outputs.",
+      "acceptance": "pytest tests/test_moe_dispatch.py matches naive per-token MoE loop within 1e-4."
+    },
+    {
+      "id": "ATLAS-369",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Rust MoE sparse top-k dispatcher & parallel expert pool",
+      "file": "atlas_core/src/moe/dispatcher.rs",
+      "deliverable": "Implement multithreaded CPU sparse MoE dispatch over packed K-quant/I-quant expert slices.",
+      "acceptance": "cargo test moe::dispatcher verifies parallel top-k execution matches single-threaded reference."
+    },
+    {
+      "id": "ATLAS-370",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Hybrid GPU-attention + CPU-expert execution mode",
+      "file": "atlas/moe/hybrid_executor.py",
+      "deliverable": "Keep attention, router, norms, and shared experts on RTX 3050 GPU while streaming cold experts on CPU/pinned RAM.",
+      "acceptance": "pytest tests/test_moe_hybrid_executor.py executes a 64-expert MoE block within 512MB GPU VRAM."
+    },
+    {
+      "id": "ATLAS-371",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Async expert prefetching pipeline for multi-layer MoE",
+      "file": "atlas/moe/prefetch.py",
+      "deliverable": "Overlap DMA transfer of layer L+1 hot experts with layer L compute on secondary CUDA stream.",
+      "acceptance": "pytest tests/test_moe_prefetch.py verifies stream sync safety and zero data races."
+    },
+    {
+      "id": "ATLAS-372",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Expert activation telemetry & utilization histogram",
+      "file": "atlas/moe/telemetry.py",
+      "deliverable": "Track per-layer expert hit counts, cache hit ratio, and active-vs-total parameter ratio.",
+      "acceptance": "pytest tests/test_moe_telemetry.py verifies live counters update during real MoE inference."
+    },
+    {
+      "id": "ATLAS-373",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Gemma-4 128-expert GeGLU MoE block adapter",
+      "file": "atlas/moe/gemma4_moe.py",
+      "deliverable": "Implement Gemma-4 sparse MoE block with GeGLU activation and pre/post-feedforward RMSNorm.",
+      "acceptance": "pytest tests/test_gemma4_moe.py passes synthetic 128-expert Gemma-4 forward parity."
+    },
+    {
+      "id": "ATLAS-374",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Qwen3.5/Qwen4 256-expert fine-grained MoE adapter",
+      "file": "atlas/moe/qwen_fine_moe.py",
+      "deliverable": "Support 256-expert fine-grained routing (top-8 + shared expert) with stacked GGUF expert tensors.",
+      "acceptance": "pytest tests/test_qwen_fine_moe.py passes synthetic 256-expert Qwen MoE forward parity."
+    },
+    {
+      "id": "ATLAS-375",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "DeepSeek-V2 64-expert grouped top-k router",
+      "file": "atlas/moe/deepseek_moe.py",
+      "deliverable": "Implement DeepSeek-V2 n_group/topk_group routing with routed_scaling_factor and shared experts.",
+      "acceptance": "pytest tests/test_deepseek_moe.py matches reference grouped routing weights within 1e-5."
+    },
+    {
+      "id": "ATLAS-376",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "Mixtral / Llama-MoE 8-expert block adapter",
+      "file": "atlas/moe/llama_moe.py",
+      "deliverable": "Support 8-expert Mixtral/Llama MoE (used by whisper-v2-47b and whisper-v3-20b).",
+      "acceptance": "pytest tests/test_llama_moe.py matches reference 8-expert SwiGLU MoE within 1e-4."
+    },
+    {
+      "id": "ATLAS-377",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "GPT-OSS 32-expert biased-gate MoE adapter",
+      "file": "atlas/moe/gpt_oss_moe.py",
+      "deliverable": "Support GPT-OSS MoE expert bias tensors and top-k routing.",
+      "acceptance": "pytest tests/test_gpt_oss_moe.py passes synthetic 32-expert forward parity."
+    },
+    {
+      "id": "ATLAS-378",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "MoE memory estimator (active vs resident vs total)",
+      "file": "atlas/moe/memory_plan.py",
+      "deliverable": "Compute exact VRAM/RAM requirements separating dense spine, KV cache, and expert cache budget.",
+      "acceptance": "pytest tests/test_moe_memory_plan.py produces valid 2x 6GB RTX 3050 + RAM plans for 13B-47B MoEs."
+    },
+    {
+      "id": "ATLAS-379",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "MoE load/unload zero-leak stress test",
+      "file": "tests/test_moe_unload_stress.py",
+      "deliverable": "Run 10 consecutive MoE load -> generate -> unload cycles verifying VRAM/RAM and mmap count return to baseline.",
+      "acceptance": "pytest tests/test_moe_unload_stress.py passes with zero retained VRAM or file handles."
+    },
+    {
+      "id": "ATLAS-380",
+      "epic": "Epic 18 \u2014 MoE Sparse Routing & Lazy Expert Placement",
+      "tier": "M",
+      "points": 342,
+      "title": "End-to-end synthetic MoE GGUF fixture & greedy parity test",
+      "file": "tests/test_moe_e2e_gguf.py",
+      "deliverable": "Build tiny 8-expert Q4_K GGUF fixture and verify greedy token generation matches dense reference.",
+      "acceptance": "pytest tests/test_moe_e2e_gguf.py generates exact expected tokens with zero disk copies."
+    },
+    {
+      "id": "ATLAS-381",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Universal GGUF-to-logical tensor name mapper",
+      "file": "atlas/arch/gguf_mapper.py",
+      "deliverable": "Map standard GGUF tensor names (blk.{i}.attn_q.weight, ffn_gate_exps.weight, token_embd.weight, etc.) to logical roles.",
+      "acceptance": "pytest tests/test_gguf_mapper.py resolves all tensors across Llama, Qwen2/3, Gemma4, DeepSeek2, Mistral3."
+    },
+    {
+      "id": "ATLAS-382",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "GGUF hyper-parameter extractor for all Phase 2 architectures",
+      "file": "atlas/arch/gguf_config.py",
+      "deliverable": "Extract context_length, embedding_length, head counts, rope_theta, sliding_window, expert counts, and norm eps from GGUF KV.",
+      "acceptance": "pytest tests/test_gguf_config.py extracts valid configs from all 13 local GGUF headers (or fixtures)."
+    },
+    {
+      "id": "ATLAS-383",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Universal Quantized Transformer Engine (GGUF + Safetensors)",
+      "file": "atlas/backends/universal_transformer.py",
+      "deliverable": "Execute any registered dense or MoE transformer architecture directly over QuantLinear + hybrid GPU/CPU placement.",
+      "acceptance": "pytest tests/test_universal_transformer.py runs both golden Safetensors and Q4_K GGUF end-to-end."
+    },
+    {
+      "id": "ATLAS-384",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Llama-GGUF & Llama-MoE architecture plugin (whisper-v2/v3)",
+      "file": "atlas/arch/llama_gguf.py",
+      "deliverable": "Implement Llama dense + 8-expert Llama MoE architecture plugin reading GGUF blk.* tensors directly.",
+      "acceptance": "pytest tests/test_arch_llama_gguf.py passes dense and MoE GGUF forward parity."
+    },
+    {
+      "id": "ATLAS-385",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Qwen2-GGUF & Qwen2-MoE architecture plugin (whisper-v5)",
+      "file": "atlas/arch/qwen2_gguf.py",
+      "deliverable": "Implement Qwen2 dense (QKV biases) and Qwen2-MoE (routed + shared expert) GGUF architecture plugin.",
+      "acceptance": "pytest tests/test_arch_qwen2_gguf.py passes Qwen2 and Qwen2-MoE forward parity."
+    },
+    {
+      "id": "ATLAS-386",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Qwen3 / Qwen3.5 dense architecture plugin (qwen3.5-9b)",
+      "file": "atlas/arch/qwen35.py",
+      "deliverable": "Implement Qwen3/3.5 dense architecture with per-head QK-RMSNorm, partial RoPE, and gated attention support.",
+      "acceptance": "pytest tests/test_arch_qwen35.py passes QK-Norm + partial RoPE parity tests."
+    },
+    {
+      "id": "ATLAS-387",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Qwen3.5-MoE & Qwen4Exp 256-expert architecture plugin",
+      "file": "atlas/arch/qwen35_moe.py",
+      "deliverable": "Implement qwen35moe and qwen4exp architecture plugins with 256-expert lazy MoE and QK-Norm.",
+      "acceptance": "pytest tests/test_arch_qwen35_moe.py validates tensor mapping and synthetic 256-expert forward pass."
+    },
+    {
+      "id": "ATLAS-388",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "DeepSeek-V2 Multi-Head Latent Attention (MLA) op",
+      "file": "atlas/arch/deepseek_mla.py",
+      "deliverable": "Implement DeepSeek-V2 compressed KV latent projection (kv_a_proj -> norm -> kv_b_proj) + decoupled RoPE.",
+      "acceptance": "pytest tests/test_deepseek_mla.py matches reference MLA attention output within 1e-4."
+    },
+    {
+      "id": "ATLAS-389",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "DeepSeek-V2-Lite architecture plugin",
+      "file": "atlas/arch/deepseek2.py",
+      "deliverable": "Combine DeepSeek MLA attention + 64-expert grouped MoE + dense first-layer handling.",
+      "acceptance": "pytest tests/test_arch_deepseek2.py runs full synthetic DeepSeek-V2 forward pass."
+    },
+    {
+      "id": "ATLAS-390",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Gemma-4 sliding-window + global attention & logit soft-cap",
+      "file": "atlas/arch/gemma4_attn.py",
+      "deliverable": "Implement alternating sliding-window/global attention, QK-Norm, and tanh attention/final logit soft-capping.",
+      "acceptance": "pytest tests/test_gemma4_attn.py matches reference Gemma-4 attention within 1e-4."
+    },
+    {
+      "id": "ATLAS-391",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Gemma-4 MoE architecture plugin (gemma-4-26B-A4B)",
+      "file": "atlas/arch/gemma4.py",
+      "deliverable": "Combine Gemma-4 embedding scaling, (1+w) RMSNorm, sliding/global attention, and 128-expert GeGLU MoE.",
+      "acceptance": "pytest tests/test_arch_gemma4.py passes full synthetic Gemma-4 MoE forward pass."
+    },
+    {
+      "id": "ATLAS-392",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Mistral-3 architecture plugin (Devstral-Small-2-24B)",
+      "file": "atlas/arch/mistral3.py",
+      "deliverable": "Implement Mistral-3 dense GQA + YaRN/NTK RoPE scaling + optional sliding window.",
+      "acceptance": "pytest tests/test_arch_mistral3.py passes synthetic Mistral-3 forward parity."
+    },
+    {
+      "id": "ATLAS-393",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "GPT-OSS MoE architecture plugin (gpt-oss-20b)",
+      "file": "atlas/arch/gpt_oss.py",
+      "deliverable": "Implement GPT-OSS 32-expert MoE + attention sink/sliding window + YaRN RoPE.",
+      "acceptance": "pytest tests/test_arch_gpt_oss.py passes synthetic GPT-OSS forward parity."
+    },
+    {
+      "id": "ATLAS-394",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Mellum2 MoE architecture plugin (Mellum2-12B-A2.5B)",
+      "file": "atlas/arch/mellum.py",
+      "deliverable": "Implement Mellum2 64-expert MoE architecture plugin with GGUF blk.* mapping.",
+      "acceptance": "pytest tests/test_arch_mellum.py passes synthetic Mellum2 forward parity."
+    },
+    {
+      "id": "ATLAS-395",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Muse-Glimmer dense architecture plugin",
+      "file": "atlas/arch/muse_glimmer.py",
+      "deliverable": "Implement muse-glimmer dense GQA transformer architecture plugin.",
+      "acceptance": "pytest tests/test_arch_muse_glimmer.py passes synthetic Muse-Glimmer forward parity."
+    },
+    {
+      "id": "ATLAS-396",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "YaRN, Linear, and Llama-3 RoPE scaling engine",
+      "file": "atlas/arch/rope_scaling.py",
+      "deliverable": "Support standard, linear, YaRN, and Llama-3 frequency-scaled RoPE for 32K-128K contexts.",
+      "acceptance": "pytest tests/test_rope_scaling.py matches reference cos/sin tables at pos 0..32768."
+    },
+    {
+      "id": "ATLAS-397",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Linear / Gated DeltaNet hybrid layer support (Qwen3.5/3.8)",
+      "file": "atlas/arch/linear_attn.py",
+      "deliverable": "Implement recurrent/chunked linear-attention layers used in hybrid Qwen3.5/3.8 models.",
+      "acceptance": "pytest tests/test_linear_attn.py verifies recurrent state parity against full-sequence form."
+    },
+    {
+      "id": "ATLAS-398",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Register all Phase 2 architectures in ArchitectureRegistry",
+      "file": "atlas/arch/phase2_registry.py",
+      "deliverable": "Auto-register llama, qwen2, qwen2moe, qwen35, qwen35moe, qwen4exp, deepseek2, gemma4, mistral3, gpt-oss, mellum, muse-glimmer.",
+      "acceptance": "pytest tests/test_phase2_arch_registry.py resolves every architecture ID cleanly."
+    },
+    {
+      "id": "ATLAS-399",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Honest Phase 2 compatibility checker (header-only)",
+      "file": "atlas/arch/phase2_compat.py",
+      "deliverable": "Report exact compatibility status (SUPPORTED / PARTIAL_OFFLOAD / UNSUPPORTED) with tensor, dtype, and VRAM breakdown.",
+      "acceptance": "pytest tests/test_phase2_compat.py accurately classifies supported and unsupported GGUF fixtures."
+    },
+    {
+      "id": "ATLAS-400",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Tied embedding & transposed output head handler for GGUF",
+      "file": "atlas/arch/output_head.py",
+      "deliverable": "Handle both explicit output.weight and tied token_embd.weight across Q6_K/Q4_K/BF16/F16.",
+      "acceptance": "pytest tests/test_output_head.py verifies tied and untied output logits match reference."
+    },
+    {
+      "id": "ATLAS-401",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "GGUF metadata validation against real local headers",
+      "file": "tests/test_local_gguf_headers.py",
+      "deliverable": "Header-only validation against local GGUFs (if present) + synthetic fixtures verifying 100% arch & dtype recognition.",
+      "acceptance": "pytest tests/test_local_gguf_headers.py recognizes every architecture and dtype with zero weight loads."
+    },
+    {
+      "id": "ATLAS-402",
+      "epic": "Epic 19 \u2014 Phase 2 Model Architectures & Tensor Maps",
+      "tier": "M",
+      "points": 330,
+      "title": "Phase 2 architecture regression suite",
+      "file": "tests/test_phase2_arch_regression.py",
+      "deliverable": "Verify every Phase 2 architecture plugin produces finite logits and deterministic greedy tokens.",
+      "acceptance": "pytest tests/test_phase2_arch_regression.py passes all 12 architecture plugins."
+    },
+    {
+      "id": "ATLAS-403",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Multi-GPU + CPU layer placement planner for 6GB VRAM GPUs",
+      "file": "atlas/offload/hybrid_planner.py",
+      "deliverable": "Compute optimal layer split across cuda:0, cuda:1, and CPU RAM reserving headroom for KV cache and scratch.",
+      "acceptance": "pytest tests/test_hybrid_planner.py generates valid plans for 6GB, 12GB, and 33GB models on 2x 6GB GPUs."
+    },
+    {
+      "id": "ATLAS-404",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Pipeline-parallel layer runner across cuda:0 -> cuda:1 -> cpu",
+      "file": "atlas/offload/pipeline_runner.py",
+      "deliverable": "Execute transformer layers seamlessly across multiple CUDA devices and CPU with automatic tensor moves.",
+      "acceptance": "pytest tests/test_pipeline_runner.py matches single-device logits within 1e-4 across 3-stage split."
+    },
+    {
+      "id": "ATLAS-405",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Per-layer VRAM profiler & dynamic rebalance hook",
+      "file": "atlas/offload/vram_rebalancer.py",
+      "deliverable": "Measure actual per-layer VRAM footprint during load and spill remaining layers to CPU before OOM.",
+      "acceptance": "pytest tests/test_vram_rebalancer.py prevents OOM under tight synthetic VRAM ceilings."
+    },
+    {
+      "id": "ATLAS-406",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Paged KV-cache block table & physical page allocator",
+      "file": "atlas/kv/paged_allocator.py",
+      "deliverable": "Allocate fixed-size KV blocks (e.g. 16 tokens/block) across GPU/CPU pools with zero fragmentation.",
+      "acceptance": "pytest tests/test_paged_allocator.py verifies alloc, free, refcount, and zero leaked blocks."
+    },
+    {
+      "id": "ATLAS-407",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Paged attention kernel (gather-from-blocks + SDPA)",
+      "file": "atlas/kv/paged_attention.py",
+      "deliverable": "Compute exact causal GQA attention over non-contiguous paged KV blocks on CUDA and CPU.",
+      "acceptance": "pytest tests/test_paged_attention.py matches contiguous KV cache logits within 1e-5."
+    },
+    {
+      "id": "ATLAS-408",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Quantized KV cache (FP8 / Q8_0 KV compression)",
+      "file": "atlas/kv/quant_kv.py",
+      "deliverable": "Store K/V pages in int8/fp8 with per-head scales to cut KV VRAM usage by 2x-4x for long context.",
+      "acceptance": "pytest tests/test_quant_kv.py verifies <5e-3 attention error and >2x memory savings."
+    },
+    {
+      "id": "ATLAS-409",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Prefix caching radix tree (KV block sharing across turns)",
+      "file": "atlas/kv/prefix_cache.py",
+      "deliverable": "Hash system/prompt KV blocks so repeated multi-turn chat prefixes skip prefill recomputation.",
+      "acceptance": "pytest tests/test_prefix_cache.py proves exact logit parity and >3x faster second-turn TTFT."
+    },
+    {
+      "id": "ATLAS-410",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Sliding-window KV ring buffer (Gemma4 / Mistral3)",
+      "file": "atlas/kv/sliding_window_kv.py",
+      "deliverable": "Bound KV cache memory to window_size tokens for sliding-window attention layers.",
+      "acceptance": "pytest tests/test_sliding_window_kv.py matches masked full-attention output over 2x window length."
+    },
+    {
+      "id": "ATLAS-411",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "CPU-swapped KV cache eviction for idle sessions",
+      "file": "atlas/kv/kv_swapper.py",
+      "deliverable": "Swap inactive session KV blocks from GPU VRAM to pinned CPU RAM and restore on next turn.",
+      "acceptance": "pytest tests/test_kv_swapper.py verifies bit-exact KV restoration and freed GPU memory."
+    },
+    {
+      "id": "ATLAS-412",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Rust paged KV block pool & radix prefix index",
+      "file": "atlas_core/src/kv/paged_pool.rs",
+      "deliverable": "Implement lock-safe Rust paged KV block table and prefix hash map.",
+      "acceptance": "cargo test kv::paged_pool passes concurrent alloc/share/evict stress tests."
+    },
+    {
+      "id": "ATLAS-413",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "User-configurable offload overrides (--gpu-layers / device_map)",
+      "file": "atlas/offload/user_overrides.py",
+      "deliverable": "Allow per-model execution profiles to specify exact gpu_layers, gpu_split (e.g. 50/50), and expert_cache_mb.",
+      "acceptance": "pytest tests/test_offload_overrides.py validates overrides and rejects invalid device IDs."
+    },
+    {
+      "id": "ATLAS-414",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Multi-GPU + CPU memory diagnostics reporter",
+      "file": "atlas/offload/diagnostics.py",
+      "deliverable": "Report per-device resident weights, KV pages, expert cache, and mmap virtual bytes separately.",
+      "acceptance": "pytest tests/test_offload_diagnostics.py confirms measured vs estimated values are clearly labeled."
+    },
+    {
+      "id": "ATLAS-415",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Speculative draft-model decoding hook (0.5B draft -> 9B+ target)",
+      "file": "atlas/decode/speculative.py",
+      "deliverable": "Implement exact lossless speculative verification loop using a small draft model and large target model.",
+      "acceptance": "pytest tests/test_speculative_decode.py proves greedy output is 100% identical to target-only decode."
+    },
+    {
+      "id": "ATLAS-416",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Context-length auto-sizing from available VRAM",
+      "file": "atlas/kv/context_sizer.py",
+      "deliverable": "Compute safe max_context_len given free VRAM across GPUs and KV dtype.",
+      "acceptance": "pytest tests/test_context_sizer.py prevents KV-induced OOM across 6GB and 12GB budgets."
+    },
+    {
+      "id": "ATLAS-417",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 337,
+      "title": "Multi-turn prefix-cached streaming integration test",
+      "file": "tests/test_prefix_streaming.py",
+      "deliverable": "Verify 3-turn conversation reuses cached prefix KV blocks with identical output to uncached run.",
+      "acceptance": "pytest tests/test_prefix_streaming.py passes with >50% prefix cache hit rate."
+    },
+    {
+      "id": "ATLAS-418",
+      "epic": "Epic 20 \u2014 Hybrid 2xGPU + CPU Offloading & Paged KV Cache",
+      "tier": "M",
+      "points": 345,
+      "title": "Hybrid 2xGPU + CPU offload end-to-end verification",
+      "file": "tests/test_hybrid_offload_e2e.py",
+      "deliverable": "Load a model split across cuda:0, cuda:1, and cpu, generate tokens, unload, and verify zero VRAM leak.",
+      "acceptance": "pytest tests/test_hybrid_offload_e2e.py passes with exact greedy parity and clean teardown."
+    },
+    {
+      "id": "ATLAS-419",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "GGUF embedded BPE tokenizer extractor (gpt2/qwen2/llama3)",
+      "file": "atlas/tokenizer/gguf_bpe.py",
+      "deliverable": "Build a fast working BPE tokenizer directly from GGUF KV metadata (tokenizer.ggml.tokens & merges).",
+      "acceptance": "pytest tests/test_gguf_bpe.py round-trips English, code, Unicode, and special tokens accurately."
+    },
+    {
+      "id": "ATLAS-420",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "GGUF embedded SentencePiece/Unigram tokenizer (Gemma/Mistral)",
+      "file": "atlas/tokenizer/gguf_spm.py",
+      "deliverable": "Build a Viterbi/Unigram SentencePiece tokenizer from GGUF tokenizer.ggml.tokens & scores.",
+      "acceptance": "pytest tests/test_gguf_spm.py round-trips test corpus with exact byte-fallback handling."
+    },
+    {
+      "id": "ATLAS-421",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "GGUF Jinja2 chat template engine (tokenizer.chat_template)",
+      "file": "atlas/tokenizer/gguf_chat_template.py",
+      "deliverable": "Render GGUF-embedded Jinja2 chat templates (ChatML, Llama3, Gemma, DeepSeek, Mistral) safely offline.",
+      "acceptance": "pytest tests/test_gguf_chat_template.py renders multi-turn + system + tool prompts across 5 templates."
+    },
+    {
+      "id": "ATLAS-422",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "Unified tokenizer factory (HF local dir + GGUF embedded)",
+      "file": "atlas/tokenizer/universal.py",
+      "deliverable": "Auto-select HF local tokenizer or GGUF embedded BPE/SPM tokenizer with streaming UTF-8 incremental decode.",
+      "acceptance": "pytest tests/test_universal_tokenizer.py verifies both Safetensors dir and standalone GGUF files."
+    },
+    {
+      "id": "ATLAS-423",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "Wire UniversalTransformer + GGUF tokenizer into AtlasRuntimeManager",
+      "file": "atlas/api/runtime_phase2.py",
+      "deliverable": "Extend AtlasRuntimeManager to load and stream BOTH Safetensors and K-quant/I-quant/MoE GGUF models.",
+      "acceptance": "pytest tests/test_runtime_phase2.py loads and streams tokens from both Safetensors and Q4_K GGUF."
+    },
+    {
+      "id": "ATLAS-424",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "Add /v1/atlas/models/{id}/plan & compatibility API endpoints",
+      "file": "atlas/api/phase2_routes.py",
+      "deliverable": "Expose per-model compatibility report, recommended GPU0/GPU1/CPU layer split, and MoE telemetry over HTTP.",
+      "acceptance": "pytest tests/test_phase2_routes.py verifies /compat and /plan endpoints return accurate JSON."
+    },
+    {
+      "id": "ATLAS-425",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "Dashboard Model Library: honest compatibility & arch badges",
+      "file": "dashboard/js/phase2_compat.js",
+      "deliverable": "Display architecture, quant types, MoE expert count, and compatibility badge per registered model.",
+      "acceptance": "pytest tests/test_dashboard_phase2_compat.py verifies JS module exports and DOM rendering logic."
+    },
+    {
+      "id": "ATLAS-426",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "Dashboard GPU0/GPU1/CPU offload controls & expert cache slider",
+      "file": "dashboard/js/phase2_offload.js",
+      "deliverable": "Add interactive layer-offload split and expert cache budget controls before loading large GGUF models.",
+      "acceptance": "pytest tests/test_dashboard_phase2_offload.py verifies payload generation and validation."
+    },
+    {
+      "id": "ATLAS-427",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "Dashboard MoE & Paged KV telemetry panel",
+      "file": "dashboard/js/phase2_telemetry.js",
+      "deliverable": "Display live active experts/token, expert cache hit rate, and paged KV block usage.",
+      "acceptance": "pytest tests/test_dashboard_phase2_telemetry.py verifies telemetry rendering and formatting."
+    },
+    {
+      "id": "ATLAS-428",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "CLI atlas plan & atlas serve --gpu-layers / --kv-quant flags",
+      "file": "atlas/cli/phase2_cli.py",
+      "deliverable": "Add CLI flags for multi-GPU offload split, KV quantization, and `atlas compat <path>` command.",
+      "acceptance": "pytest tests/test_phase2_cli.py runs CLI commands end-to-end with exit code 0."
+    },
+    {
+      "id": "ATLAS-429",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "Streaming cancellation & live abort in UniversalTransformer",
+      "file": "atlas/api/phase2_cancel.py",
+      "deliverable": "Ensure client disconnect or Stop button immediately halts K-quant/MoE generation and frees KV pages.",
+      "acceptance": "pytest tests/test_phase2_cancel.py aborts mid-stream and verifies resources return to baseline."
+    },
+    {
+      "id": "ATLAS-430",
+      "epic": "Epic 21 \u2014 GGUF Tokenizer, Chat Templates & Live App Integration",
+      "tier": "M",
+      "points": 305,
+      "title": "Live server OpenAI + Ollama streaming test with Q4_K GGUF",
+      "file": "tests/test_server_gguf_live.py",
+      "deliverable": "Boot UnifiedAtlasServer, register a Q4_K GGUF fixture, stream /v1/chat/completions & /api/chat.",
+      "acceptance": "pytest tests/test_server_gguf_live.py verifies real streamed tokens and zero weight copies."
+    },
+    {
+      "id": "ATLAS-431",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "14-quant-type numerical parity test matrix",
+      "file": "tests/qa/test_phase2_quant_matrix.py",
+      "deliverable": "Verify every quant type (Q4_0..Q8_0, Q2_K..Q6_K, IQ2_XS..IQ4_XS) across CPU Rust, CPU Py, and CUDA.",
+      "acceptance": "pytest tests/qa/test_phase2_quant_matrix.py passes all 14 quant types within documented tolerances."
+    },
+    {
+      "id": "ATLAS-432",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "Adversarial fuzzing of K-quant & I-quant GGUF headers/blocks",
+      "file": "tests/qa/test_phase2_fuzz_quants.py",
+      "deliverable": "Fuzz truncated super-blocks, corrupt scales, invalid GGML type IDs, and overflowed expert counts.",
+      "acceptance": "pytest tests/qa/test_phase2_fuzz_quants.py rejects all malformed inputs with typed errors and zero crashes."
+    },
+    {
+      "id": "ATLAS-433",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "Adversarial MoE router & expert-slice bounds audit",
+      "file": "tests/qa/test_phase2_moe_safety.py",
+      "deliverable": "Verify out-of-range expert indices, NaN router logits, and missing expert shards fail safely.",
+      "acceptance": "pytest tests/qa/test_phase2_moe_safety.py catches every adversarial case cleanly."
+    },
+    {
+      "id": "ATLAS-434",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "Independent No-Copy audit for K-quant & MoE GGUF execution",
+      "file": "tests/qa/test_phase2_nocopy.py",
+      "deliverable": "Monitor filesystem writes across GGUF discovery, registration, loading, MoE inference, and unloading.",
+      "acceptance": "pytest tests/qa/test_phase2_nocopy.py proves zero duplicate or converted weight files exist."
+    },
+    {
+      "id": "ATLAS-435",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "2x RTX 3050 + CPU hybrid offload OOM & eviction stress",
+      "file": "tests/qa/test_phase2_oom_stress.py",
+      "deliverable": "Stress VRAM limits, expert cache eviction, and paged KV swapping without crashing or leaking memory.",
+      "acceptance": "pytest tests/qa/test_phase2_oom_stress.py recovers cleanly and returns allocator accounting to zero."
+    },
+    {
+      "id": "ATLAS-436",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "GGUF embedded tokenizer parity & adversarial input audit",
+      "file": "tests/qa/test_phase2_tokenizer_qa.py",
+      "deliverable": "Test empty strings, surrogate/invalid UTF-8, massive prompts, and special-token injection attacks.",
+      "acceptance": "pytest tests/qa/test_phase2_tokenizer_qa.py passes all edge and security cases."
+    },
+    {
+      "id": "ATLAS-437",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "Phase 2 implementation authenticity anti-fake audit",
+      "file": "tests/qa/test_phase2_authenticity.py",
+      "deliverable": "AST-scan all Phase 2 modules for stubs, NotImplementedError, canned replies, or bypassed math.",
+      "acceptance": "pytest tests/qa/test_phase2_authenticity.py confirms 100% genuine implementations."
+    },
+    {
+      "id": "ATLAS-438",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "Phase 2 K-quant & MoE benchmark vs llama.cpp",
+      "file": "benchmarks/bench_phase2_vs_llamacpp.py",
+      "deliverable": "Benchmark tok/s, TTFT, VRAM, and RAM on Q4_K / IQ4_XS / MoE workloads with honest hardware metadata.",
+      "acceptance": "pytest tests/qa/test_bench_phase2.py runs harness and validates reproducible JSON report."
+    },
+    {
+      "id": "ATLAS-439",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "Update COMPATIBILITY.md & COMPATIBILITY.json for Phase 2",
+      "file": "scripts/build_phase2_compat_matrix.py",
+      "deliverable": "Regenerate machine-verifiable compatibility matrix covering all Phase 2 quantizations and architectures.",
+      "acceptance": "pytest tests/qa/test_phase2_compat_matrix.py verifies every advertised entry has a passing test."
+    },
+    {
+      "id": "ATLAS-440",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "Real-world multi-model switching test (Safetensors <-> GGUF)",
+      "file": "tests/qa/test_phase2_model_switch.py",
+      "deliverable": "Switch live between Safetensors Qwen2.5 and Q4_K GGUF models via HTTP API without state corruption.",
+      "acceptance": "pytest tests/qa/test_phase2_model_switch.py verifies independent correct outputs and clean unload."
+    },
+    {
+      "id": "ATLAS-441",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "Phase 2 clean-room acceptance workflow",
+      "file": "tests/qa/test_phase2_clean_room.py",
+      "deliverable": "Fresh temp registry: discover -> inspect -> compat -> register -> offload-load -> stream chat -> unload -> verify no-copy.",
+      "acceptance": "pytest tests/qa/test_phase2_clean_room.py passes end-to-end with zero copies."
+    },
+    {
+      "id": "ATLAS-442",
+      "epic": "Epic 22 \u2014 Phase 2 Adversarial QA & Real-GGUF Sign-Off",
+      "tier": "M",
+      "points": 330,
+      "title": "Phase 2 Release Candidate final adversarial sign-off",
+      "file": "tests/qa/test_phase2_rc_signoff.py",
+      "deliverable": "Execute all Phase 2 release gates (Rust cargo test, Python suite, 14-quant parity, MoE, hybrid offload, no-copy, HTTP API).",
+      "acceptance": "pytest tests/qa/test_phase2_rc_signoff.py prints ATLAS-442 PASS with 0 blocking failures."
+    }
+  ]
+}

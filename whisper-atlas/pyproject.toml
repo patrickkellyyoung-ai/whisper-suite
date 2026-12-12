@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whisper-atlas"
+version = "1.0.0"
+description = "Universal zero-copy local AI inference engine — run GGUF and Safetensors models directly from their existing disk locations without copying or converting weights."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Patrick Kelly Young", email = "patrickkellyyoung-ai@users.noreply.github.com" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+cuda = ["torch>=2.1", "transformers>=4.40", "safetensors>=0.4"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+atlas = "atlas.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["atlas*"]

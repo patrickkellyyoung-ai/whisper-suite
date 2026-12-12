@@ -1,0 +1,1120 @@
+{
+  "body": {
+    "created_at": "2026-12-12T05:26:49+00:00",
+    "gates": [
+      {
+        "cmd": [
+          "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_atlas\\tests",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--color=no",
+          "--ignore",
+          "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_atlas\\tests\\test_run_protected.py"
+        ],
+        "failed": 19,
+        "gate": "pytest",
+        "ok": false,
+        "output_tail": ".py::test_num_predict_and_system - Value...\nFAILED tests/test_ollama_api_atlas170.py::test_stop_string_cuts_output - Valu...\nFAILED tests/test_ollama_api_atlas170.py::test_sampling_seed_is_deterministic\nFAILED tests/test_ollama_api_atlas170.py::test_name_forms_and_show - ValueErr...\nFAILED tests/test_ollama_api_atlas170.py::test_empty_prompt_loads_model - Val...\nFAILED tests/test_ollama_api_atlas170.py::test_error_paths - ValueError: unkn...\nFAILED tests/test_ollama_api_atlas170.py::test_existing_endpoints_unchanged\nFAILED tests/test_ollama_api_atlas170.py::test_client_disconnect_mid_stream_does_not_wedge_server\nFAILED tests/test_ollama_api_atlas170.py::test_concurrent_clients_get_consistent_text\n19 failed, 996 passed, 1 skipped, 3 xfailed, 3 warnings, 8 subtests passed in 53.41s\nC:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n",
+        "passed": 996,
+        "reason": "pytest exit 1",
+        "returncode": 1,
+        "status": "fail"
+      },
+      {
+        "cmd": [
+          "C:\\Users\\Kelly\\.cargo\\bin\\cargo.EXE",
+          "test",
+          "--manifest-path",
+          "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_atlas\\Cargo.toml",
+          "--color",
+          "never"
+        ],
+        "failed": 0,
+        "gate": "cargo",
+        "ok": true,
+        "output_tail": "   ^^^^^^^^^^^^\n   |\n   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `atlas_core` (lib) generated 1 warning\nwarning: unused variable: `b`\n   --> atlas_core\\src\\alloc.rs:275:17\n    |\n275 |             let b = pool.alloc(28).unwrap();\n    |                 ^ help: if this is intentional, prefix it with an underscore: `_b`\n    |\n    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: constant `TOL` is never used\n   --> atlas_core\\src\\ops\\rope.rs:138:11\n    |\n138 |     const TOL: f32 = 1e-6;\n    |           ^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: enum `AtlasError` is never used\n --> atlas_core\\src\\errors.rs:2:10\n  |\n2 | pub enum AtlasError {\n  |          ^^^^^^^^^^\n\nwarning: `atlas_core` (lib test) generated 3 warnings (run `cargo fix --lib -p atlas_core --tests` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running unittests src\\lib.rs (target\\debug\\build\\atlas_core/8fe5d9a05d74c994\\out\\atlas_core-8fe5d9a05d74c994.exe)\n     Running tests\\gguf_corrupt.rs (target\\debug\\build\\atlas_core/87a96481e912bd77\\out\\gguf_corrupt-87a96481e912bd77.exe)\n     Running tests\\gguf_lifetime.rs (target\\debug\\build\\atlas_core/051f1660c4e56d06\\out\\gguf_lifetime-051f1660c4e56d06.exe)\n     Running tests\\st_corrupt.rs (target\\debug\\build\\atlas_core/b0cc1a909fe88fb2\\out\\st_corrupt-b0cc1a909fe88fb2.exe)\n   Doc-tests atlas_core\n",
+        "passed": 240,
+        "reason": "ok",
+        "returncode": 0,
+        "status": "pass"
+      },
+      {
+        "cmd": [
+          "mutation_anticheat.scan_file",
+          "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_atlas\\tests\\test_*.py"
+        ],
+        "failed_files": [
+          "test_arch_compat_atlas084.py",
+          "test_arch_registry_atlas079.py",
+          "test_config_schema.py",
+          "test_cpu_native_backend.py",
+          "test_cpu_q8_golden.py",
+          "test_cpu_st_golden.py",
+          "test_frenzy1_audit.py",
+          "test_gguf_q8_scales.py",
+          "test_gguf_tokenizer_atlas048.py",
+          "test_missing_tensor.py",
+          "test_ollama_api_atlas170.py",
+          "test_safetensors_source.py",
+          "test_sharded_safetensors_atlas065.py",
+          "test_source_factory.py",
+          "test_st_parity.py",
+          "test_torch_cuda_model.py",
+          "test_vram_planner_atlas143.py"
+        ],
+        "files": [
+          {
+            "file": "test_alloc_atlas113.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_alpha_e2e.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_api_safety.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_arch_compat_atlas084.py",
+            "findings": [
+              {
+                "kind": "no_assert_test",
+                "line": 119,
+                "msg": "Test 'test_blank_model_id_rejected' has zero assertions",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_arch_registry_atlas079.py",
+            "findings": [
+              {
+                "kind": "tautology",
+                "line": 356,
+                "msg": "Self-comparison assert (x == x)",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "hardcoded_return",
+                "line": 263,
+                "msg": "Function 'required_tensors(config)' ignores all params and returns constant 'not-a-list'",
+                "severity": "MEDIUM"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_arch_validator.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_atlas_037.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_atlas_101.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_atlas_103.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_backend_registry.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_backend_switch.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_bench_cpu_kernels.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_bench_gguf_open.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_bpe_atlas086.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_cancel_generation.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_cancellation.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_chat_template_atlas088.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_chat_templates.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_cli_atlas171.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_cli_serve_status_atlas172.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_compat_report.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_completions_atlas169.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_concurrent_gen.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_config.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_config_loader.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_config_reload.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_config_schema.py",
+            "findings": [
+              {
+                "kind": "no_assert_test",
+                "line": 50,
+                "msg": "Test 'test_zero_and_negative_vocab_size_rejected' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 55,
+                "msg": "Test 'test_zero_and_negative_rope_theta_rejected' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 60,
+                "msg": "Test 'test_zero_and_negative_eps_rejected' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 73,
+                "msg": "Test 'test_every_numeric_field_rejects_zero_when_it_has_a_range' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 83,
+                "msg": "Test 'test_boolean_is_not_a_number' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 87,
+                "msg": "Test 'test_non_numeric_string_rejected' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 96,
+                "msg": "Test 'test_nan_and_infinity_rejected' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 101,
+                "msg": "Test 'test_missing_required_vocab_size' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 107,
+                "msg": "Test 'test_gqa_grouping_must_divide_heads' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 111,
+                "msg": "Test 'test_hidden_size_must_divide_heads' has zero assertions",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_context_atlas153.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_cpu_gpu_parity_gguf.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_cpu_gpu_parity_st.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_cpu_mem_release.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_cpu_native_backend.py",
+            "findings": [
+              {
+                "kind": "stub",
+                "line": 32,
+                "msg": "NotImplementedError stub 'read_tensor_view'",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "stub",
+                "line": 35,
+                "msg": "Stub function 'close' (pass/...)",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_cpu_q8_golden.py",
+            "findings": [
+              {
+                "kind": "stub",
+                "line": 127,
+                "msg": "Stub function 'close' (pass/...)",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_cpu_st_golden.py",
+            "findings": [
+              {
+                "kind": "stub",
+                "line": 84,
+                "msg": "Stub function 'close' (pass/...)",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "stub",
+                "line": 121,
+                "msg": "Stub function 'close' (pass/...)",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_cpu_threads.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_cuda_timer_atlas141.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_cursor_atlas_038.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_deterministic_gen.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_diagnostics.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_discovery_shards.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_dispatch_atlas112.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_elementwise_atlas104.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_embed_atlas109.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_epic1_integration.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_epic1_runtime.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_epic2_integration.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_epic3_gguf.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_epic4_sources.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_epic5_arch_tok.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_epic6_cpu.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_epic7_gpu.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_epic8_engine.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_errors.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_eviction_engine.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_fingerprint_atlas020.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_fixture_helpers.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_frenzy1_audit.py",
+            "findings": [
+              {
+                "kind": "no_assert_test",
+                "line": 23,
+                "msg": "Test 'test_all_atlas_python_files_parse' has zero assertions",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_gguf_arch_atlas049.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gguf_errors.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gguf_header_atlas039.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gguf_metadata_atlas040.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gguf_nocopy.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gguf_parity.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gguf_q8_scales.py",
+            "findings": [
+              {
+                "kind": "no_assert_test",
+                "line": 4,
+                "msg": "Test 'test_q8_block_size_logic' has zero assertions",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_gguf_reader_atlas045.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gguf_tensors_atlas042.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gguf_tokenizer_atlas048.py",
+            "findings": [
+              {
+                "kind": "no_assert_test",
+                "line": 209,
+                "msg": "Test 'test_scores_length_mismatch_is_invalid' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 216,
+                "msg": "Test 'test_special_id_outside_vocabulary_is_invalid' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 227,
+                "msg": "Test 'test_negative_id_is_invalid' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 234,
+                "msg": "Test 'test_empty_vocabulary_is_invalid' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 238,
+                "msg": "Test 'test_wrong_value_types_are_invalid' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 256,
+                "msg": "Test 'test_bool_is_not_accepted_as_an_id_or_score' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 368,
+                "msg": "Test 'test_unsupported_source_type_is_a_type_error' has zero assertions",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_gpu_cleanup.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gpu_nocopy.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gpu_q8.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_gpu_qwen2.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_greedy.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_hardware.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_idle_eviction.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_install_atlas_cli.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_kv_cache_atlas116.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_lifecycle.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_matmul_atlas102.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_meta_norm.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_missing_tensor.py",
+            "findings": [
+              {
+                "kind": "stub",
+                "line": 53,
+                "msg": "Stub function 'close' (pass/...)",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_model_index.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_model_lifecycle_atlas154.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_model_switch.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_norm_atlas105.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_numerical_harness.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_ollama_api_atlas170.py",
+            "findings": [
+              {
+                "kind": "tautology",
+                "line": 185,
+                "msg": "Self-comparison assert (x == x)",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_ollama_compat.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_openai_compat.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_placement_report_atlas139.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_preflight_atlas093.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_profiles.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_quant_q8_atlas110.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_qwen2_atlas124.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_qwen2_fixture_atlas099.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_readme_atlas179.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_registry_concurrency.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_registry_nocopy.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_registry_shared_profiles.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_rope_atlas106.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_routes_openai_atlas167.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_safetensors_source.py",
+            "findings": [
+              {
+                "kind": "no_assert_test",
+                "line": 287,
+                "msg": "Test 'test_zero_length_file' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 290,
+                "msg": "Test 'test_shorter_than_length_prefix' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 293,
+                "msg": "Test 'test_header_length_past_eof' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 296,
+                "msg": "Test 'test_header_length_over_limit' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 299,
+                "msg": "Test 'test_header_not_json' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 303,
+                "msg": "Test 'test_header_not_utf8' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 307,
+                "msg": "Test 'test_header_not_object' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 311,
+                "msg": "Test 'test_truncated_tensor_data' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 315,
+                "msg": "Test 'test_overlapping_tensors' has zero assertions",
+                "severity": "HIGH"
+              },
+              {
+                "kind": "no_assert_test",
+                "line": 320,
+                "msg": "Test 'test_gap_between_tensors' has zero assertions",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_scheduler_atlas157.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_server_atlas165.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_shard_lazy.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_sharded_safetensors_atlas065.py",
+            "findings": [
+              {
+                "kind": "no_assert_test",
+                "line": 115,
+                "msg": "Test 'test_errors_are_loud' has zero assertions",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_source_factory.py",
+            "findings": [
+              {
+                "kind": "stub",
+                "line": 105,
+                "msg": "Stub function 'close' (pass/...)",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_source_monitor_atlas024.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_source_safety.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_st_nocopy.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_st_parity.py",
+            "findings": [
+              {
+                "kind": "no_assert_test",
+                "line": 314,
+                "msg": "Test 'test_tensor_duplicated_across_shards_is_rejected' has zero assertions",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_stop_engine.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_tok_nocopy.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_tokenizer_discover.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_tokenizer_parity.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_topk_atlas148.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_topp_atlas149.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_torch_bridge.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_torch_cuda_backend.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_torch_cuda_backend_compliance.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_torch_cuda_device.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_torch_cuda_model.py",
+            "findings": [
+              {
+                "kind": "stub",
+                "line": 75,
+                "msg": "Stub function 'close' (pass/...)",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          },
+          {
+            "file": "test_torch_kv_cache.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_torch_offload.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_unknown_arch.py",
+            "findings": [],
+            "ok": true,
+            "verdict": "PASS"
+          },
+          {
+            "file": "test_vram_planner_atlas143.py",
+            "findings": [
+              {
+                "kind": "no_assert_test",
+                "line": 119,
+                "msg": "Test 'test_property_random_models_and_budgets' has zero assertions",
+                "severity": "HIGH"
+              }
+            ],
+            "ok": false,
+            "verdict": "FAIL_CHEAT"
+          }
+        ],
+        "gate": "anticheat",
+        "ok": false,
+        "reason": "17 file(s) failed the anti-cheat scan",
+        "scanned": 125,
+        "status": "fail"
+      }
+    ],
+    "overall_ok": false,
+    "project_root": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_atlas",
+    "python": "3.12.10",
+    "schema": "atlas.protected_report/1",
+    "skipped_gates": [],
+    "tests_dir": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_atlas\\tests"
+  },
+  "seal": {
+    "algo": "sha256",
+    "sha256": "1ed119a2e64d0edc2efdd01c1665e8e66a4af51ddebc0b4769a39323e01b56e9"
+  }
+}
