@@ -11,7 +11,7 @@
 Every backend is wrapped in :class:`UniversalTokenizer`, which satisfies the
 core :class:`~atlas.interfaces.TokenizerAdapter` contract (encode / decode /
 eos_token_id) and adds a true streaming UTF-8 incremental decoder built on
-:class:`~atlas.tokenizer.stream_decode.StreamDecoder`: a multi-byte code point
+:class:`~atlas.native.text.stream_detok.StreamingDetokenizer`: a multi-byte code point
 split across byte-fallback tokens is never surfaced as U+FFFD until all of its
 bytes have arrived, and complete UTF-8 prefixes stream out immediately.
 """
@@ -27,10 +27,10 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from atlas.interfaces import TokenizerAdapter
+from atlas.native.text.stream_detok import StreamingDetokenizer
 from atlas.tokenizer.bpe import BpeTokenizer, BYTE_TO_CHAR
 from atlas.tokenizer.gguf_bpe import GgufBpe, _piece_bytes as _gguf_bpe_piece_bytes
 from atlas.tokenizer.gguf_spm import GGUFSPMTokenizer, SPACE, TYPE_BYTE
-from atlas.tokenizer.stream_decode import StreamDecoder
 from atlas.sources.gguf_source import GgufTensorSource
 
 PASS_TOKEN = "ATLAS_422_UNIVERSAL_TOKENIZER_OK"
@@ -118,34 +118,25 @@ class UniversalTokenizer(TokenizerAdapter):
                 f"label={self.label!r}>")
 
     # -- streaming UTF-8 incremental decode ------------------------------------------
-    def stream(self, token_ids: Sequence[int]) -> Iterator[str]:
+    def stream(self, token_ids: Iterable[int]) -> Iterator[str]:
         """Yield decoded text incrementally; never emits U+FFFD for a half byte sequence."""
-        decoder = StreamDecoder()
+        decoder = StreamingDetokenizer()
         for tid in token_ids:
+            piece = self.id_to_token(tid)
             if self.kind == _KIND_GGUF_SPM:
-                piece = self._tokens[int(tid)]
                 typed_byte = self._tok_types is not None and int(tid) < len(self._tok_types) \
                     and self._tok_types[int(tid)] == TYPE_BYTE
-                if typed_byte:
-                    text = decoder.push_token(piece)          # "<0xHH>" -> one byte
-                else:
-                    # Ordinary SentencePiece pieces use ▁ for spaces.
-                    text = decoder.push_token(piece.replace(SPACE, " "))
-                if text:
-                    yield text
+                text = decoder.push_piece(piece if typed_byte else piece.replace(SPACE, " "),
+                                          byte_fallback=typed_byte)
             elif self.kind == _KIND_GGUF_BPE:
                 # GGUF-BPE vocab uses "<0xHH>" byte tokens and any merged pieces
                 # (plain text); recover the raw bytes of each token.
-                blob = _gguf_bpe_piece_bytes(self._tokens[int(tid)])
-                text = decoder.push_bytes(blob)
-                if text:
-                    yield text
+                text = decoder.push_bytes(_gguf_bpe_piece_bytes(piece))
             else:
-                blob = _token_bytes(self._tokens[int(tid)])
-                text = decoder.push_bytes(blob)
-                if text:
-                    yield text
-        tail = decoder.flush()
+                text = decoder.push_bytes(_token_bytes(piece))
+            if text:
+                yield text
+        tail = decoder.finish()
         if tail:
             yield tail
 
@@ -236,10 +227,10 @@ def load_tokenizer(model_path) -> UniversalTokenizer:
 
 def _self_test() -> None:
     # Stream a multi-byte codepoint one byte at a time via byte-fallback tokens.
-    dec = StreamDecoder()
+    dec = StreamingDetokenizer()
     emitted = ""
     for byte in "☀".encode("utf-8"):
-        emitted += dec.push_token(f"<0x{byte:02X}>")
+        emitted += dec.push_piece(f"<0x{byte:02X}>", byte_fallback=True)
     assert emitted == "☀" and dec.pending == b""
 
     # Wrap a tiny byte-level BPE and confirm streaming round-trips exactly.

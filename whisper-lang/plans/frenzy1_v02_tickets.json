@@ -1,0 +1,1408 @@
+{
+  "project": "Whisper Lang Frenzy 1 (v0.2) \u2014 Core, Native .exe v2, Rust VM & Stdlib",
+  "ticket_count": 140,
+  "total_points": 48160,
+  "id_range": "WHISP-201..WHISP-340",
+  "tickets": [
+    {
+      "id": "WHISP-201",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Canonical unified parser (indent + brace blocks)",
+      "file": "whisper_lang/frontend/unified_parser.py",
+      "deliverable": "Single AST parser supporting Python-clean indentation and optional brace blocks with exact (line, col) spans.",
+      "acceptance": "pytest tests/v02/test_whisp_201_unified_parser.py parses indent, brace, struct, enum, match, async & pyimport."
+    },
+    {
+      "id": "WHISP-202",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Full-language static validator (`whisper check`)",
+      "file": "whisper_lang/sema/full_checker.py",
+      "deliverable": "Validate functions, structs, imports, arity, and undefined names inside all blocks without skipping.",
+      "acceptance": "pytest tests/v02/test_whisp_202_full_check.py catches undefined names, arity mismatches & syntax errors."
+    },
+    {
+      "id": "WHISP-203",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 340,
+      "title": "Strict `let` immutability & `var` mutability checker",
+      "file": "whisper_lang/sema/mutability_v2.py",
+      "deliverable": "Reject reassignment to `let` bindings while allowing `var` updates with actionable fix suggestions.",
+      "acceptance": "pytest tests/v02/test_whisp_203_mutability.py enforces let immutability and var mutability."
+    },
+    {
+      "id": "WHISP-204",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 355,
+      "title": "Full `match` pattern matching engine",
+      "file": "whisper_lang/vm/pattern_match.py",
+      "deliverable": "Support literals, ranges, Ok/Err, Some/None, enum payloads, struct destructuring, wildcards & `if` guards.",
+      "acceptance": "pytest tests/v02/test_whisp_204_match.py runs nested match arms across all pattern kinds."
+    },
+    {
+      "id": "WHISP-205",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Exhaustiveness & unreachable-arm analyzer for `match`",
+      "file": "whisper_lang/sema/match_exhaust.py",
+      "deliverable": "Detect missing enum/Result/Option cases and dead wildcard arms at check time.",
+      "acceptance": "pytest tests/v02/test_whisp_205_match_exhaust.py flags non-exhaustive and shadowed arms."
+    },
+    {
+      "id": "WHISP-206",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Error propagation operator `?` for Result & Option",
+      "file": "whisper_lang/vm/try_operator.py",
+      "deliverable": "Support postfix `expr?` inside Result/Option functions to unwrap Ok/Some or early-return Err/None.",
+      "acceptance": "pytest tests/v02/test_whisp_206_try_op.py verifies happy-path unwrapping and early Err return."
+    },
+    {
+      "id": "WHISP-207",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 340,
+      "title": "Arrow lambdas, lexical closures & partial pipes",
+      "file": "whisper_lang/vm/closures.py",
+      "deliverable": "Support `(x) => x * 2`, multi-arg lambdas, lexical capture, and chained `|>` pipelines.",
+      "acceptance": "pytest tests/v02/test_whisp_207_closures.py validates closure capture and multi-stage pipes."
+    },
+    {
+      "id": "WHISP-208",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 340,
+      "title": "List/Map comprehensions, slices & spread syntax",
+      "file": "whisper_lang/vm/comprehensions.py",
+      "deliverable": "Support list/map comprehensions, negative indexing, `xs[1:4]` slicing, and `...spread` literals.",
+      "acceptance": "pytest tests/v02/test_whisp_208_comprehensions.py validates comprehensions, slices & spread."
+    },
+    {
+      "id": "WHISP-209",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Algebraic `enum` payloads & `impl` method blocks",
+      "file": "whisper_lang/vm/enums_impl.py",
+      "deliverable": "Support tagged enum variants with payloads and `impl Type:` method dispatch (`obj.method()`).",
+      "acceptance": "pytest tests/v02/test_whisp_209_enums_impl.py executes enum variants and struct/enum methods."
+    },
+    {
+      "id": "WHISP-210",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 350,
+      "title": "Traits, interfaces & default method implementations",
+      "file": "whisper_lang/vm/traits_rt.py",
+      "deliverable": "Support `trait Printable:` contracts, `impl Printable for Item:`, and compile-time conformance checks.",
+      "acceptance": "pytest tests/v02/test_whisp_210_traits_rt.py verifies trait dispatch and missing-method errors."
+    },
+    {
+      "id": "WHISP-211",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 350,
+      "title": "Generic functions & parameterized structs (`Box<T>`)",
+      "file": "whisper_lang/sema/generics_v2.py",
+      "deliverable": "Type-check and instantiate generic functions and structs with trait bounds (`<T: Comparable>`).",
+      "acceptance": "pytest tests/v02/test_whisp_211_generics_v2.py instantiates generic containers across 3+ types."
+    },
+    {
+      "id": "WHISP-212",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 335,
+      "title": "Default arguments, named arguments & variadic `*args`",
+      "file": "whisper_lang/vm/call_args.py",
+      "deliverable": "Support Python-style default params, keyword call arguments, and variadic parameter lists.",
+      "acceptance": "pytest tests/v02/test_whisp_212_call_args.py validates positional, keyword, default & variadic calls."
+    },
+    {
+      "id": "WHISP-213",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 335,
+      "title": "Destructuring assignments (tuples, lists & structs)",
+      "file": "whisper_lang/vm/destructure.py",
+      "deliverable": "Support `let (a, b) = pair`, `let [head, ...tail] = items`, and `let Item { name, qty } = item`.",
+      "acceptance": "pytest tests/v02/test_whisp_213_destructure.py validates tuple, list & struct destructuring."
+    },
+    {
+      "id": "WHISP-214",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 335,
+      "title": "String interpolation v2 (expressions, format specs, raw/multiline)",
+      "file": "whisper_lang/vm/fstrings.py",
+      "deliverable": "Support `\"{user.name}: {price:.2f}\"`, `{{}}` escapes, raw strings `r\"...\"`, and triple-quoted strings.",
+      "acceptance": "pytest tests/v02/test_whisp_214_fstrings.py tests expressions, format specs & multiline strings."
+    },
+    {
+      "id": "WHISP-215",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 340,
+      "title": "Operator overloading via standard traits (`Add`, `Eq`, `Display`)",
+      "file": "whisper_lang/vm/op_overload.py",
+      "deliverable": "Allow user `type` structs implementing `Add`/`Sub`/`Eq`/`Display` to use `+`, `-`, `==`, and `str()`.",
+      "acceptance": "pytest tests/v02/test_whisp_215_op_overload.py runs Vector2D arithmetic & equality via traits."
+    },
+    {
+      "id": "WHISP-216",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in decorators (`@cache`, `@retry`, `@timeit`, `@deprecated`)",
+      "file": "whisper_lang/vm/decorators.py",
+      "deliverable": "Support clean `@decorator` syntax on functions with built-in memoization, bounded retries & timing.",
+      "acceptance": "pytest tests/v02/test_whisp_216_decorators.py verifies @cache hit speed, @retry recovery & @timeit."
+    },
+    {
+      "id": "WHISP-217",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 340,
+      "title": "Context-managed resource scopes (`with` / `defer`)",
+      "file": "whisper_lang/vm/defer_scope.py",
+      "deliverable": "Guarantee LIFO `defer` cleanup and `with` resource release on normal return or error exit.",
+      "acceptance": "pytest tests/v02/test_whisp_217_defer_scope.py proves resources close on both normal & error paths."
+    },
+    {
+      "id": "WHISP-218",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 335,
+      "title": "Optional chaining `?.`, null-coalescing `??` & safe index `?[]`",
+      "file": "whisper_lang/vm/null_safety.py",
+      "deliverable": "Evaluate nested `a?.b?.c ?? fallback` and safe indexing without AttributeError/IndexError crashes.",
+      "acceptance": "pytest tests/v02/test_whisp_218_null_safety.py tests deep null chains and fallback evaluation."
+    },
+    {
+      "id": "WHISP-219",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Type aliases, newtypes & union narrowing (`Int | String`)",
+      "file": "whisper_lang/sema/unions_v2.py",
+      "deliverable": "Support `alias UserId = Int` and union type narrowing inside `if x is String:` / `match` branches.",
+      "acceptance": "pytest tests/v02/test_whisp_219_unions_v2.py validates alias resolution and union narrowing."
+    },
+    {
+      "id": "WHISP-220",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Rust-style rich diagnostics with source snippets & fix-it hints",
+      "file": "whisper_lang/diagnostics/pretty.py",
+      "deliverable": "Render caret-underlined source excerpts, error codes (`W001`..), and fuzzy 'did you mean?' hints.",
+      "acceptance": "pytest tests/v02/test_whisp_220_diagnostics.py checks exact caret placement and typo suggestions."
+    },
+    {
+      "id": "WHISP-221",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Multi-file module resolver, package roots & cycle detection",
+      "file": "whisper_lang/sema/module_graph.py",
+      "deliverable": "Resolve nested `import a.b.c`, relative imports, `pub` visibility, and clear circular-import errors.",
+      "acceptance": "pytest tests/v02/test_whisp_221_module_graph.py resolves 4-file trees and rejects import cycles."
+    },
+    {
+      "id": "WHISP-222",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 340,
+      "title": "Compile-time `const` evaluation & `static_assert`",
+      "file": "whisper_lang/sema/const_eval.py",
+      "deliverable": "Evaluate pure `const` expressions at check time and enforce `static_assert` before execution.",
+      "acceptance": "pytest tests/v02/test_whisp_222_const_eval.py evaluates const math and triggers static_assert failures."
+    },
+    {
+      "id": "WHISP-223",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Generators & lazy iterators (`yield`, `.map()`, `.filter()`, `.take()`)",
+      "file": "whisper_lang/vm/iterators_v2.py",
+      "deliverable": "Support `yield` generator functions and chainable lazy iterator adapters without materializing huge lists.",
+      "acceptance": "pytest tests/v02/test_whisp_223_iterators_v2.py streams 100k items lazily with .filter().map().take()."
+    },
+    {
+      "id": "WHISP-224",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 350,
+      "title": "Structured `async` / `await` task groups & cancellation",
+      "file": "whisper_lang/vm/async_v2.py",
+      "deliverable": "Execute `async fun`, `await`, `spawn`, `gather`, and timeout cancellation cleanly in `whisper run`.",
+      "acceptance": "pytest tests/v02/test_whisp_224_async_v2.py runs concurrent async tasks and verifies clean cancellation."
+    },
+    {
+      "id": "WHISP-225",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Typed bounded channels (`chan<T>(cap)`) & `select`",
+      "file": "whisper_lang/vm/channels_v2.py",
+      "deliverable": "First-class async/threaded producer-consumer channels with backpressure and clean close semantics.",
+      "acceptance": "pytest tests/v02/test_whisp_225_channels_v2.py passes multi-producer/multi-consumer channel stress test."
+    },
+    {
+      "id": "WHISP-226",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 350,
+      "title": "Ownership & move-checker v2 (use-after-move & double-free)",
+      "file": "whisper_lang/sema/ownership_v2.py",
+      "deliverable": "Enforce move semantics on `owned` resource handles and reject use-after-move with clear diagnostics.",
+      "acceptance": "pytest tests/v02/test_whisp_226_ownership_v2.py rejects use-after-move and allows explicit `.clone()`."
+    },
+    {
+      "id": "WHISP-227",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 350,
+      "title": "Borrow-checker v2 (shared `&T` vs exclusive `&mut T`)",
+      "file": "whisper_lang/sema/borrows_v2.py",
+      "deliverable": "Detect simultaneous `&mut` + `&` aliasing conflicts on local bindings in safe Whisper code.",
+      "acceptance": "pytest tests/v02/test_whisp_227_borrows_v2.py rejects aliasing violations and accepts sequential borrows."
+    },
+    {
+      "id": "WHISP-228",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `Set<T>` & `Tuple` literal ergonomics & methods",
+      "file": "whisper_lang/vm/sets_tuples.py",
+      "deliverable": "Support set literals, union/intersection/difference, and named/indexed tuple access cleanly.",
+      "acceptance": "pytest tests/v02/test_whisp_228_sets_tuples.py tests set algebra and tuple operations."
+    },
+    {
+      "id": "WHISP-229",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 335,
+      "title": "Numeric tower (`Int`, `Float`, `Decimal`, `BigInt`, `_` separators)",
+      "file": "whisper_lang/vm/numbers_v2.py",
+      "deliverable": "Support `1_000_000` numeric separators, hex/bin/oct literals, safe division helpers & exact Decimal.",
+      "acceptance": "pytest tests/v02/test_whisp_229_numbers_v2.py validates exact financial Decimal math and literals."
+    },
+    {
+      "id": "WHISP-230",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 335,
+      "title": "Bitwise operators & byte-slice literals (`b\"...\"`)",
+      "file": "whisper_lang/vm/bytes_bits.py",
+      "deliverable": "Support `&`, `|`, `^`, `<<`, `>>`, `~` and first-class `Bytes` literals for binary protocols.",
+      "acceptance": "pytest tests/v02/test_whisp_230_bytes_bits.py tests bitwise ops and binary packet slicing."
+    },
+    {
+      "id": "WHISP-231",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 345,
+      "title": "Clean stack traces with `.wh` file names & line numbers",
+      "file": "whisper_lang/diagnostics/traceback.py",
+      "deliverable": "Translate runtime exceptions into clean Whisper stack traces showing `.wh` frames (hiding Python internals).",
+      "acceptance": "pytest tests/v02/test_whisp_231_traceback.py asserts runtime crash traces show `.wh` file & line."
+    },
+    {
+      "id": "WHISP-232",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 350,
+      "title": "Source-level macro/template expansion (`@derive(Json, Eq, Debug)`)",
+      "file": "whisper_lang/frontend/derive.py",
+      "deliverable": "Auto-generate JSON codecs, equality, clone, and debug formatting for `type` structs via `@derive(...)`.",
+      "acceptance": "pytest tests/v02/test_whisp_232_derive.py tests `@derive(Json, Eq, Debug)` round-trips."
+    },
+    {
+      "id": "WHISP-233",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 330,
+      "title": "Doc-comment AST attachment (`///` & module `//!`)",
+      "file": "whisper_lang/frontend/doc_comments.py",
+      "deliverable": "Attach `///` docstrings to functions, structs, enums & traits for LSP hover and `whisper doc`.",
+      "acceptance": "pytest tests/v02/test_whisp_233_doc_comments.py verifies attached docstrings on all decl types."
+    },
+    {
+      "id": "WHISP-234",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 330,
+      "title": "Language edition & deprecation warning system",
+      "file": "whisper_lang/sema/editions.py",
+      "deliverable": "Support `edition = \"2026\"` in `whisper.toml` with structured non-fatal deprecation warnings.",
+      "acceptance": "pytest tests/v02/test_whisp_234_editions.py validates edition parsing and warning emission."
+    },
+    {
+      "id": "WHISP-235",
+      "epic": "F1-A: Unified Language Core & Safety",
+      "tier": "M",
+      "points": 350,
+      "title": "Core language v0.2 conformance suite (60 positive/negative cases)",
+      "file": "tests/v02/test_whisp_235_core_conf.py",
+      "deliverable": "Comprehensive suite verifying all 34 Track 1A features work together with zero regressions.",
+      "acceptance": "pytest tests/v02/test_whisp_235_core_conf.py passes all 60 core language conformance cases."
+    },
+    {
+      "id": "WHISP-236",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "L",
+      "points": 370,
+      "title": "Native `.exe` codegen for `match`, `enum`, `Result` & `?`",
+      "file": "whisper_lang/codegen/native_patterns.py",
+      "deliverable": "Emit compilable Rust `enum`, `match`, `Result<T, E>`, `Ok`/`Err`, and `?` propagation into `.exe`.",
+      "acceptance": "pytest tests/v02/test_whisp_236_native_match.py compiles & runs a native `.exe` using enums, Result & match."
+    },
+    {
+      "id": "WHISP-237",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "L",
+      "points": 365,
+      "title": "Native `.exe` codegen for `List<T>`, `Map<K, V>` & `Set<T>`",
+      "file": "whisper_lang/codegen/native_collections.py",
+      "deliverable": "Emit `Vec<T>`, `HashMap<K, V>`, `HashSet<T>`, `.push()`, indexing, `.len()`, and iteration natively.",
+      "acceptance": "pytest tests/v02/test_whisp_237_native_collections.py compiles & runs collection-heavy native `.exe`."
+    },
+    {
+      "id": "WHISP-238",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` file I/O (`fs.read_text`, `fs.write_text`, `fs.exists`)",
+      "file": "whisper_lang/codegen/native_fs.py",
+      "deliverable": "Emit zero-dependency `std::fs` runtime helpers so compiled `.exe` binaries read/write files natively.",
+      "acceptance": "pytest tests/v02/test_whisp_238_native_fs.py compiles an `.exe` that reads, transforms & writes files."
+    },
+    {
+      "id": "WHISP-239",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` CLI `argv`, `env`, `stdin` & exit codes",
+      "file": "whisper_lang/codegen/native_cli_rt.py",
+      "deliverable": "Expose `argv`, `env`, `input()`, and `exit(code)` in native `.exe` binaries via `std::env`/`std::io`.",
+      "acceptance": "pytest tests/v02/test_whisp_239_native_argv.py verifies CLI args, stdin, env & exit codes on `.exe`."
+    },
+    {
+      "id": "WHISP-240",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "L",
+      "points": 370,
+      "title": "Native `.exe` zero-dependency JSON parser & serializer",
+      "file": "whisper_lang/codegen/native_json.py",
+      "deliverable": "Embed lightweight dependency-free Rust JSON parser/serializer in native builds for `json.loads`/`dumps`.",
+      "acceptance": "pytest tests/v02/test_whisp_240_native_json.py parses & serializes nested JSON in a standalone `.exe`."
+    },
+    {
+      "id": "WHISP-241",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` string methods & `format!` interpolation",
+      "file": "whisper_lang/codegen/native_strings.py",
+      "deliverable": "Support `.split()`, `.trim()`, `.replace()`, `.contains()`, `.to_upper()`, `.to_lower()` & interpolation.",
+      "acceptance": "pytest tests/v02/test_whisp_241_native_strings.py compiles & runs string-processing native `.exe`."
+    },
+    {
+      "id": "WHISP-242",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 355,
+      "title": "Native `.exe` `impl` methods, traits & multi-file modules",
+      "file": "whisper_lang/codegen/native_modules.py",
+      "deliverable": "Compile multi-file `.wh` packages with `pub` functions, structs, traits & `impl` blocks into one `.exe`.",
+      "acceptance": "pytest tests/v02/test_whisp_242_native_modules.py compiles a 3-file Whisper project to standalone `.exe`."
+    },
+    {
+      "id": "WHISP-243",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 355,
+      "title": "Native `.exe` closures & higher-order functions",
+      "file": "whisper_lang/codegen/native_closures.py",
+      "deliverable": "Emit Rust closures (`|x| ...`), `.iter().map()`, `.filter()`, and pipe `|>` chains natively.",
+      "acceptance": "pytest tests/v02/test_whisp_243_native_closures.py compiles & runs closure + pipe pipelines in `.exe`."
+    },
+    {
+      "id": "WHISP-244",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 365,
+      "title": "Native `.exe` `parallel for` multi-threaded execution",
+      "file": "whisper_lang/codegen/native_parallel.py",
+      "deliverable": "Emit `std::thread::scope` chunked worker pools for `parallel for` loops with zero external crates.",
+      "acceptance": "pytest tests/v02/test_whisp_244_native_parallel.py runs multi-core parallel loop in compiled `.exe`."
+    },
+    {
+      "id": "WHISP-245",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Native `.exe` `time` & monotonic stopwatch helpers",
+      "file": "whisper_lang/codegen/native_time.py",
+      "deliverable": "Emit `std::time::Instant` and epoch timestamp helpers natively in compiled executables.",
+      "acceptance": "pytest tests/v02/test_whisp_245_native_time.py measures elapsed ms inside a native `.exe`."
+    },
+    {
+      "id": "WHISP-246",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Native `.exe` math stdlib (`sqrt`, `sin`, `cos`, `pow`, `abs`, `min/max`)",
+      "file": "whisper_lang/codegen/native_math.py",
+      "deliverable": "Map Whisper `math.*` calls to native Rust `f64`/`i64` intrinsics with zero overhead.",
+      "acceptance": "pytest tests/v02/test_whisp_246_native_math.py verifies numerical accuracy against IEEE-754 refs."
+    },
+    {
+      "id": "WHISP-247",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` `Option<T>` (`Some`/`None`, `??`, `?.`)",
+      "file": "whisper_lang/codegen/native_option.py",
+      "deliverable": "Compile Whisper `Option<T>`, `Some`, `None`, and `??` unwrap-or into native Rust `Option`.",
+      "acceptance": "pytest tests/v02/test_whisp_247_native_option.py compiles & runs Option-safe native `.exe`."
+    },
+    {
+      "id": "WHISP-248",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` `defer` cleanup via RAII drop guards",
+      "file": "whisper_lang/codegen/native_defer.py",
+      "deliverable": "Emit lightweight Rust `Drop` scope guards so `defer` runs deterministically in compiled binaries.",
+      "acceptance": "pytest tests/v02/test_whisp_248_native_defer.py verifies LIFO defer ordering in compiled `.exe`."
+    },
+    {
+      "id": "WHISP-249",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Native `.exe` `const` & `static` global declarations",
+      "file": "whisper_lang/codegen/native_const.py",
+      "deliverable": "Emit typed Rust `const` globals cleanly across multi-module native builds.",
+      "acceptance": "pytest tests/v02/test_whisp_249_native_const.py tests module-level constants in compiled `.exe`."
+    },
+    {
+      "id": "WHISP-250",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 365,
+      "title": "Native `.exe` local TCP & HTTP/1.1 client (zero external crates)",
+      "file": "whisper_lang/codegen/native_http.py",
+      "deliverable": "Emit minimal `std::net::TcpStream` HTTP/1.1 GET/POST helper so native `.exe` talks to local APIs/ATLAS.",
+      "acceptance": "pytest tests/v02/test_whisp_250_native_http.py compiles an `.exe` that hits a live local HTTP server."
+    },
+    {
+      "id": "WHISP-251",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` SHA-256 & hex hashing runtime (zero external crates)",
+      "file": "whisper_lang/codegen/native_crypto.py",
+      "deliverable": "Embed compact pure-Rust SHA-256 in native runtime for `crypto.sha256()` inside `.exe` binaries.",
+      "acceptance": "pytest tests/v02/test_whisp_251_native_crypto.py matches NIST SHA-256 vectors in a compiled `.exe`."
+    },
+    {
+      "id": "WHISP-252",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` directory walker & glob matcher",
+      "file": "whisper_lang/codegen/native_walk.py",
+      "deliverable": "Emit `std::fs::read_dir` recursive walker for native file-organizer/search `.exe` utilities.",
+      "acceptance": "pytest tests/v02/test_whisp_252_native_walk.py compiles a directory-scanner `.exe` and verifies counts."
+    },
+    {
+      "id": "WHISP-253",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Native `.exe` CSV reader/writer runtime",
+      "file": "whisper_lang/codegen/native_csv.py",
+      "deliverable": "Emit RFC-4180 CSV parse/write helpers natively for fast standalone data-crunching `.exe` tools.",
+      "acceptance": "pytest tests/v02/test_whisp_253_native_csv.py parses & aggregates CSV in a compiled `.exe`."
+    },
+    {
+      "id": "WHISP-254",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 355,
+      "title": "Source-mapped `.wh` diagnostics for `rustc` errors",
+      "file": "whisper_lang/codegen/native_diag.py",
+      "deliverable": "Embed `// @wh-line: <file>:<line>` markers and translate `rustc` errors back to `.wh` locations.",
+      "acceptance": "pytest tests/v02/test_whisp_254_native_diag.py verifies intentional build errors cite `.wh` file & line."
+    },
+    {
+      "id": "WHISP-255",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Incremental native build cache (`whisper build --native`)",
+      "file": "whisper_lang/codegen/native_cache.py",
+      "deliverable": "Hash `.wh` dependency graph + flags to skip redundant `rustc` compiles when unchanged.",
+      "acceptance": "pytest tests/v02/test_whisp_255_native_cache.py proves second identical build hits cache in <50ms."
+    },
+    {
+      "id": "WHISP-256",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Release optimization profiles (`--release`, LTO, strip symbols)",
+      "file": "whisper_lang/codegen/native_profiles.py",
+      "deliverable": "Support debug, release (`-O`), and size-optimized (`-C opt-level=z -C strip=symbols`) native builds.",
+      "acceptance": "pytest tests/v02/test_whisp_256_native_profiles.py verifies stripped release `.exe` is smaller & faster."
+    },
+    {
+      "id": "WHISP-257",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Native `.exe` subprocess runner (`process.run`)",
+      "file": "whisper_lang/codegen/native_process.py",
+      "deliverable": "Emit `std::process::Command` wrapper returning stdout, stderr & exit status as `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_257_native_process.py spawns a child command from a compiled `.exe`."
+    },
+    {
+      "id": "WHISP-258",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` regex subset matcher (wildcards + char classes)",
+      "file": "whisper_lang/codegen/native_regex.py",
+      "deliverable": "Embed lightweight zero-dep NFA regex matcher for native `.exe` text search & extraction.",
+      "acceptance": "pytest tests/v02/test_whisp_258_native_regex.py validates regex matching inside a compiled `.exe`."
+    },
+    {
+      "id": "WHISP-259",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 355,
+      "title": "Native `.exe` generic monomorphization",
+      "file": "whisper_lang/codegen/native_generics.py",
+      "deliverable": "Emit Rust generic `<T>` functions and structs directly from Whisper generic declarations.",
+      "acceptance": "pytest tests/v02/test_whisp_259_native_generics.py compiles generic Whisper functions to native `.exe`."
+    },
+    {
+      "id": "WHISP-260",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 335,
+      "title": "Native `.exe` `for i in 0..n` & inclusive `0..=n` ranges",
+      "file": "whisper_lang/codegen/native_ranges.py",
+      "deliverable": "Support exclusive, inclusive, stepped, and reversed ranges cleanly in native codegen.",
+      "acceptance": "pytest tests/v02/test_whisp_260_native_ranges.py verifies all range forms in compiled `.exe`."
+    },
+    {
+      "id": "WHISP-261",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Native `.exe` `tuple` & destructuring codegen",
+      "file": "whisper_lang/codegen/native_tuples.py",
+      "deliverable": "Emit Rust tuples and `let (a, b) = ...;` destructuring bindings natively.",
+      "acceptance": "pytest tests/v02/test_whisp_261_native_tuples.py compiles tuple returns & destructuring to `.exe`."
+    },
+    {
+      "id": "WHISP-262",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 335,
+      "title": "Native `.exe` `assert_eq` / `assert_ne` rich failure messages",
+      "file": "whisper_lang/codegen/native_asserts.py",
+      "deliverable": "Emit `assert_eq!`/`assert_ne!` with clear `.wh` line info and nonzero exit codes on failure.",
+      "acceptance": "pytest tests/v02/test_whisp_262_native_asserts.py verifies passing & failing native assertions."
+    },
+    {
+      "id": "WHISP-263",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 355,
+      "title": "Native `.exe` C-FFI extern bindings (`extern \"C\"`)",
+      "file": "whisper_lang/codegen/native_ffi.py",
+      "deliverable": "Generate Rust `extern \"C\"` FFI declarations from Whisper `extern` blocks for native C interop.",
+      "acceptance": "pytest tests/v02/test_whisp_263_native_ffi.py links & calls a C ABI symbol from compiled `.exe`."
+    },
+    {
+      "id": "WHISP-264",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Native `.exe` `build.wh` custom pre-build hook support",
+      "file": "whisper_lang/codegen/build_hooks.py",
+      "deliverable": "Allow projects with `build.wh` to generate version constants or assets before `whisper build`.",
+      "acceptance": "pytest tests/v02/test_whisp_264_build_hooks.py runs pre-build generation before native compile."
+    },
+    {
+      "id": "WHISP-265",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 335,
+      "title": "Native `.exe` cross-check emitter (`whisper build --emit-rust`)",
+      "file": "whisper_lang/codegen/emit_rust.py",
+      "deliverable": "Let power users inspect the generated clean Rust code via `--emit-rust` for auditing or learning.",
+      "acceptance": "pytest tests/v02/test_whisp_265_emit_rust.py emits readable, warning-free Rust source."
+    },
+    {
+      "id": "WHISP-266",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Native `.exe` deterministic reproducible builds",
+      "file": "whisper_lang/codegen/repro_build.py",
+      "deliverable": "Normalize paths/timestamps so building the same `.wh` twice produces identical codegen hashes.",
+      "acceptance": "pytest tests/v02/test_whisp_266_repro_build.py verifies deterministic generated IR & Rust hashes."
+    },
+    {
+      "id": "WHISP-267",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Native `.exe` `whisper.toml` binary target manifest (`[[bin]]`)",
+      "file": "whisper_lang/codegen/bin_targets.py",
+      "deliverable": "Support multi-binary Whisper projects via `[[bin]]` entries in `whisper.toml`.",
+      "acceptance": "pytest tests/v02/test_whisp_267_bin_targets.py builds two named `.exe` binaries from one project."
+    },
+    {
+      "id": "WHISP-268",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Native `.exe` memory & stack-overflow safety harness",
+      "file": "tests/v02/test_whisp_268_native_safety.py",
+      "deliverable": "Verify bounds checking, overflow behavior, and clean error exits on malformed inputs in `.exe`.",
+      "acceptance": "pytest tests/v02/test_whisp_268_native_safety.py verifies safe error handling in native binaries."
+    },
+    {
+      "id": "WHISP-269",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Native `.exe` vs Python speed benchmark suite (5 kernels)",
+      "file": "benchmarks/native_kernels_bench.py",
+      "deliverable": "Benchmark prime sieve, matrix multiply, JSON parse, word count & sort: Native `.exe` vs VM vs Python.",
+      "acceptance": "pytest tests/v02/test_whisp_269_native_bench.py runs all 5 kernels and logs real speedups."
+    },
+    {
+      "id": "WHISP-270",
+      "epic": "F1-B: Native .exe Compiler v2",
+      "tier": "L",
+      "points": 370,
+      "title": "VM vs Native `.exe` differential equivalence suite (30 programs)",
+      "file": "tests/v02/test_whisp_270_vm_native_equiv.py",
+      "deliverable": "Run 30 diverse `.wh` programs on both `whisper run` and `whisper build -o .exe` and assert exact stdout match.",
+      "acceptance": "pytest tests/v02/test_whisp_270_vm_native_equiv.py passes all 30 VM-vs-Native equivalence checks."
+    },
+    {
+      "id": "WHISP-271",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "L",
+      "points": 365,
+      "title": "Rust `whisper_core` AST & recursive-descent parser",
+      "file": "whisper_core/src/parser.rs",
+      "deliverable": "Implement native Rust AST & expression/statement parser inside `whisper_core` crate.",
+      "acceptance": "cargo test parser in whisper_core passes all AST & precedence tests."
+    },
+    {
+      "id": "WHISP-272",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "L",
+      "points": 370,
+      "title": "Rust `whisper_core` bytecode compiler (functions, locals, loops)",
+      "file": "whisper_core/src/compiler.rs",
+      "deliverable": "Compile Rust AST into compact bytecode chunks with constant pool, jumps, calls & locals.",
+      "acceptance": "cargo test compiler in whisper_core compiles multi-function & loop programs."
+    },
+    {
+      "id": "WHISP-273",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "L",
+      "points": 370,
+      "title": "Rust `whisper_core` register/stack VM with call frames",
+      "file": "whisper_core/src/exec_vm.rs",
+      "deliverable": "Execute compiled bytecode with call stack, recursion limit, closures & native print/assert.",
+      "acceptance": "cargo test exec_vm in whisper_core executes factorial, fibonacci & loop sums natively."
+    },
+    {
+      "id": "WHISP-274",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 350,
+      "title": "Rust `whisper_core` NaN-boxed / tagged Value representation",
+      "file": "whisper_core/src/value.rs",
+      "deliverable": "Compact tagged `Value` enum supporting Int, Float, Bool, Null, String, List, Map, Result.",
+      "acceptance": "cargo test value in whisper_core verifies value equality, hashing & arithmetic."
+    },
+    {
+      "id": "WHISP-275",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 355,
+      "title": "Rust `whisper_core` arena allocator & GC/refcount tracker",
+      "file": "whisper_core/src/arena.rs",
+      "deliverable": "Fast heap object arena with live-object accounting and deterministic sweep/free.",
+      "acceptance": "cargo test arena in whisper_core allocates & frees 100k objects with zero leaks."
+    },
+    {
+      "id": "WHISP-276",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 350,
+      "title": "Rust `whisper_core` List & HashMap native ops",
+      "file": "whisper_core/src/collections.rs",
+      "deliverable": "Implement native Rust list push/pop/slice/sort and map get/set/keys/delete for the VM.",
+      "acceptance": "cargo test collections in whisper_core passes all list & map unit tests."
+    },
+    {
+      "id": "WHISP-277",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 345,
+      "title": "Rust `whisper_core` UTF-8 String & fast interner",
+      "file": "whisper_core/src/strings.rs",
+      "deliverable": "Implement string interning, split, trim, replace, contains & interpolation formatting in Rust.",
+      "acceptance": "cargo test strings in whisper_core passes Unicode & string-op benchmarks."
+    },
+    {
+      "id": "WHISP-278",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 350,
+      "title": "Rust `whisper_core` Result/Option & pattern-match opcodes",
+      "file": "whisper_core/src/result_ops.rs",
+      "deliverable": "Add native `Ok`/`Err`/`Some`/`None` opcodes and fast jump-table matching in `whisper_core`.",
+      "acceptance": "cargo test result_ops in whisper_core verifies Result/Option unwrap & match."
+    },
+    {
+      "id": "WHISP-279",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 340,
+      "title": "Rust `whisper_core` bytecode disassembler & debugger hooks",
+      "file": "whisper_core/src/disasm.rs",
+      "deliverable": "Pretty-print compiled bytecode instructions with source line offsets for inspection.",
+      "acceptance": "cargo test disasm in whisper_core outputs readable disassembly listings."
+    },
+    {
+      "id": "WHISP-280",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 350,
+      "title": "Rust `whisper_core` constant-folding & peephole optimizer",
+      "file": "whisper_core/src/opt.rs",
+      "deliverable": "Fold constant arithmetic/booleans and eliminate redundant loads/jumps before VM execution.",
+      "acceptance": "cargo test opt in whisper_core verifies optimized bytecode is smaller and produces identical results."
+    },
+    {
+      "id": "WHISP-281",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 355,
+      "title": "Rust `whisper_core` SIMD-friendly vector/tensor math kernels",
+      "file": "whisper_core/src/tensor_ops.rs",
+      "deliverable": "Fast f64 dot product, cosine similarity, saxpy & matmul kernels in pure Rust.",
+      "acceptance": "cargo test tensor_ops in whisper_core matches reference math within 1e-12."
+    },
+    {
+      "id": "WHISP-282",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 350,
+      "title": "Rust `whisper_core` JSON tokenizer & parser",
+      "file": "whisper_core/src/json.rs",
+      "deliverable": "Zero-dependency RFC-8259 JSON parser & serializer in `whisper_core`.",
+      "acceptance": "cargo test json in whisper_core round-trips nested objects, arrays, escapes & numbers."
+    },
+    {
+      "id": "WHISP-283",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 360,
+      "title": "Rust `whisper_core` standalone native CLI binary (`whisper-core`)",
+      "file": "whisper_core/src/bin/whisper_core_cli.rs",
+      "deliverable": "Compile a native `whisper-core.exe` binary that lexes, compiles & runs `.wh` directly in Rust.",
+      "acceptance": "cargo build --release --bin whisper_core_cli produces working native binary."
+    },
+    {
+      "id": "WHISP-284",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 345,
+      "title": "Rust `whisper_core` bytecode `.whc` cache file serializer",
+      "file": "whisper_core/src/bytecode_io.rs",
+      "deliverable": "Serialize/deserialize versioned `.whc` compiled bytecode files with CRC checksum validation.",
+      "acceptance": "cargo test bytecode_io in whisper_core round-trips `.whc` files and rejects corruption."
+    },
+    {
+      "id": "WHISP-285",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 340,
+      "title": "Rust `whisper_core` source-span & pretty error renderer",
+      "file": "whisper_core/src/diag.rs",
+      "deliverable": "Format line/column source snippets with error codes directly from Rust.",
+      "acceptance": "cargo test diag in whisper_core renders exact multi-line error carets."
+    },
+    {
+      "id": "WHISP-286",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 340,
+      "title": "Rust `whisper_core` file I/O & path builtins",
+      "file": "whisper_core/src/fs_ops.rs",
+      "deliverable": "Safe `Result`-returning read/write/list/exists builtins inside the Rust VM.",
+      "acceptance": "cargo test fs_ops in whisper_core reads & writes temp files cleanly."
+    },
+    {
+      "id": "WHISP-287",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 335,
+      "title": "Rust `whisper_core` deterministic PRNG & math builtins",
+      "file": "whisper_core/src/math_ops.rs",
+      "deliverable": "Expose fast math functions & seeded xorshift64 PRNG to Rust VM programs.",
+      "acceptance": "cargo test math_ops in whisper_core verifies deterministic PRNG and math ops."
+    },
+    {
+      "id": "WHISP-288",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 340,
+      "title": "Rust `whisper_core` regex/glob pattern matcher",
+      "file": "whisper_core/src/glob.rs",
+      "deliverable": "Zero-dep glob and substring pattern matching for Rust VM utilities.",
+      "acceptance": "cargo test glob in whisper_core validates `*`, `?`, `**` glob matching."
+    },
+    {
+      "id": "WHISP-289",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 345,
+      "title": "Rust `whisper_core` execution fuel / timeout sandbox limiter",
+      "file": "whisper_core/src/sandbox.rs",
+      "deliverable": "Enforce instruction-count fuel limits and memory caps so untrusted `.wh` scripts cannot hang.",
+      "acceptance": "cargo test sandbox in whisper_core halts infinite loops cleanly when fuel expires."
+    },
+    {
+      "id": "WHISP-290",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 355,
+      "title": "Rust `whisper_core` C-ABI shared library bridge for Python",
+      "file": "whisper_core/src/ffi.rs",
+      "deliverable": "Expose `wh_eval_str` / `wh_lex_json` C-ABI symbols callable via `ctypes` from Python CLI.",
+      "acceptance": "cargo test ffi in whisper_core verifies safe C-string round-trips with zero leaks."
+    },
+    {
+      "id": "WHISP-291",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 350,
+      "title": "Python <-> `whisper_core` auto-accelerator bridge",
+      "file": "whisper_lang/vm/rust_bridge.py",
+      "deliverable": "Detect built `whisper_core_cli.exe` / shared lib and accelerate pure-Whisper runs via `--fast`.",
+      "acceptance": "pytest tests/v02/test_whisp_291_rust_bridge.py runs `.wh` through `whisper_core` binary."
+    },
+    {
+      "id": "WHISP-292",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 355,
+      "title": "Rust `whisper_core` closure & upvalue capture engine",
+      "file": "whisper_core/src/upvalues.rs",
+      "deliverable": "Support first-class closures with open/closed upvalues in the Rust bytecode VM.",
+      "acceptance": "cargo test upvalues in whisper_core runs stateful counter closures."
+    },
+    {
+      "id": "WHISP-293",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 340,
+      "title": "Rust `whisper_core` profiler & opcode hotspot counters",
+      "file": "whisper_core/src/profiler.rs",
+      "deliverable": "Optional instruction-frequency & function-timing profiler in `whisper_core`.",
+      "acceptance": "cargo test profiler in whisper_core reports per-function call counts & timings."
+    },
+    {
+      "id": "WHISP-294",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 345,
+      "title": "Rust `whisper_core` fuzzing harness & malformed-input guard",
+      "file": "whisper_core/tests/fuzz_smoke.rs",
+      "deliverable": "Feed 1,000 mutated/random byte streams into Rust lexer+parser+VM and assert zero panics.",
+      "acceptance": "cargo test --test fuzz_smoke in whisper_core completes with 0 panics."
+    },
+    {
+      "id": "WHISP-295",
+      "epic": "F1-C: Rust whisper_core VM & Speed Engine",
+      "tier": "M",
+      "points": 345,
+      "title": "Rust `whisper_core` release benchmark vs CPython",
+      "file": "benchmarks/rust_core_bench.py",
+      "deliverable": "Measure `whisper_core_cli.exe` vs Python 3.12 on loop & recursion benchmarks.",
+      "acceptance": "pytest tests/v02/test_whisp_295_rust_core_bench.py records real timing comparison."
+    },
+    {
+      "id": "WHISP-296",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 345,
+      "title": "Stdlib: `std.sqlite` database module (Result-based)",
+      "file": "whisper_lang/stdlib/sqlite_lib.py",
+      "deliverable": "Open SQLite DBs, run parameterized queries/transactions, and return typed dict rows as `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_296_sqlite.py creates tables, queries & handles SQL errors via Err."
+    },
+    {
+      "id": "WHISP-297",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 350,
+      "title": "Stdlib: `std.http` micro-server + client (`http.serve`, `get/post`)",
+      "file": "whisper_lang/stdlib/http_server.py",
+      "deliverable": "Clean local HTTP route server (`app.get`, `app.post`) plus `http.get/post/put/delete` returning `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_297_http_server.py starts a live server from `.wh` and tests CRUD."
+    },
+    {
+      "id": "WHISP-298",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 350,
+      "title": "Stdlib: `std.ws` WebSocket client & local server",
+      "file": "whisper_lang/stdlib/ws_lib.py",
+      "deliverable": "RFC-6455 lightweight WebSocket frame codec + local echo/broadcast server for live streaming apps.",
+      "acceptance": "pytest tests/v02/test_whisp_298_ws.py exchanges live WebSocket messages over localhost."
+    },
+    {
+      "id": "WHISP-299",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.regex` regular expressions module",
+      "file": "whisper_lang/stdlib/regex_lib.py",
+      "deliverable": "Provide `match`, `find_all`, `replace`, `split`, and `compile` with `Result`-wrapped pattern errors.",
+      "acceptance": "pytest tests/v02/test_whisp_299_regex.py validates captures and invalid-regex Err handling."
+    },
+    {
+      "id": "WHISP-300",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.datetime` dates, ISO parsing & durations",
+      "file": "whisper_lang/stdlib/datetime_lib.py",
+      "deliverable": "Provide `now_utc`, `now_local`, `parse_iso`, `format`, `add_days`, `diff_seconds`.",
+      "acceptance": "pytest tests/v02/test_whisp_300_datetime.py verifies ISO round-trips and timezone arithmetic."
+    },
+    {
+      "id": "WHISP-301",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.fs` v2 (glob, walk, atomic write, copy, move)",
+      "file": "whisper_lang/stdlib/fs_v2.py",
+      "deliverable": "Add `fs.glob`, `fs.walk`, `fs.write_atomic`, `fs.copy`, `fs.move`, `fs.mkdir_p`, `fs.size`.",
+      "acceptance": "pytest tests/v02/test_whisp_301_fs_v2.py verifies atomic writes, globbing & safe error paths."
+    },
+    {
+      "id": "WHISP-302",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: `std.path` cross-platform path manipulation",
+      "file": "whisper_lang/stdlib/path_lib.py",
+      "deliverable": "Provide `join`, `stem`, `ext`, `parent`, `resolve`, `relative_to`, `with_ext` cleanly.",
+      "acceptance": "pytest tests/v02/test_whisp_302_path.py validates Windows & POSIX path operations."
+    },
+    {
+      "id": "WHISP-303",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.cli` declarative flag & subcommand parser",
+      "file": "whisper_lang/stdlib/cli_lib.py",
+      "deliverable": "Let `.wh` scripts declare flags, types, defaults & auto `--help` in 5 lines.",
+      "acceptance": "pytest tests/v02/test_whisp_303_cli_lib.py parses flags, subcommands & reports missing args."
+    },
+    {
+      "id": "WHISP-304",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.process` safe command runner with timeouts",
+      "file": "whisper_lang/stdlib/process_lib.py",
+      "deliverable": "Run external commands capturing stdout, stderr, exit code & timeout as `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_304_process.py verifies output capture, exit codes & timeouts."
+    },
+    {
+      "id": "WHISP-305",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.log` structured console & JSONL file logger",
+      "file": "whisper_lang/stdlib/log_lib.py",
+      "deliverable": "Provide `log.debug/info/warn/error` with key-value fields and optional rotating JSONL sink.",
+      "acceptance": "pytest tests/v02/test_whisp_305_log.py verifies log levels and JSONL file output."
+    },
+    {
+      "id": "WHISP-306",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.archive` zip/tar create, list & ZipSlip-safe extract",
+      "file": "whisper_lang/stdlib/archive_lib.py",
+      "deliverable": "Create and extract `.zip`/`.tar.gz` archives while blocking `../` path traversal.",
+      "acceptance": "pytest tests/v02/test_whisp_306_archive.py round-trips archives and rejects traversal payloads."
+    },
+    {
+      "id": "WHISP-307",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: `std.env` `.env` file loader & typed config reader",
+      "file": "whisper_lang/stdlib/dotenv_lib.py",
+      "deliverable": "Load `.env` files, `env.get_int`, `env.get_bool`, `env.require` without leaking secrets.",
+      "acceptance": "pytest tests/v02/test_whisp_307_dotenv.py parses `.env` files and typed getters."
+    },
+    {
+      "id": "WHISP-308",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.yaml` lightweight YAML parser & emitter",
+      "file": "whisper_lang/stdlib/yaml_lib.py",
+      "deliverable": "Parse & emit config-grade YAML mappings, lists, scalars & comments with zero external deps.",
+      "acceptance": "pytest tests/v02/test_whisp_308_yaml.py round-trips nested YAML config documents."
+    },
+    {
+      "id": "WHISP-309",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: `std.base64` Base64 / Base32 / Hex / URL codecs",
+      "file": "whisper_lang/stdlib/encoding_lib.py",
+      "deliverable": "Provide `base64_encode/decode`, `hex_encode/decode`, `url_encode/decode` returning `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_309_encoding.py validates round-trips and bad-input Err."
+    },
+    {
+      "id": "WHISP-310",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.rand` seeded PRNG, shuffle, choice & UUIDv4/v7",
+      "file": "whisper_lang/stdlib/rand_lib.py",
+      "deliverable": "Deterministic seeded RNG + CSPRNG tokens + sortable UUIDv7 generators.",
+      "acceptance": "pytest tests/v02/test_whisp_310_rand.py verifies reproducible seeds & UUIDv7 monotonicity."
+    },
+    {
+      "id": "WHISP-311",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.crypto` v2 (HMAC-SHA256, PBKDF2, constant-time eq)",
+      "file": "whisper_lang/stdlib/crypto_v2.py",
+      "deliverable": "Add HMAC signing, PBKDF2 key derivation, SHA-512 & constant-time digest comparison.",
+      "acceptance": "pytest tests/v02/test_whisp_311_crypto_v2.py matches RFC test vectors."
+    },
+    {
+      "id": "WHISP-312",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: `std.url` RFC-3986 URL parser, builder & query params",
+      "file": "whisper_lang/stdlib/url_lib.py",
+      "deliverable": "Parse/modify scheme, host, port, path, query dict & fragment cleanly.",
+      "acceptance": "pytest tests/v02/test_whisp_312_url.py validates URL parsing & query manipulation."
+    },
+    {
+      "id": "WHISP-313",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.html` safe HTML escaper & lightweight DOM/tag parser",
+      "file": "whisper_lang/stdlib/html_lib.py",
+      "deliverable": "Extract links, text, tables & metadata from HTML pages safely without external deps.",
+      "acceptance": "pytest tests/v02/test_whisp_313_html.py extracts tags/links/text from real HTML fixtures."
+    },
+    {
+      "id": "WHISP-314",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.markdown` Markdown-to-HTML & heading extractor",
+      "file": "whisper_lang/stdlib/markdown_lib.py",
+      "deliverable": "Convert Markdown docs to clean HTML and extract headings/code blocks/links.",
+      "acceptance": "pytest tests/v02/test_whisp_314_markdown.py renders headings, lists, code fences & tables."
+    },
+    {
+      "id": "WHISP-315",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.table` ASCII/Unicode pretty table & progress bar",
+      "file": "whisper_lang/stdlib/table_lib.py",
+      "deliverable": "Render aligned terminal tables, sparklines & progress bars for friendly CLI apps.",
+      "acceptance": "pytest tests/v02/test_whisp_315_table.py renders aligned multi-column tables & progress bars."
+    },
+    {
+      "id": "WHISP-316",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: `std.color` ANSI terminal styling & auto-TTY detection",
+      "file": "whisper_lang/stdlib/color_lib.py",
+      "deliverable": "Clean `color.green()`, `color.bold()`, `color.red()` respecting `NO_COLOR` & pipe redirection.",
+      "acceptance": "pytest tests/v02/test_whisp_316_color.py verifies ANSI output and NO_COLOR suppression."
+    },
+    {
+      "id": "WHISP-317",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.diff` unified text & JSON structural diff",
+      "file": "whisper_lang/stdlib/diff_lib.py",
+      "deliverable": "Compute readable unified line diffs and deep JSON object diffs.",
+      "acceptance": "pytest tests/v02/test_whisp_317_diff.py diffs text files and nested JSON dicts accurately."
+    },
+    {
+      "id": "WHISP-318",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.cache` in-memory LRU & disk-backed TTL cache",
+      "file": "whisper_lang/stdlib/cache_lib.py",
+      "deliverable": "Simple `cache.get/set` with max-size eviction and optional SQLite/file TTL persistence.",
+      "acceptance": "pytest tests/v02/test_whisp_318_cache.py verifies LRU eviction and TTL expiration."
+    },
+    {
+      "id": "WHISP-319",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.rate` token-bucket rate limiter & exponential backoff",
+      "file": "whisper_lang/stdlib/rate_lib.py",
+      "deliverable": "Clean rate-limiting and retry-with-jitter helpers for API/scraper scripts.",
+      "acceptance": "pytest tests/v02/test_whisp_319_rate.py verifies burst limits and backoff timings."
+    },
+    {
+      "id": "WHISP-320",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.net` TCP/UDP sockets, port scanner & free-port helper",
+      "file": "whisper_lang/stdlib/net_lib.py",
+      "deliverable": "Result-wrapped TCP client/listener, local port availability & DNS lookup.",
+      "acceptance": "pytest tests/v02/test_whisp_320_net.py runs localhost TCP echo exchange cleanly."
+    },
+    {
+      "id": "WHISP-321",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.sys` CPU, RAM, disk, OS & GPU hardware telemetry",
+      "file": "whisper_lang/stdlib/sys_lib.py",
+      "deliverable": "Query OS, CPU cores, free disk, RAM & NVIDIA GPU info cleanly from `.wh`.",
+      "acceptance": "pytest tests/v02/test_whisp_321_sys.py returns accurate real machine metrics."
+    },
+    {
+      "id": "WHISP-322",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.validate` declarative schema & struct validator",
+      "file": "whisper_lang/stdlib/validate_lib.py",
+      "deliverable": "Validate dicts/JSON against typed field rules (min/max, regex, email, required) returning `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_322_validate.py accepts valid payloads and lists field errors."
+    },
+    {
+      "id": "WHISP-323",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.template` safe mustache/jinja-lite template renderer",
+      "file": "whisper_lang/stdlib/template_lib.py",
+      "deliverable": "Render `{{ var }}`, `{% if %}`, `{% for %}` templates for HTML, emails & code generation.",
+      "acceptance": "pytest tests/v02/test_whisp_323_template.py renders conditionals, loops & escaped variables."
+    },
+    {
+      "id": "WHISP-324",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.queue` persistent disk-backed job queue",
+      "file": "whisper_lang/stdlib/queue_lib.py",
+      "deliverable": "SQLite-backed FIFO/priority job queue with ack/nack/retry for local background workers.",
+      "acceptance": "pytest tests/v02/test_whisp_324_queue.py persists jobs across reopen and retries failures."
+    },
+    {
+      "id": "WHISP-325",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.graph` directed graph, topological sort & shortest path",
+      "file": "whisper_lang/stdlib/graph_lib.py",
+      "deliverable": "DAG cycle detection, topological sort, BFS/DFS & Dijkstra shortest paths.",
+      "acceptance": "pytest tests/v02/test_whisp_325_graph.py verifies topo sort, cycle detection & Dijkstra."
+    },
+    {
+      "id": "WHISP-326",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.stats` descriptive statistics, percentiles & correlation",
+      "file": "whisper_lang/stdlib/stats_lib.py",
+      "deliverable": "Mean, median, stdev, p50/p95/p99, linear regression & Pearson correlation.",
+      "acceptance": "pytest tests/v02/test_whisp_326_stats.py matches analytical reference values."
+    },
+    {
+      "id": "WHISP-327",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: `std.compress` gzip/zlib/lzma buffer & file compression",
+      "file": "whisper_lang/stdlib/compress_lib.py",
+      "deliverable": "Result-wrapped gzip & zlib compression/decompression for bytes and files.",
+      "acceptance": "pytest tests/v02/test_whisp_327_compress.py round-trips compressed payloads."
+    },
+    {
+      "id": "WHISP-328",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: `std.ini` & `std.xml` config parsers",
+      "file": "whisper_lang/stdlib/config_formats.py",
+      "deliverable": "Read/write INI and parse XML trees cleanly into Whisper dicts.",
+      "acceptance": "pytest tests/v02/test_whisp_328_config_formats.py parses INI and XML fixtures."
+    },
+    {
+      "id": "WHISP-329",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.mock` test doubles, spies & temp-dir fixtures",
+      "file": "whisper_lang/stdlib/mock_lib.py",
+      "deliverable": "Helper module for writing clean unit tests in `.wh` with call recording & temp sandboxes.",
+      "acceptance": "pytest tests/v02/test_whisp_329_mock.py verifies spy call logs and temp-dir cleanup."
+    },
+    {
+      "id": "WHISP-330",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: `std.money` exact currency & decimal arithmetic",
+      "file": "whisper_lang/stdlib/money_lib.py",
+      "deliverable": "Avoid floating-point penny drift with exact integer-cents/Decimal currency helpers.",
+      "acceptance": "pytest tests/v02/test_whisp_330_money.py passes exact currency add/split/format tests."
+    },
+    {
+      "id": "WHISP-331",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: `std.mime` file-type & magic-byte detector",
+      "file": "whisper_lang/stdlib/mime_lib.py",
+      "deliverable": "Identify file types by extension and magic bytes (PNG, PDF, ZIP, GGUF, SQLite, UTF-8).",
+      "acceptance": "pytest tests/v02/test_whisp_331_mime.py detects magic headers accurately."
+    },
+    {
+      "id": "WHISP-332",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.glob_ignore` `.gitignore`-aware file matcher",
+      "file": "whisper_lang/stdlib/gitignore_lib.py",
+      "deliverable": "Walk project trees respecting `.gitignore` patterns for dev tools & AI repo scanners.",
+      "acceptance": "pytest tests/v02/test_whisp_332_gitignore.py skips ignored dirs and includes tracked files."
+    },
+    {
+      "id": "WHISP-333",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.git` lightweight Git status/log/diff wrapper",
+      "file": "whisper_lang/stdlib/git_lib.py",
+      "deliverable": "Query repo branch, status, recent commits & diffs from `.wh` scripts safely.",
+      "acceptance": "pytest tests/v02/test_whisp_333_git.py reads real temp git repo status & log."
+    },
+    {
+      "id": "WHISP-334",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.webhook` signed HMAC webhook sender & receiver",
+      "file": "whisper_lang/stdlib/webhook_lib.py",
+      "deliverable": "Send and verify HMAC-SHA256 signed JSON webhooks for automation pipelines.",
+      "acceptance": "pytest tests/v02/test_whisp_334_webhook.py verifies valid & tampered webhook signatures."
+    },
+    {
+      "id": "WHISP-335",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Stdlib: `std.secrets` OS-safe local secret vault helper",
+      "file": "whisper_lang/stdlib/secrets_lib.py",
+      "deliverable": "Load API keys from env or encrypted local vault without ever printing them in logs.",
+      "acceptance": "pytest tests/v02/test_whisp_335_secrets.py redacts secrets in repr/str and round-trips store."
+    },
+    {
+      "id": "WHISP-336",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Stdlib: `std.state` JSON-backed persistent app state helper",
+      "file": "whisper_lang/stdlib/state_lib.py",
+      "deliverable": "Atomic load/save/update for small script config & state files with automatic backups.",
+      "acceptance": "pytest tests/v02/test_whisp_336_state.py persists state safely across restarts."
+    },
+    {
+      "id": "WHISP-337",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: `std.text` fuzzy search, slugify, wrap, pluralize",
+      "file": "whisper_lang/stdlib/text_lib.py",
+      "deliverable": "Everyday string helpers: Levenshtein fuzzy match, slugify, word-wrap & truncation.",
+      "acceptance": "pytest tests/v02/test_whisp_337_text.py verifies fuzzy ranking and slugify."
+    },
+    {
+      "id": "WHISP-338",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 350,
+      "title": "Unified Stdlib Registry v2 wiring all 40+ modules into `whisper run`",
+      "file": "whisper_lang/stdlib/registry_v2.py",
+      "deliverable": "Register every v0.1 + v0.2 stdlib module so `import std.<name>` and `import <name>` work seamlessly.",
+      "acceptance": "pytest tests/v02/test_whisp_338_registry_v2.py imports and smoke-tests every registered module."
+    },
+    {
+      "id": "WHISP-339",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Executable Stdlib v2 Reference Docs (`docs/STDLIB_V2.md`)",
+      "file": "docs/STDLIB_V2.md",
+      "deliverable": "Generate & verify copy-pasteable `.wh` examples for all 40+ stdlib modules.",
+      "acceptance": "pytest tests/v02/test_whisp_339_stdlib_docs.py executes every code example in STDLIB_V2.md."
+    },
+    {
+      "id": "WHISP-340",
+      "epic": "F1-D: Everyday Batteries-Included Stdlib",
+      "tier": "L",
+      "points": 380,
+      "title": "Frenzy 1 (`v0.2`) Hard Release Gate",
+      "file": "tests/v02/test_whisp_340_frenzy1_gate.py",
+      "deliverable": "End-to-end gate proving unified parser, full check, match/?, Rust whisper_core, native .exe & 40+ stdlib.",
+      "acceptance": "pytest tests/v02/test_whisp_340_frenzy1_gate.py passes 100% with sealed TEST RECEIPT."
+    }
+  ]
+}

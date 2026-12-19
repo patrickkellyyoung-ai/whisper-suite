@@ -1,0 +1,35 @@
+import std.web
+import std.csv
+import std.json
+
+fn main() -> i64 {
+    let state = web.state({
+        "csv_data": [],
+        "json_data": {},
+        "headers": [],
+        "chart_type": "bar",
+        "selected_file": ""
+    })
+
+    web.sidebar("Data Studio", [
+        { "label": "Upload", "href": "/", "active": true },
+        { "label": "Visualize", "href": "/viz", "active": false },
+    ])
+
+    web.form("upload", [
+        web.file_upload("data_file", accept=".csv,.json"),
+        web.button("Load Data", type="submit"),
+    ])
+
+    if state.csv_data.len() > 0 {
+        web.table(state.headers, state.csv_data)
+        web.select("chart_type", ["bar", "line", "pie", "scatter"], state.chart_type)
+        web.chart(state.chart_type, state.csv_data, state.headers)
+    }
+
+    if state.json_data.keys().len() > 0 {
+        web.json_viewer(state.json_data)
+    }
+
+    return 0
+}

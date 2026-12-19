@@ -1,0 +1,42 @@
+{
+  "name": "whisper-lang",
+  "displayName": "Whisper Language (.wh)",
+  "description": "Language support, TextMate grammar, snippets, and LSP client for Whisper (.wh)",
+  "version": "1.0.0",
+  "publisher": "whisper-lang",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets"
+  ],
+  "activationEvents": [
+    "onLanguage:whisper"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "whisper",
+        "aliases": ["Whisper", "whisper"],
+        "extensions": [".wh"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "whisper",
+        "scopeName": "source.whisper",
+        "path": "./syntaxes/whisper.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "whisper",
+        "path": "./snippets/whisper.json"
+      }
+    ]
+  }
+}

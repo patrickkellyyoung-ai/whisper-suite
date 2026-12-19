@@ -1,0 +1,92 @@
+# WHISP2-070-R2: self-hosted, comment-aware indentation formatter.
+# The formatter owns layout only: code tokens are preserved byte-for-byte
+# apart from leading/trailing whitespace and inline-comment spacing.
+
+fn split_code_comment(line) -> list:
+    let in_string = false
+    let quote = ""
+    let index = 0
+    while index < len(line):
+        let char = line[index]
+        if in_string:
+            if char == "\\":
+                index = index + 2
+                continue
+            if char == quote:
+                in_string = false
+        elif char == "\"" or char == "'":
+            in_string = true
+            quote = char
+        elif char == "#":
+            return [line[:index], line[index:]]
+        index = index + 1
+    return [line, ""]
+
+fn first_word(code) -> str:
+    let parts = code.strip().split()
+    if len(parts) == 0:
+        return ""
+    return parts[0].rstrip(":")
+
+fn is_opener(code) -> bool:
+    let stripped = code.strip()
+    let word = first_word(stripped)
+    let starters = ["fn", "fun", "pub", "async", "type", "struct", "enum",
+                    "trait", "impl", "if", "elif", "else", "for", "while",
+                    "match", "import", "from", "pyimport", "const"]
+    return stripped.endswith(":") or word in starters
+
+fn emit_line(out, text, level, indent_size, blank_pending) -> bool:
+    if len(out) > 0 and blank_pending:
+        out.append("")
+    blank_pending = false
+    out.append(" " * (level * indent_size) + text)
+    return blank_pending
+
+fn format_source(source, indent_size) -> str:
+    if not isinstance(source, str):
+        raise ValueError("source must be text")
+    if not isinstance(indent_size, int) or indent_size < 1 or indent_size > 8:
+        raise ValueError("indent_size must be an integer from 1 through 8")
+    let out = []
+    let stack = []
+    let blank_pending = false
+    for raw in source.splitlines():
+        let expanded = raw.expandtabs(4)
+        let indent = len(expanded) - len(expanded.lstrip(" "))
+        let pieces = split_code_comment(raw)
+        let code = pieces[0].rstrip()
+        let comment = pieces[1].rstrip()
+        if code.strip() == "" and comment == "":
+            blank_pending = true
+            continue
+        if code.strip() == "":
+            while len(stack) > 0 and indent <= stack[-1]:
+                stack.pop()
+            blank_pending = emit_line(out, comment, len(stack), indent_size, blank_pending)
+            continue
+        let word = first_word(code)
+        while len(stack) > 0 and indent <= stack[-1]:
+            stack.pop()
+        let formatted = code.strip()
+        if comment != "":
+            formatted = formatted + "  " + comment
+        blank_pending = emit_line(out, formatted, len(stack), indent_size, blank_pending)
+        if is_opener(code):
+            stack.append(indent)
+    let result = "\n".join(out)
+    if len(out) > 0:
+        result = result + "\n"
+    return result
+
+fn main() -> i32:
+    let messy = "fn main():\n   # keep this note\n  let tag = \"#literal\"   # inline note\n    if ready:\n       print(tag)\n\n\n  return 0   \n"
+    let expected = "fn main():\n    # keep this note\n    let tag = \"#literal\"  # inline note\n    if ready:\n        print(tag)\n\n    return 0\n"
+    let formatted = format_source(messy, 4)
+    assert formatted == expected
+    assert format_source(formatted, 4) == formatted
+    let two_spaces = format_source("if ok:\n  print(1)\n", 2)
+    assert two_spaces == "if ok:\n  print(1)\n"
+    assert split_code_comment("print('# not a comment')")[1] == ""
+    print("WHISP2_070_R2_OK")
+    return 0

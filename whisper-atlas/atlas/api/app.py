@@ -34,13 +34,22 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any, Iterator
+from typing import TYPE_CHECKING, Any, Iterator
+
+if TYPE_CHECKING:
+    from atlas.silicon.api_perf_toggles import PerformanceController
+    from atlas.silicon.api_moe_profile import MoeProfileController
+    from atlas.silicon.api_steering import SteeringController
 
 from atlas.api.routes_openai import format_chat_prompt, handle_models_route, openai_error
 from atlas.api.static import ALLOWED_EXTENSIONS, CONTENT_TYPES, DEFAULT_ROOT
 from atlas.backends.registry import default_registry
+from atlas.native.cutover.default_backend_switch import NativeBackendPlugin
 from atlas.discovery import scan_roots
 from atlas.inspector import inspect_model
+from atlas.native.perf.sse_ring_buffer import SSERingBuffer
+from atlas.native.cutover.atlas_web_ui import telemetry_snapshot
+from atlas.native.text.think_splitter import split_reasoning
 from atlas.registry import ModelRegistry
 from atlas.sources.factory import open_tensor_source
 
@@ -151,8 +160,15 @@ class AtlasRuntimeManager:
         db.parent.mkdir(parents=True, exist_ok=True)
         self.db_path = str(db)
         self.registry = ModelRegistry(db_path=self.db_path)
+        # The native plugin is the preferred production path. It is probed at
+        # load time; installations without the native FFI retain the existing
+        # tensor loader as a compatibility fallback.
+        self.native_backend = NativeBackendPlugin()
         self._lock = threading.RLock()
         self._loaded: dict[str, LoadedModel] = {}
+        self.silicon_steering: SteeringController | None = None
+        self.silicon_moe_profile: MoeProfileController | None = None
+        self.silicon_performance: PerformanceController | None = None
         self._logs: collections.deque[dict[str, Any]] = collections.deque(maxlen=250)
         self.active_requests = 0
         self.total_requests = 0
@@ -241,10 +257,34 @@ class AtlasRuntimeManager:
         with self._lock:
             rec = self.registry.get_model(alias_or_id)
             if rec is None:
+                # Drop-in fallback: if a client sends a generic model name (like raw llama-server's
+                # default model string) and a model is already loaded, route straight to it.
+                if self._loaded:
+                    return next(iter(self._loaded.values()))
                 raise KeyError(f"Model not registered: {alias_or_id}")
             key = rec.alias or rec.model_id
             if key in self._loaded:
                 return self._loaded[key]
+
+            if self.native_backend.is_available():
+                t0 = time.perf_counter()
+                src = open_tensor_source(rec.canonical_path)
+                try:
+                    tokenizer = _load_tokenizer(rec.canonical_path)
+                    plugin = NativeBackendPlugin(self.native_backend.backend, tokenizer)
+                    plugin.load(src, {"device": device or "auto", "model_id": rec.model_id,
+                                      "format": rec.model_format})
+                except Exception:
+                    src.close()
+                    raise
+                elapsed = time.perf_counter() - t0
+                lm = LoadedModel(alias=key, model_id=rec.model_id,
+                                 source_path=rec.canonical_path, device=plugin.device,
+                                 dtype=plugin.dtype, source=plugin, model=plugin,
+                                 tokenizer=tokenizer, load_seconds=elapsed, vram_bytes=0)
+                self._loaded[key] = lm
+                self.log("INFO", "loader", f"Loaded {key} with native backend {plugin.backend.name()} in {elapsed:.2f}s")
+                return lm
 
             import torch
             from atlas.backends.torch_cuda_model import TorchCudaModel
@@ -516,8 +556,60 @@ class UnifiedAtlasHandler(BaseHTTPRequestHandler):
         path = parsed.path
         rt = self.server.runtime
 
+        if path == "/ui":
+            self._serve_static("ui.html")
+            return
+        if path == "/ui/telemetry":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            payload = json.dumps(telemetry_snapshot(rt), allow_nan=False).encode("utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.wfile.write(payload)
+            return
+
+        if path == "/v1/atlas/performance":
+            from atlas.silicon.api_perf_toggles import handle_performance_route
+            response = handle_performance_route("GET", path, None, rt.silicon_performance)
+            if response is None:
+                raise RuntimeError("performance GET route was not handled")
+            self._send_json(*response)
+            return
+
+        if path == "/v1/atlas/moe/profile":
+            from atlas.silicon.api_moe_profile import handle_moe_profile_route
+            response = handle_moe_profile_route("GET", path, None, rt.silicon_moe_profile)
+            if response is None:
+                raise RuntimeError("MoE profile GET route was not handled")
+            self._send_json(*response)
+            return
+
+        if path == "/v1/atlas/steering":
+            from atlas.silicon.api_steering import handle_steering_route
+            response = handle_steering_route("GET", path, None, rt.silicon_steering)
+            if response is None:
+                raise RuntimeError("steering GET route was not handled")
+            self._send_json(*response)
+            return
+
+        if path in ("/v1/system/gpus", "/v1/silicon/backends"):
+            from atlas.api.silicon_gpu_routes import handle_silicon_gpu_route
+            response = handle_silicon_gpu_route(path)
+            if response is not None:
+                self._send_json(*response)
+                return
+
         if path == "/health":
-            self._send_json(200, {"status": "ok", "service": "whisper-atlas", "ts": _utc_now()})
+            self._send_json(200, {
+                "status": "ok",
+                "service": "whisper-atlas",
+                "version": "2.0.0",
+                "profile": os.environ.get("ATLAS_PROFILE", "default"),
+                "backend": os.environ.get("ATLAS_BACKEND", "auto"),
+                "ts": _utc_now(),
+            })
             return
         if path == "/ready":
             self._send_json(200, {"ready": True, "models": len(rt.registry.list_models())})
@@ -526,8 +618,33 @@ class UnifiedAtlasHandler(BaseHTTPRequestHandler):
             hw = rt.hardware_snapshot()
             self._send_json(200, hw)
             return
+        if path == "/v1/atlas/metrics":
+            from atlas.native.perf.metrics_endpoint import render_metrics
+
+            formats = urllib.parse.parse_qs(parsed.query, keep_blank_values=True).get("format", ["json"])
+            if len(formats) != 1 or formats[0] not in ("json", "prometheus"):
+                self._send_json(400, openai_error("format must be json or prometheus", code="invalid_format"))
+                return
+            ctype, data = render_metrics(rt.hardware_snapshot(), formats[0])
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if path == "/v1/models" or path.startswith("/v1/models/"):
             status, payload = handle_models_route("GET", path, rt.registry)  # type: ignore[misc]
+            if path == "/v1/models" and status == 200 and isinstance(payload, dict) and isinstance(payload.get("data"), list) and rt._loaded:
+                loaded_keys = set(rt._loaded.keys()) | {lm.model_id for lm in rt._loaded.values()}
+                data = payload["data"]
+                loaded_items = [item for item in data if item.get("id") in loaded_keys]
+                if loaded_items:
+                    if os.environ.get("ATLAS_PROFILE", "").strip().lower() == "swarm":
+                        payload["data"] = loaded_items
+                    else:
+                        other_items = [item for item in data if item.get("id") not in loaded_keys]
+                        payload["data"] = loaded_items + other_items
             self._send_json(status, payload)
             return
         if path == "/api/tags":
@@ -607,7 +724,7 @@ class UnifiedAtlasHandler(BaseHTTPRequestHandler):
         if path == "/v1/atlas/logs":
             self._send_json(200, {"logs": rt.get_logs(150)})
             return
-        if path == "/" or path.startswith(("/index.html", "/js/", "/css/")):
+        if path in ("/", "/silicon_controls.js") or path.startswith(("/index.html", "/js/", "/css/")):
             self._serve_static(path)
             return
         self._send_json(404, openai_error(f"unknown route {path}", code="not_found"))
@@ -630,10 +747,49 @@ class UnifiedAtlasHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
         path = urllib.parse.urlsplit(self.path).path
         rt = self.server.runtime
+        if path in ("/v1/atlas/steering", "/v1/atlas/moe/profile", "/v1/atlas/performance"):
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                self._send_json(400, openai_error("invalid Content-Length", code="invalid_request"))
+                return
+            if not 0 <= length <= 4096:
+                self._send_json(413, openai_error("control request exceeds 4096 bytes", code="request_too_large"))
+                return
         try:
             body = self._read_json()
         except Exception as exc:
             self._send_json(400, openai_error(f"invalid JSON: {exc}", code="invalid_json"))
+            return
+
+        if path == "/v1/atlas/performance":
+            from atlas.silicon.api_perf_toggles import handle_performance_route
+            response = handle_performance_route("POST", path, body, rt.silicon_performance)
+            if response is None:
+                raise RuntimeError("performance POST route was not handled")
+            if response[0] == 200:
+                rt.log("INFO", "performance", "Updated bound session performance controls")
+            self._send_json(*response)
+            return
+
+        if path == "/v1/atlas/moe/profile":
+            from atlas.silicon.api_moe_profile import handle_moe_profile_route
+            response = handle_moe_profile_route("POST", path, body, rt.silicon_moe_profile)
+            if response is None:
+                raise RuntimeError("MoE profile POST route was not handled")
+            if response[0] == 200:
+                rt.log("INFO", "moe", f"MoE profile action {body['action']} on layer {body['layer']}")
+            self._send_json(*response)
+            return
+
+        if path == "/v1/atlas/steering":
+            from atlas.silicon.api_steering import handle_steering_route
+            response = handle_steering_route("POST", path, body, rt.silicon_steering)
+            if response is None:
+                raise RuntimeError("steering POST route was not handled")
+            if response[0] == 200:
+                rt.log("INFO", "steering", f"Updated activation steering layer {body['layer']}")
+            self._send_json(*response)
             return
 
         if path == "/v1/atlas/discover/auto":
@@ -733,13 +889,20 @@ class UnifiedAtlasHandler(BaseHTTPRequestHandler):
     def _handle_openai_chat(self, body: dict[str, Any]) -> None:
         rt = self.server.runtime
         model_name = body.get("model")
+        if not model_name:
+            if rt._loaded:
+                model_name = next(iter(rt._loaded.keys()))
+            else:
+                listed = rt.list_models_rich()
+                if listed:
+                    model_name = listed[0]["alias"]
         messages = body.get("messages")
         if not model_name or not isinstance(messages, list) or not messages:
             self._send_json(400, openai_error("model and non-empty messages are required", code="invalid_request"))
             return
-        max_tokens = int(body.get("max_tokens", 256))
-        temperature = float(body.get("temperature", 0.7))
-        top_p = float(body.get("top_p", 0.95))
+        max_tokens = int(body.get("max_tokens") or 1024)
+        temperature = float(0.7 if body.get("temperature") is None else body.get("temperature"))
+        top_p = float(0.95 if body.get("top_p") is None else body.get("top_p"))
         stream = bool(body.get("stream", False))
         cmpl_id = f"chatcmpl-atlas-{int(time.time() * 1000)}"
         created = int(time.time())
@@ -747,12 +910,70 @@ class UnifiedAtlasHandler(BaseHTTPRequestHandler):
         try:
             # Load & validate compatibility BEFORE sending 200 OK headers so
             # unsupported dtypes/architectures return a clear 400 JSON error.
-            rt.load_model(model_name)
+            lm = rt.load_model(model_name)
+
+            # Full OpenAI passthrough for native GGUF worker: preserves tools,
+            # tool_choice, tool_calls, response_format, stop, usage, and SSE streaming
+            # with zero stripped fields (required by Anna/Herman/Nexus swarm agents).
+            if hasattr(lm.model, "base_url"):
+                import urllib.request as _ureq
+                import urllib.error as _uerr
+
+                fwd = dict(body)
+                fwd["model"] = lm.alias
+                raw_req = json.dumps(fwd).encode("utf-8")
+                req = _ureq.Request(
+                    f"{lm.model.base_url}/v1/chat/completions",
+                    data=raw_req,
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                rt.active_requests += 1
+                rt.total_requests += 1
+                try:
+                    with _ureq.urlopen(req, timeout=600.0) as resp:
+                        if not stream:
+                            resp_bytes = resp.read()
+                            self.send_response(resp.status)
+                            self.send_header("Content-Type", resp.headers.get("Content-Type", "application/json; charset=utf-8"))
+                            self.send_header("Content-Length", str(len(resp_bytes)))
+                            self.send_header("Access-Control-Allow-Origin", "*")
+                            self.end_headers()
+                            self.wfile.write(resp_bytes)
+                            return
+
+                        self.send_response(resp.status)
+                        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                        self.send_header("Cache-Control", "no-cache")
+                        self.send_header("Access-Control-Allow-Origin", "*")
+                        self.send_header("Connection", "close")
+                        self.end_headers()
+                        for raw_line in resp:
+                            self.wfile.write(raw_line)
+                            self.wfile.flush()
+                        return
+                except _uerr.HTTPError as herr:
+                    err_bytes = herr.read()
+                    self.send_response(herr.code)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("Content-Length", str(len(err_bytes)))
+                    self.send_header("Access-Control-Allow-Origin", "*")
+                    self.end_headers()
+                    self.wfile.write(err_bytes)
+                    return
+                finally:
+                    rt.active_requests = max(0, rt.active_requests - 1)
+
             gen = rt.generate_chat_stream(
                 model_name, messages, max_tokens=max_tokens, temperature=temperature, top_p=top_p
             )
             if not stream:
-                text = "".join(gen)
+                fields: dict[str, list[str]] = {"content": [], "reasoning_content": []}
+                for field, text in split_reasoning(gen):
+                    fields[field].append(text)
+                message = {"role": "assistant", "content": "".join(fields["content"])}
+                if fields["reasoning_content"]:
+                    message["reasoning_content"] = "".join(fields["reasoning_content"])
                 self._send_json(200, {
                     "id": cmpl_id,
                     "object": "chat.completion",
@@ -760,28 +981,46 @@ class UnifiedAtlasHandler(BaseHTTPRequestHandler):
                     "model": model_name,
                     "choices": [{
                         "index": 0,
-                        "message": {"role": "assistant", "content": text},
+                        "message": message,
                         "finish_reason": "stop",
                     }],
                 })
                 return
 
+            try:
+                staging = SSERingBuffer()
+            except (OSError, AttributeError) as exc:
+                rt.log("WARNING", "inference", f"SSE page locking unavailable: {exc}; using pageable staging")
+                staging = SSERingBuffer(pin=False)
+            with staging:
+                self._send_native_sse(gen, cmpl_id, created, model_name, staging)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
+        except Exception as exc:
+            rt.log("ERROR", "inference", f"Chat error ({model_name}): {exc}")
+            self._send_json(400, openai_error(str(exc), code="inference_error"))
+
+    def _send_native_sse(
+        self, gen: Iterator[str], cmpl_id: str, created: int, model_name: str,
+        staging: SSERingBuffer,
+    ) -> None:
+        self.close_connection = True
+        try:
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
             self.send_header("Cache-Control", "no-cache")
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Connection", "close")
             self.end_headers()
-            for chunk in gen:
+            for field, chunk in split_reasoning(gen):
                 evt = {
                     "id": cmpl_id,
                     "object": "chat.completion.chunk",
                     "created": created,
                     "model": model_name,
-                    "choices": [{"index": 0, "delta": {"content": chunk}, "finish_reason": None}],
+                    "choices": [{"index": 0, "delta": {field: chunk}, "finish_reason": None}],
                 }
-                self.wfile.write(f"data: {json.dumps(evt)}\n\n".encode("utf-8"))
-                self.wfile.flush()
+                staging.flush_frame(self.wfile, f"data: {json.dumps(evt)}\n\n".encode("utf-8"))
             done_evt = {
                 "id": cmpl_id,
                 "object": "chat.completion.chunk",
@@ -789,13 +1028,15 @@ class UnifiedAtlasHandler(BaseHTTPRequestHandler):
                 "model": model_name,
                 "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}],
             }
-            self.wfile.write(f"data: {json.dumps(done_evt)}\n\ndata: [DONE]\n\n".encode("utf-8"))
-            self.wfile.flush()
+            staging.flush_frame(self.wfile, f"data: {json.dumps(done_evt)}\n\ndata: [DONE]\n\n".encode("utf-8"))
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass
         except Exception as exc:
-            rt.log("ERROR", "inference", f"Chat error ({model_name}): {exc}")
-            self._send_json(400, openai_error(str(exc), code="inference_error"))
+            self.server.runtime.log("ERROR", "inference", f"SSE stream failed ({model_name}): {exc}")
+        finally:
+            close = getattr(gen, "close", None)
+            if close is not None:
+                close()
 
     def _handle_ollama_gen(self, path: str, body: dict[str, Any]) -> None:
         rt = self.server.runtime
@@ -853,14 +1094,45 @@ def run_server(
     port: int = DEFAULT_PORT,
     db_path: str | Path | None = None,
     dashboard_root: Path | None = None,
+    profile: str = "default",
+    preload: str | None = None,
+    backend: str = "auto",
+    gpu_adapter: str | None = None,
 ) -> None:
+    if profile:
+        os.environ["ATLAS_PROFILE"] = profile
+    if backend:
+        os.environ["ATLAS_BACKEND"] = backend
+    if gpu_adapter is not None:
+        os.environ["ATLAS_GPU_ADAPTER"] = str(gpu_adapter)
     rt = AtlasRuntimeManager(db_path=db_path)
+    if preload:
+        print(f"Preloading model '{preload}' with profile '{profile}' (backend={backend})...", flush=True)
+        preload_key = preload
+        p_candidate = Path(preload)
+        if rt.registry.get_model(preload_key) is None and p_candidate.exists():
+            alias = p_candidate.stem
+            existing = rt.registry.get_model(alias)
+            if existing is None:
+                try:
+                    rt.registry.register_model(str(p_candidate), alias=alias)
+                except Exception:
+                    # Already registered under another alias by canonical_path
+                    for m in rt.registry.list_models():
+                        if Path(m.canonical_path).resolve() == p_candidate.resolve():
+                            alias = m.alias or m.model_id
+                            break
+            preload_key = alias
+        lm = rt.load_model(preload_key)
+        print(f"Preloaded '{lm.alias}' on {lm.device} in {lm.load_seconds:.2f}s", flush=True)
     root = dashboard_root or DEFAULT_ROOT
     server = UnifiedAtlasServer((host, port), rt, root)
-    print(f"Whisper ATLAS listening on http://{host}:{port}")
+    print(f"Whisper ATLAS v2.0 Pure Silicon listening on http://{host}:{port} (profile={profile}, backend={backend})")
     print(f"  Dashboard : http://{host}:{port}/")
     print(f"  OpenAI API: http://{host}:{port}/v1/chat/completions")
     print(f"  Ollama API: http://{host}:{port}/api/tags")
+    print(f"  GPUs API  : http://{host}:{port}/v1/system/gpus")
+    print(f"  Backends  : http://{host}:{port}/v1/silicon/backends")
     print(f"  Registry  : {rt.db_path}")
     try:
         server.serve_forever()
@@ -873,12 +1145,24 @@ def run_server(
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="atlas serve", description="Start the unified Whisper ATLAS server")
+    p = argparse.ArgumentParser(prog="atlas serve", description="Start the unified Whisper ATLAS v2.0 Pure Silicon server")
     p.add_argument("--host", default=DEFAULT_HOST)
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
     p.add_argument("--db", default=None, help="Path to SQLite model registry")
+    p.add_argument("--profile", choices=["default", "swarm"], default="default", help="Execution profile (swarm = 5 parallel slots, 160K ctx)")
+    p.add_argument("--preload", default=None, help="Model alias or file path to preload on startup")
+    p.add_argument("--backend", choices=["auto", "silicon", "cuda", "wgpu", "vulkan", "dx12", "metal", "hip", "cpu"], default="auto", help="Compute backend preference")
+    p.add_argument("--gpu-adapter", default=None, help="GPU adapter index or vendor filter (e.g. 0, nvidia, intel, amd, apple)")
     ns = p.parse_args(argv)
-    run_server(host=ns.host, port=ns.port, db_path=ns.db)
+    run_server(
+        host=ns.host,
+        port=ns.port,
+        db_path=ns.db,
+        profile=ns.profile,
+        preload=ns.preload,
+        backend=ns.backend,
+        gpu_adapter=ns.gpu_adapter,
+    )
     return 0
 
 

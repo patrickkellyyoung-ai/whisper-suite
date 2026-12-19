@@ -1,0 +1,179 @@
+# WHISP2-043-R2: typed tagged AST values backed by a generation-aware arena.
+# Handles are maps {arena, generation, slot}; clearing an arena invalidates all
+# old handles. Child edges contain handles, so trees can be traversed without
+# copying nested AST values.
+
+fn make_span(start, end, line, col) -> map:
+    if not isinstance(start, int) or not isinstance(end, int):
+        raise ValueError("span offsets must be integers")
+    if not isinstance(line, int) or not isinstance(col, int):
+        raise ValueError("span line and column must be integers")
+    if start < 0 or end < start:
+        raise ValueError("span end must be >= start >= 0")
+    if line < 1 or col < 1:
+        raise ValueError("span line and column must be positive")
+    return {"start": start, "end": end, "line": line, "col": col}
+
+fn make_arena(arena_id) -> map:
+    if not isinstance(arena_id, int) or arena_id < 1:
+        raise ValueError("arena id must be a positive integer")
+    return {"arena_id": arena_id, "generation": 1, "nodes": []}
+
+fn allocate(arena, node) -> map:
+    if not isinstance(arena, dict) or not isinstance(node, dict):
+        raise ValueError("arena and node must be maps")
+    if node.get("kind") == none or node.get("span") == none or node.get("children") == none:
+        raise ValueError("AST node requires kind, span and children")
+    validate_span(node["span"])
+    for child in node["children"]:
+        get_node(arena, child)
+    let slot = len(arena["nodes"])
+    arena["nodes"].append(node)
+    return {"arena": arena["arena_id"], "generation": arena["generation"], "slot": slot}
+
+fn validate_span(span) -> bool:
+    if not isinstance(span, dict):
+        raise ValueError("node span must be a map")
+    if not isinstance(span.get("start"), int) or not isinstance(span.get("end"), int):
+        raise ValueError("span offsets must be integers")
+    if span["start"] < 0 or span["end"] < span["start"]:
+        raise ValueError("invalid span range")
+    if span.get("line", 0) < 1 or span.get("col", 0) < 1:
+        raise ValueError("invalid span location")
+    return true
+
+fn get_node(arena, handle) -> map:
+    if not isinstance(arena, dict) or not isinstance(handle, dict):
+        raise ValueError("arena handle must be a map")
+    if handle.get("arena") != arena.get("arena_id"):
+        raise ValueError("handle belongs to another arena")
+    if handle.get("generation") != arena.get("generation"):
+        raise ValueError("stale AST handle generation")
+    let slot = handle.get("slot")
+    if not isinstance(slot, int) or slot < 0 or slot >= len(arena["nodes"]):
+        raise ValueError("AST handle slot is outside the arena")
+    return arena["nodes"][slot]
+
+fn literal(arena, span, value, value_type) -> map:
+    if value_type not in ["int", "float", "str", "bool", "none"]:
+        raise ValueError("unsupported literal type")
+    validate_span(span)
+    return allocate(arena, {"kind": "Literal", "span": span, "value": value,
+                             "type": value_type, "children": []})
+
+fn name(arena, span, ident) -> map:
+    if not isinstance(ident, str) or ident.strip() == "":
+        raise ValueError("name identifier must be non-empty text")
+    validate_span(span)
+    return allocate(arena, {"kind": "Name", "span": span, "ident": ident,
+                             "children": []})
+
+fn binary(arena, span, op, left, right) -> map:
+    if op not in ["+", "-", "*", "/", "%", "==", "!=", "<", "<=", ">", ">="]:
+        raise ValueError("unsupported AST binary operator")
+    get_node(arena, left)
+    get_node(arena, right)
+    validate_span(span)
+    return allocate(arena, {"kind": "Binary", "span": span, "op": op,
+                             "children": [left, right]})
+
+fn let_node(arena, span, ident, value, mutable, type_annotation) -> map:
+    if not isinstance(ident, str) or ident.strip() == "":
+        raise ValueError("let name must be non-empty text")
+    if not isinstance(mutable, bool):
+        raise ValueError("let mutability must be boolean")
+    get_node(arena, value)
+    validate_span(span)
+    return allocate(arena, {"kind": "Let", "span": span, "name": ident,
+                             "mutable": mutable, "type_annotation": type_annotation,
+                             "children": [value]})
+
+fn block(arena, span, children) -> map:
+    if not isinstance(children, list):
+        raise ValueError("block children must be a list of handles")
+    for child in children:
+        get_node(arena, child)
+    validate_span(span)
+    return allocate(arena, {"kind": "Block", "span": span, "children": children})
+
+fn function(arena, span, ident, params, body, return_type, is_public) -> map:
+    if not isinstance(ident, str) or ident.strip() == "":
+        raise ValueError("function name must be non-empty text")
+    if not isinstance(params, list) or not isinstance(is_public, bool):
+        raise ValueError("function params must be a list and visibility a boolean")
+    let body_node = get_node(arena, body)
+    if body_node["kind"] != "Block":
+        raise ValueError("function body must be a Block node")
+    validate_span(span)
+    return allocate(arena, {"kind": "Function", "span": span, "name": ident,
+                             "params": params, "return_type": return_type,
+                             "is_public": is_public, "children": [body]})
+
+fn walk(arena, root) -> list:
+    get_node(arena, root)
+    let pending = [root]
+    let visited = []
+    let result = []
+    let cursor = 0
+    while cursor < len(pending):
+        let handle = pending[cursor]
+        cursor = cursor + 1
+        if handle in visited:
+            continue
+        visited.append(handle)
+        let current = get_node(arena, handle)
+        result.append(handle)
+        for child in current["children"]:
+            get_node(arena, child)
+            if child not in visited:
+                pending.append(child)
+    return result
+
+fn reset_arena(arena) -> int:
+    if not isinstance(arena, dict):
+        raise ValueError("arena must be a map")
+    let old_count = len(arena["nodes"])
+    arena["nodes"] = []
+    arena["generation"] = arena["generation"] + 1
+    return old_count
+
+fn arena_stats(arena) -> map:
+    return {"arena_id": arena["arena_id"], "generation": arena["generation"],
+            "node_count": len(arena["nodes"])}
+
+fn stale_handle_rejected(arena, handle) -> bool:
+    try:
+        get_node(arena, handle)
+    except ValueError:
+        return true
+    return false
+
+fn main() -> i32:
+    let arena = make_arena(43)
+    let span = make_span(0, 12, 1, 1)
+    let left = literal(arena, span, 17, "int")
+    let right = literal(arena, make_span(8, 12, 1, 9), 25, "int")
+    let sum = binary(arena, span, "+", left, right)
+    let binding = let_node(arena, span, "total", sum, false, "int")
+    let body = block(arena, span, [binding])
+    let root = function(arena, span, "main", [], body, "int", true)
+    let kinds = []
+    for handle in walk(arena, root):
+        kinds.append(get_node(arena, handle)["kind"])
+    assert kinds == ["Function", "Block", "Let", "Binary", "Literal", "Literal"]
+    assert get_node(arena, sum)["op"] == "+"
+    assert get_node(arena, root)["params"] == []
+    assert arena_stats(arena)["node_count"] == 6
+    let other_arena = make_arena(44)
+    assert stale_handle_rejected(other_arena, root)
+    assert reset_arena(arena) == 6
+    assert stale_handle_rejected(arena, root)
+    assert arena_stats(arena)["generation"] == 2
+    let bad_span = false
+    try:
+        make_span(9, 2, 1, 1)
+    except ValueError:
+        bad_span = true
+    assert bad_span
+    print("WHISP2_043_R2_OK")
+    return 0

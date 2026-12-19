@@ -1,0 +1,12 @@
+# WHISP-169: 10-line Whisper + pyimport/ATLAS AI script
+fn main():
+    let math = __import__("math")
+    let q0 = 0.8
+    let q1 = 0.6
+    let d0 = 0.6
+    let d1 = 0.8
+    let dot = q0 * d0 + q1 * d1
+    let nq = math.sqrt(q0 * q0 + q1 * q1)
+    let nd = math.sqrt(d0 * d0 + d1 * d1)
+    let score = dot / (nq * nd)
+    return score

@@ -1,0 +1,49 @@
+"""WHISP-691: Flagship App 3 - Native .exe Smart File Organizer.
+
+A 40-line native .exe that organizes files in a directory by type,
+date, or size with configurable rules.
+"""
+
+import std.fs
+import std.path
+import std.time
+
+fn main() -> i64 {
+    let args = std.args()
+    let dir = if args.len() > 1 { args[1] } else { "." }
+    let mode = if args.len() > 2 { args[2] } else { "type" }
+
+    let entries = fs.list_dir(dir)
+    if entries.is_err() {
+        print("Error: {entries.error}")
+        return 1
+    }
+
+    let files = entries.unwrap().filter(|e| e.is_file())
+    let mut organized = 0
+
+    for file in files {
+        let ext = path.extension(file.name).unwrap_or("no_ext")
+        let target_dir = match mode {
+            "type" => ext,
+            "date" => time.format(time.now(), "%Y-%m"),
+            "size" => {
+                let size = fs.metadata(file.path).unwrap().size
+                if size < 1024 { "tiny" }
+                else if size < 1024*1024 { "small" }
+                else if size < 10*1024*1024 { "medium" }
+                else { "large" }
+            },
+            _ => "other"
+        }
+
+        let target = path.join(dir, target_dir)
+        fs.mkdir(target, true)
+        let dest = path.join(target, file.name)
+        fs.rename(file.path, dest)
+        organized += 1
+    }
+
+    print("Organized {organized} files by {mode}")
+    return 0
+}

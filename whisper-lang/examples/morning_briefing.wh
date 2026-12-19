@@ -1,0 +1,11 @@
+import std.ai
+import std.notify
+import std.docs
+
+fn main() -> i64 {
+    let notes = docs.load_directory("notes")
+    let summary = ai.summarize(notes.join("\n"))
+    notify.send("Morning Briefing", summary, "normal")
+    print(summary)
+    return 0
+}

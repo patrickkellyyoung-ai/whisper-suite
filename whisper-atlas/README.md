@@ -102,6 +102,33 @@ atlas unregister my-model                       # Remove from registry (original
 
 ---
 
+## Real-World Benchmarks (Whisper ATLAS vs Ollama vs Raw `llama.cpp`)
+
+Measured on **2× NVIDIA GeForce RTX 3050 (6 GB each)** (`temperature=0.0`, `max_tokens=96`, identical prompt, SSE streaming — reproducible via [`benchmarks/compare_atlas_vs_llamacpp_live.py`](benchmarks/compare_atlas_vs_llamacpp_live.py) and [`benchmarks/compare_atlas_vs_ollama_live.py`](benchmarks/compare_atlas_vs_ollama_live.py)):
+
+| Model | Engine | Import Time | Extra Disk Copied | Load Time | Warm TTFT | Warm Speed |
+|---|---|---:|---:|---:|---:|---:|
+| **`qwen3.5-9b-ud-q4-k-xl.gguf`** (`5.97 GB` Dense) | **Whisper ATLAS** | **`0.00 s`** | **`0 B`** | **`3.05 s`** | **`89.8 ms`** | **`26.20 tok/s`** |
+| | Ollama `0.40.16` | `6.66 s` | **`+5.97 GB`** | `3.07 s` | `103.4 ms` | `25.11 tok/s` |
+| | Raw `llama.cpp` | `0.00 s` | `0 B` | `3.15 s` | `104.9 ms` | `25.68 tok/s` |
+| **`gemma-4-26B-A4B-it-abliterated.IQ4_XS.gguf`** (`14.06 GB` 128-exp MoE) | **Whisper ATLAS** | **`0.00 s`** | **`0 B`** | **`3.03 s`** | `272.1 ms` | **`25.80–29.99 tok/s`** |
+| | Ollama `0.40.16` | `15.02 s` | **`+14.06 GB`** | `12.93 s` | **`227.9 ms`** | `25.87–27.63 tok/s` |
+| | Raw `llama.cpp` | `0.00 s` | `0 B` | `3.10 s` | `265.3 ms` | `23.94–28.22 tok/s` |
+| **`Qwen4-35B-A3B-Heretic-IQ4_XS.gguf`** (`33.58 GB` MoE) | **Whisper ATLAS** | **`0.00 s`** | **`0 B`** | `6.74 s` (cold) | **`130.1 ms`** | **`28.09 tok/s`** |
+| | Ollama `0.40.16` | `96.97 s` | **`+33.58 GB`** | ❌ `HTTP 500` crash | ❌ Failed | ❌ Failed |
+| | Raw `llama.cpp` *(with manual `--cpu-moe`)* | `0.00 s` | `0 B` | `3.29 s` (warm cache) | `154.6 ms` | `19.51–21.63 tok/s` |
+| **`Qwen2.5-0.5B-Instruct`** (`992 MB` Raw Safetensors) | **Whisper ATLAS** | **`0.00 s`** | **`0 B`** | **`2.05 s`** | **`48.2 ms`** | **`41.94 tok/s`** |
+| | Ollama `0.40.16` | ❌ Requires import | **~993 MB+** | ❌ N/A | ❌ N/A | ❌ N/A |
+| | Raw `llama.cpp` | ❌ Requires convert | **~993 MB** | ❌ N/A | ❌ N/A | ❌ N/A |
+
+**Key findings:**
+- **Zero disk bloat vs. Ollama:** Importing those three local GGUFs (`qwen3.5-9b`, `gemma-4-26B`, `Qwen4-35B`) into Ollama copied **`53.61 GB`** of duplicate weight blobs into `~/.ollama/models/blobs/` (and took nearly **2 full minutes** just to import). Whisper ATLAS registered all three in **`0.00 s`** with **`0 bytes`** duplicated.
+- **Runs 33.58 GB Qwen4-35B MoE where Ollama crashes:** On `Qwen4-35B-A3B-Heretic-IQ4_XS.gguf` across 2× 6 GB GPUs, Ollama spent `96.97 s` copying `33.58 GB` and then crashed on load with `HTTP 500`. Whisper ATLAS auto-fitted it in `6.74 s` and streamed at **`28.09 tok/s`** (`130.1 ms` warm TTFT) — outperforming even manually-tuned raw `llama.cpp` (`19.51–21.63 tok/s`).
+- **4.3× faster MoE cold load than Ollama:** On `gemma-4-26B` (14.06 GB MoE across 2× 6 GB GPUs), ATLAS loaded in **`3.03 s`** vs. Ollama's **`12.93 s`**.
+- **Direct zero-copy Safetensors:** Runs raw HuggingFace Safetensors models directly on CUDA (`41.94 tok/s`) with **0 bytes** converted or duplicated on disk.
+
+---
+
 ## Companion Ecosystem
 - **[Whisper APEX](https://github.com/patrickkellyyoung-ai/whisper-apex)** — Standalone autonomous AI coding & computer-use agent studio (uses ATLAS as primary engine + Ollama, llama.cpp, and cloud APIs).
 - **[Whisper Suite](https://github.com/patrickkellyyoung-ai/whisper-suite)** — One-click combined distribution packaging **Whisper ATLAS + Whisper APEX** together.

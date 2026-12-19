@@ -1,0 +1,29 @@
+import std.web
+import std.csv
+
+fn main() -> i64 {
+    let state = web.state({
+        "csv_data": [],
+        "headers": [],
+        "selected_row": -1,
+        "chart_type": "bar"
+    })
+
+    web.sidebar("CSV Explorer", [
+        { "label": "Data", "href": "/", "active": true },
+        { "label": "Chart", "href": "/chart", "active": false },
+    ])
+
+    web.form("upload", [
+        web.file_upload("csv_file", accept=".csv"),
+        web.button("Load CSV", type="submit"),
+    ])
+
+    if state.csv_data.len() > 0 {
+        web.table(state.headers, state.csv_data)
+        web.select("chart_type", ["bar", "line", "pie"], state.chart_type)
+        web.chart(state.chart_type, state.csv_data, state.headers)
+    }
+
+    return 0
+}

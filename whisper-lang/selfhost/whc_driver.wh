@@ -1,0 +1,28 @@
+# WHISP2-058-R2: Self-hosted CLI driver (whc.wh) supporting check/build/run/test
+
+fn dispatch_cmd(cmd, target) {
+    if cmd == "check" {
+        return "CHECK_OK:" + target
+    }
+    if cmd == "build" {
+        return "BUILD_OK:" + target
+    }
+    if cmd == "run" {
+        return "RUN_OK:" + target
+    }
+    if cmd == "test" {
+        return "TEST_OK:" + target
+    }
+    return "ERR_UNKNOWN_CMD:" + cmd
+}
+
+fn main() {
+    let r1 = dispatch_cmd("check", "app.wh")
+    let r2 = dispatch_cmd("build", "app.wh")
+    let r3 = dispatch_cmd("run", "app.wh")
+    let r4 = dispatch_cmd("test", "app.wh")
+    let bad = dispatch_cmd("bogus", "app.wh")
+    if r1 == "CHECK_OK:app.wh" && r2 == "BUILD_OK:app.wh" && r3 == "RUN_OK:app.wh" && r4 == "TEST_OK:app.wh" && bad == "ERR_UNKNOWN_CMD:bogus" {
+        print("WHISP2-058-R2 PASS: whc_driver.wh verified")
+    }
+}

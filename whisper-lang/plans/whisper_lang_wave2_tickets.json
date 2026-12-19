@@ -1,0 +1,608 @@
+{
+  "project": "Whisper Lang Wave 2 (Optional Whisper IDE, APEX Bridge, Conformance, Fuzzing & Alpha Release)",
+  "ticket_count": 60,
+  "total_points": 19968,
+  "id_range": "WHISP-116..WHISP-175",
+  "tickets": [
+    {
+      "id": "WHISP-116",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Whisper IDE standalone shell (zero embedded compiler)",
+      "file": "ide/index.html",
+      "deliverable": "Implement Whisper IDE standalone shell (zero embedded compiler) at ide/index.html with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Whisper IDE standalone shell (zero embedded compiler) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-117",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "IDE workspace open/switch manager",
+      "file": "ide/js/workspace.js",
+      "deliverable": "Implement IDE workspace open/switch manager at ide/js/workspace.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for IDE workspace open/switch manager with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-118",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Resizable editor, terminal, explorer & diagnostics layout",
+      "file": "ide/js/panels.js",
+      "deliverable": "Implement Resizable editor, terminal, explorer & diagnostics layout at ide/js/panels.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Resizable editor, terminal, explorer & diagnostics layout with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-119",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "WhisperAI dark/light configurable theme tokens",
+      "file": "ide/js/themes.js",
+      "deliverable": "Implement WhisperAI dark/light configurable theme tokens at ide/js/themes.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for WhisperAI dark/light configurable theme tokens with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-120",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Persistent IDE settings & external toolchain path config",
+      "file": "ide/js/settings.js",
+      "deliverable": "Implement Persistent IDE settings & external toolchain path config at ide/js/settings.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Persistent IDE settings & external toolchain path config with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-121",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Multi-tab .wh code editor with undo/redo & save",
+      "file": "ide/js/editor.js",
+      "deliverable": "Implement Multi-tab .wh code editor with undo/redo & save at ide/js/editor.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Multi-tab .wh code editor with undo/redo & save with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-122",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Whisper (.wh) grammar-accurate syntax highlighter",
+      "file": "ide/js/highlight.js",
+      "deliverable": "Implement Whisper (.wh) grammar-accurate syntax highlighter at ide/js/highlight.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Whisper (.wh) grammar-accurate syntax highlighter with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-123",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "IDE-to-LSP bridge (autocomplete, hover, definitions)",
+      "file": "ide/js/lsp_client.js",
+      "deliverable": "Implement IDE-to-LSP bridge (autocomplete, hover, definitions) at ide/js/lsp_client.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for IDE-to-LSP bridge (autocomplete, hover, definitions) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-124",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Inline squiggles & error ranges matching `whisper check`",
+      "file": "ide/js/inline_diag.js",
+      "deliverable": "Implement Inline squiggles & error ranges matching `whisper check` at ide/js/inline_diag.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Inline squiggles & error ranges matching `whisper check` with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-125",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Symbol outline & go-to-definition navigator",
+      "file": "ide/js/outline.js",
+      "deliverable": "Implement Symbol outline & go-to-definition navigator at ide/js/outline.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Symbol outline & go-to-definition navigator with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-126",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Project file tree with create/rename/delete",
+      "file": "ide/js/explorer.js",
+      "deliverable": "Implement Project file tree with create/rename/delete at ide/js/explorer.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Project file tree with create/rename/delete with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-127",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "New Console/Library project wizard invoking `whisper new`",
+      "file": "ide/js/wizard.js",
+      "deliverable": "Implement New Console/Library project wizard invoking `whisper new` at ide/js/wizard.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for New Console/Library project wizard invoking `whisper new` with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-128",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Run / Build / Check / Test toolbar invoking external CLI",
+      "file": "ide/js/build_ui.js",
+      "deliverable": "Implement Run / Build / Check / Test toolbar invoking external CLI at ide/js/build_ui.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Run / Build / Check / Test toolbar invoking external CLI with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-129",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Compiler warnings, errors & exit-code output panel",
+      "file": "ide/js/output_panel.js",
+      "deliverable": "Implement Compiler warnings, errors & exit-code output panel at ide/js/output_panel.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Compiler warnings, errors & exit-code output panel with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-130",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Compiled binary & package artifact explorer",
+      "file": "ide/js/artifacts.js",
+      "deliverable": "Implement Compiled binary & package artifact explorer at ide/js/artifacts.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Compiled binary & package artifact explorer with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-131",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Source breakpoint gutter & debugger bridge",
+      "file": "ide/js/breakpoints.js",
+      "deliverable": "Implement Source breakpoint gutter & debugger bridge at ide/js/breakpoints.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Source breakpoint gutter & debugger bridge with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-132",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Start, pause, continue, step-over & stop controls",
+      "file": "ide/js/debug_controls.js",
+      "deliverable": "Implement Start, pause, continue, step-over & stop controls at ide/js/debug_controls.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Start, pause, continue, step-over & stop controls with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-133",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Live paused local-variable inspector",
+      "file": "ide/js/variables.js",
+      "deliverable": "Implement Live paused local-variable inspector at ide/js/variables.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Live paused local-variable inspector with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-134",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Interactive call-stack frame navigator",
+      "file": "ide/js/callstack.js",
+      "deliverable": "Implement Interactive call-stack frame navigator at ide/js/callstack.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Interactive call-stack frame navigator with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-135",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Debug crash & process termination recovery",
+      "file": "ide/js/debug_recovery.js",
+      "deliverable": "Implement Debug crash & process termination recovery at ide/js/debug_recovery.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Debug crash & process termination recovery with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-136",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Whisper IDE local backend server (CLI/LSP/APEX bridge)",
+      "file": "ide/server.py",
+      "deliverable": "Implement Whisper IDE local backend server (CLI/LSP/APEX bridge) at ide/server.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Whisper IDE local backend server (CLI/LSP/APEX bridge) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-137",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "Optional Whisper APEX endpoint connector (graceful offline)",
+      "file": "ide/js/apex_bridge.js",
+      "deliverable": "Implement Optional Whisper APEX endpoint connector (graceful offline) at ide/js/apex_bridge.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Optional Whisper APEX endpoint connector (graceful offline) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-138",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "APEX-assisted code explanation grounded in real symbols",
+      "file": "ide/js/ai_explain.js",
+      "deliverable": "Implement APEX-assisted code explanation grounded in real symbols at ide/js/ai_explain.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for APEX-assisted code explanation grounded in real symbols with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-139",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "APEX-assisted code edits with user-approved diff preview",
+      "file": "ide/js/ai_diff.js",
+      "deliverable": "Implement APEX-assisted code edits with user-approved diff preview at ide/js/ai_diff.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for APEX-assisted code edits with user-approved diff preview with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-140",
+      "epic": "Group F \u2014 Optional Whisper IDE",
+      "tier": "M",
+      "points": 332,
+      "title": "APEX test generation & compiler-error fix suggestions",
+      "file": "ide/js/ai_debug.js",
+      "deliverable": "Implement APEX test generation & compiler-error fix suggestions at ide/js/ai_debug.js with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for APEX test generation & compiler-error fix suggestions with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-141",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Full multi-file frontend integration QA",
+      "file": "tests/qa/test_whisp_141_frontend_int.py",
+      "deliverable": "Implement Full multi-file frontend integration QA at tests/qa/test_whisp_141_frontend_int.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Full multi-file frontend integration QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-142",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "End-to-end interpreter + pyimport integration QA",
+      "file": "tests/qa/test_whisp_142_vm_int.py",
+      "deliverable": "Implement End-to-end interpreter + pyimport integration QA at tests/qa/test_whisp_142_vm_int.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for End-to-end interpreter + pyimport integration QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-143",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "End-to-end native executable compilation QA",
+      "file": "tests/qa/test_whisp_143_native_int.py",
+      "deliverable": "Implement End-to-end native executable compilation QA at tests/qa/test_whisp_143_native_int.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for End-to-end native executable compilation QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-144",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Multi-module standard-library application QA",
+      "file": "tests/qa/test_whisp_144_stdlib_int.py",
+      "deliverable": "Implement Multi-module standard-library application QA at tests/qa/test_whisp_144_stdlib_int.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Multi-module standard-library application QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-145",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Full CLI toolchain integration (new/fmt/lint/test/build/pkg)",
+      "file": "tests/qa/test_whisp_145_toolchain_int.py",
+      "deliverable": "Implement Full CLI toolchain integration (new/fmt/lint/test/build/pkg) at tests/qa/test_whisp_145_toolchain_int.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Full CLI toolchain integration (new/fmt/lint/test/build/pkg) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-146",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Lexer & parser specification conformance QA",
+      "file": "tests/qa/test_whisp_146_lexer_conf.py",
+      "deliverable": "Implement Lexer & parser specification conformance QA at tests/qa/test_whisp_146_lexer_conf.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Lexer & parser specification conformance QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-147",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Type inference, generics, traits & union conformance QA",
+      "file": "tests/qa/test_whisp_147_type_conf.py",
+      "deliverable": "Implement Type inference, generics, traits & union conformance QA at tests/qa/test_whisp_147_type_conf.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Type inference, generics, traits & union conformance QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-148",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Ownership, move, borrow & cleanup conformance QA",
+      "file": "tests/qa/test_whisp_148_own_conf.py",
+      "deliverable": "Implement Ownership, move, borrow & cleanup conformance QA at tests/qa/test_whisp_148_own_conf.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Ownership, move, borrow & cleanup conformance QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-149",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Interpreter vs Native execution equivalence QA",
+      "file": "tests/qa/test_whisp_149_equiv_qa.py",
+      "deliverable": "Implement Interpreter vs Native execution equivalence QA at tests/qa/test_whisp_149_equiv_qa.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Interpreter vs Native execution equivalence QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-150",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Protected compiler defect regression suite",
+      "file": "tests/qa/test_whisp_150_regression_qa.py",
+      "deliverable": "Implement Protected compiler defect regression suite at tests/qa/test_whisp_150_regression_qa.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Protected compiler defect regression suite with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-151",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Compiler phase latency benchmark harness",
+      "file": "benchmarks/whisp_compile_bench.py",
+      "deliverable": "Implement Compiler phase latency benchmark harness at benchmarks/whisp_compile_bench.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Compiler phase latency benchmark harness with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-152",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Compiled runtime numerical/string/collection benchmarks",
+      "file": "benchmarks/whisp_runtime_bench.py",
+      "deliverable": "Implement Compiled runtime numerical/string/collection benchmarks at benchmarks/whisp_runtime_bench.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Compiled runtime numerical/string/collection benchmarks with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-153",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Memory allocation, peak RSS & cleanup benchmark",
+      "file": "benchmarks/whisp_mem_bench.py",
+      "deliverable": "Implement Memory allocation, peak RSS & cleanup benchmark at benchmarks/whisp_mem_bench.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Memory allocation, peak RSS & cleanup benchmark with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-154",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Honest cross-language comparison (Whisper vs Python vs Rust)",
+      "file": "benchmarks/whisp_vs_py_rust.py",
+      "deliverable": "Implement Honest cross-language comparison (Whisper vs Python vs Rust) at benchmarks/whisp_vs_py_rust.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Honest cross-language comparison (Whisper vs Python vs Rust) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-155",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Profiling-backed compiler optimization bottleneck report",
+      "file": "benchmarks/whisp_opt_report.py",
+      "deliverable": "Implement Profiling-backed compiler optimization bottleneck report at benchmarks/whisp_opt_report.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Profiling-backed compiler optimization bottleneck report with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-156",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "AST stub & placeholder pass adversarial detector",
+      "file": "tests/qa/test_whisp_156_stub_audit.py",
+      "deliverable": "Implement AST stub & placeholder pass adversarial detector at tests/qa/test_whisp_156_stub_audit.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for AST stub & placeholder pass adversarial detector with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-157",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Altered-input hardcoded-output adversarial detector",
+      "file": "tests/qa/test_whisp_157_hardcode_audit.py",
+      "deliverable": "Implement Altered-input hardcoded-output adversarial detector at tests/qa/test_whisp_157_hardcode_audit.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Altered-input hardcoded-output adversarial detector with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-158",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Protected test-tampering & skip detector",
+      "file": "tests/qa/test_whisp_158_tamper_audit.py",
+      "deliverable": "Implement Protected test-tampering & skip detector at tests/qa/test_whisp_158_tamper_audit.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Protected test-tampering & skip detector with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-159",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Bounded lexer/parser/typechecker crash fuzzer",
+      "file": "tests/qa/test_whisp_159_fuzzer.py",
+      "deliverable": "Implement Bounded lexer/parser/typechecker crash fuzzer at tests/qa/test_whisp_159_fuzzer.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Bounded lexer/parser/typechecker crash fuzzer with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-160",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "IDE-Independence Audit (full CLI passes with ide/ removed)",
+      "file": "tests/qa/test_whisp_160_ide_indep.py",
+      "deliverable": "Implement IDE-Independence Audit (full CLI passes with ide/ removed) at tests/qa/test_whisp_160_ide_indep.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for IDE-Independence Audit (full CLI passes with ide/ removed) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-161",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Independent LSP client end-to-end verification",
+      "file": "tests/qa/test_whisp_161_lsp_e2e.py",
+      "deliverable": "Implement Independent LSP client end-to-end verification at tests/qa/test_whisp_161_lsp_e2e.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Independent LSP client end-to-end verification with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-162",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Whisper IDE end-to-end project build/test/debug QA",
+      "file": "tests/qa/test_whisp_162_ide_e2e.py",
+      "deliverable": "Implement Whisper IDE end-to-end project build/test/debug QA at tests/qa/test_whisp_162_ide_e2e.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Whisper IDE end-to-end project build/test/debug QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-163",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Optional APEX offline graceful degradation QA",
+      "file": "tests/qa/test_whisp_163_apex_opt.py",
+      "deliverable": "Implement Optional APEX offline graceful degradation QA at tests/qa/test_whisp_163_apex_opt.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Optional APEX offline graceful degradation QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-164",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Package checksum & ZipSlip traversal security QA",
+      "file": "tests/qa/test_whisp_164_pkg_sec.py",
+      "deliverable": "Implement Package checksum & ZipSlip traversal security QA at tests/qa/test_whisp_164_pkg_sec.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Package checksum & ZipSlip traversal security QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-165",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Python interop (`pyimport`) edge-case & error QA",
+      "file": "tests/qa/test_whisp_165_pyimport_qa.py",
+      "deliverable": "Implement Python interop (`pyimport`) edge-case & error QA at tests/qa/test_whisp_165_pyimport_qa.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Python interop (`pyimport`) edge-case & error QA with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-166",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Demo app 1: Interactive/CLI calculator in Whisper",
+      "file": "examples/calculator.wh",
+      "deliverable": "Implement Demo app 1: Interactive/CLI calculator in Whisper at examples/calculator.wh with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Demo app 1: Interactive/CLI calculator in Whisper with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-167",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Demo app 2: Typed JSON inventory CLI with Result",
+      "file": "examples/json_inventory.wh",
+      "deliverable": "Implement Demo app 2: Typed JSON inventory CLI with Result at examples/json_inventory.wh with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Demo app 2: Typed JSON inventory CLI with Result with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-168",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Demo app 3: Concurrent async/channel HTTP utility",
+      "file": "examples/async_fetcher.wh",
+      "deliverable": "Implement Demo app 3: Concurrent async/channel HTTP utility at examples/async_fetcher.wh with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Demo app 3: Concurrent async/channel HTTP utility with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-169",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Demo app 4: 10-line Whisper + pyimport/ATLAS AI script",
+      "file": "examples/ai_atlas_demo.wh",
+      "deliverable": "Implement Demo app 4: 10-line Whisper + pyimport/ATLAS AI script at examples/ai_atlas_demo.wh with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Demo app 4: 10-line Whisper + pyimport/ATLAS AI script with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-170",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Standalone Whisper compiler + CLI + stdlib packager",
+      "file": "scripts/package_whisper_compiler.py",
+      "deliverable": "Implement Standalone Whisper compiler + CLI + stdlib packager at scripts/package_whisper_compiler.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Standalone Whisper compiler + CLI + stdlib packager with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-171",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Separate optional Whisper IDE packager",
+      "file": "scripts/package_whisper_ide.py",
+      "deliverable": "Implement Separate optional Whisper IDE packager at scripts/package_whisper_ide.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Separate optional Whisper IDE packager with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-172",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Complete Whisper 0.1 Language Reference & CLI guide",
+      "file": "docs/REFERENCE.md",
+      "deliverable": "Implement Complete Whisper 0.1 Language Reference & CLI guide at docs/REFERENCE.md with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Complete Whisper 0.1 Language Reference & CLI guide with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-173",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Clean-room standalone compiler installation test",
+      "file": "tests/qa/test_whisp_173_clean_install.py",
+      "deliverable": "Implement Clean-room standalone compiler installation test at tests/qa/test_whisp_173_clean_install.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Clean-room standalone compiler installation test with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-174",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "M",
+      "points": 332,
+      "title": "Final 18-step No-IDE -> Install-IDE acceptance scenario",
+      "file": "tests/qa/test_whisp_174_full_scenario.py",
+      "deliverable": "Implement Final 18-step No-IDE -> Install-IDE acceptance scenario at tests/qa/test_whisp_174_full_scenario.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Final 18-step No-IDE -> Install-IDE acceptance scenario with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-175",
+      "epic": "Group G \u2014 Integration, QA & Release",
+      "tier": "L",
+      "points": 380,
+      "title": "Whisper 0.1 Alpha Final Release Qualification Sign-Off",
+      "file": "tests/qa/test_whisp_175_alpha_signoff.py",
+      "deliverable": "Implement Whisper 0.1 Alpha Final Release Qualification Sign-Off at tests/qa/test_whisp_175_alpha_signoff.py with real working code and zero stubs.",
+      "acceptance": "Executable test verification passes for Whisper 0.1 Alpha Final Release Qualification Sign-Off with sealed TEST RECEIPT."
+    }
+  ]
+}

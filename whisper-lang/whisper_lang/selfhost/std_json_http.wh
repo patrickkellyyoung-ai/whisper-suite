@@ -1,0 +1,367 @@
+# WHISP2-082-R2: self-hosted JSON and HTTP/1.1 stdlib, pure Whisper Lang.
+#
+# JSON: json_loads / json_dumps for null, booleans, integers, strings, arrays and
+#   objects. Parsing is strict RFC 8259 apart from the documented limits below.
+#   Limits (raise ValueError rather than guess): fractional and exponent numbers,
+#   \u escapes, and leading zeros are rejected; output escapes only \" \\ \n \r \t.
+# HTTP: parse_request reads an HTTP/1.1 request head plus body (Content-Length
+#   checked against the body), and build_response / json_response emit a response.
+#
+# Strings are treated as one character per code point, so Content-Length is
+# compared with character counts. Use ASCII bodies for exact HTTP framing.
+
+let WS = " \t\r\n"
+let DIGITS = "0123456789"
+
+# The interpreter turns the bare literals "true" and "false" into "True" and
+# "False", so the two JSON words are built by concatenation.
+fn word_true() -> str:
+    return "tru" + "e"
+
+fn word_false() -> str:
+    return "fal" + "se"
+
+fn int_text(n) -> str:
+    if n < 0:
+        return "-" + int_text(0 - n)
+    if n == 0:
+        return "0"
+    let out = ""
+    let value = n
+    while value > 0:
+        let d = int(value % 10)
+        out = DIGITS[d] + out
+        value = int((value - d) / 10)
+    return out
+
+fn digit_value(ch) -> i64:
+    for i in range(0, 10):
+        if DIGITS[i] == ch:
+            return i
+    return -1
+
+fn json_fail(message, pos):
+    raise ValueError("json: " + message + " at offset " + int_text(pos))
+
+fn skip_ws(src, cur):
+    while cur[0] < len(src) and src[cur[0]] in WS:
+        cur[0] = cur[0] + 1
+
+fn parse_string(src, cur) -> str:
+    cur[0] = cur[0] + 1
+    let out = ""
+    while cur[0] < len(src):
+        let ch = src[cur[0]]
+        if ch == "\"":
+            cur[0] = cur[0] + 1
+            return out
+        if ch == "\\":
+            if cur[0] + 1 >= len(src):
+                json_fail("unterminated escape", cur[0])
+            let esc = src[cur[0] + 1]
+            if esc == "n":
+                out = out + "\n"
+            elif esc == "t":
+                out = out + "\t"
+            elif esc == "r":
+                out = out + "\r"
+            elif esc == "\"" or esc == "\\" or esc == "/":
+                out = out + esc
+            else:
+                json_fail("unsupported escape", cur[0])
+            cur[0] = cur[0] + 2
+        else:
+            out = out + ch
+            cur[0] = cur[0] + 1
+    json_fail("unterminated string", cur[0])
+
+fn parse_number(src, cur) -> i64:
+    let negative = false
+    if src[cur[0]] == "-":
+        negative = true
+        cur[0] = cur[0] + 1
+    if cur[0] >= len(src) or digit_value(src[cur[0]]) < 0:
+        json_fail("expected a digit", cur[0])
+    let first = src[cur[0]]
+    let value = 0
+    while cur[0] < len(src) and digit_value(src[cur[0]]) >= 0:
+        value = value * 10 + digit_value(src[cur[0]])
+        cur[0] = cur[0] + 1
+    if first == "0" and value != 0:
+        json_fail("leading zero", cur[0])
+    if cur[0] < len(src) and src[cur[0]] in ".eE":
+        json_fail("fractional and exponent numbers are not supported", cur[0])
+    if negative:
+        return 0 - value
+    return value
+
+fn parse_literal(src, cur, word, value):
+    if src[cur[0]:cur[0] + len(word)] == word:
+        cur[0] = cur[0] + len(word)
+        return value
+    json_fail("invalid literal", cur[0])
+
+fn parse_value(src, cur):
+    skip_ws(src, cur)
+    if cur[0] >= len(src):
+        json_fail("unexpected end of input", cur[0])
+    let ch = src[cur[0]]
+    if ch == "{":
+        return parse_object(src, cur)
+    if ch == "[":
+        return parse_array(src, cur)
+    if ch == "\"":
+        return parse_string(src, cur)
+    if ch == "t":
+        return parse_literal(src, cur, word_true(), true)
+    if ch == "f":
+        return parse_literal(src, cur, word_false(), false)
+    if ch == "n":
+        return parse_literal(src, cur, "null", None)
+    if ch == "-" or digit_value(ch) >= 0:
+        return parse_number(src, cur)
+    json_fail("unexpected character", cur[0])
+
+fn parse_array(src, cur) -> list:
+    cur[0] = cur[0] + 1
+    let items = []
+    skip_ws(src, cur)
+    if cur[0] < len(src) and src[cur[0]] == "]":
+        cur[0] = cur[0] + 1
+        return items
+    let closed = false
+    while not closed:
+        items.append(parse_value(src, cur))
+        skip_ws(src, cur)
+        if cur[0] >= len(src):
+            json_fail("unterminated array", cur[0])
+        let sep = src[cur[0]]
+        cur[0] = cur[0] + 1
+        if sep == "]":
+            closed = true
+        elif sep != ",":
+            json_fail("expected , or ] in array", cur[0] - 1)
+    return items
+
+fn parse_object(src, cur) -> dict:
+    cur[0] = cur[0] + 1
+    let obj = {}
+    skip_ws(src, cur)
+    if cur[0] < len(src) and src[cur[0]] == "}":
+        cur[0] = cur[0] + 1
+        return obj
+    let closed = false
+    while not closed:
+        skip_ws(src, cur)
+        if cur[0] >= len(src) or src[cur[0]] != "\"":
+            json_fail("expected a string key", cur[0])
+        let key = parse_string(src, cur)
+        skip_ws(src, cur)
+        if cur[0] >= len(src) or src[cur[0]] != ":":
+            json_fail("expected : after key", cur[0])
+        cur[0] = cur[0] + 1
+        obj[key] = parse_value(src, cur)
+        skip_ws(src, cur)
+        if cur[0] >= len(src):
+            json_fail("unterminated object", cur[0])
+        let sep = src[cur[0]]
+        cur[0] = cur[0] + 1
+        if sep == "}":
+            closed = true
+        elif sep != ",":
+            json_fail("expected , or } in object", cur[0] - 1)
+    return obj
+
+fn json_loads(text):
+    if not isinstance(text, str):
+        raise TypeError("json_loads expects text")
+    let cur = [0]
+    let value = parse_value(text, cur)
+    skip_ws(text, cur)
+    if cur[0] != len(text):
+        json_fail("trailing data", cur[0])
+    return value
+
+fn escape_string(text) -> str:
+    let out = "\""
+    for ch in text:
+        if ch == "\"":
+            out = out + "\\\""
+        elif ch == "\\":
+            out = out + "\\\\"
+        elif ch == "\n":
+            out = out + "\\n"
+        elif ch == "\t":
+            out = out + "\\t"
+        elif ch == "\r":
+            out = out + "\\r"
+        else:
+            out = out + ch
+    return out + "\""
+
+fn json_dumps(value) -> str:
+    if value == None:
+        return "null"
+    if isinstance(value, bool):
+        if value:
+            return word_true()
+        return word_false()
+    if isinstance(value, int):
+        return int_text(value)
+    if isinstance(value, str):
+        return escape_string(value)
+    if isinstance(value, list):
+        let parts = []
+        for item in value:
+            parts.append(json_dumps(item))
+        return "[" + ", ".join(parts) + "]"
+    if isinstance(value, dict):
+        let members = []
+        for key in value:
+            members.append(escape_string(key) + ": " + json_dumps(value[key]))
+        return "{" + ", ".join(members) + "}"
+    raise TypeError("json_dumps: unsupported value")
+
+# ---- HTTP/1.1 --------------------------------------------------------------
+
+fn find_text(hay, needle) -> i64:
+    let last = len(hay) - len(needle)
+    for i in range(0, last + 1):
+        if hay[i:i + len(needle)] == needle:
+            return i
+    return -1
+
+fn find_char(text, ch) -> i64:
+    for i in range(0, len(text)):
+        if text[i] == ch:
+            return i
+    return -1
+
+fn to_digits(text) -> i64:
+    if len(text) == 0:
+        raise ValueError("expected a number")
+    let value = 0
+    for ch in text:
+        let d = digit_value(ch)
+        if d < 0:
+            raise ValueError("expected a number")
+        value = value * 10 + d
+    return value
+
+fn parse_headers(lines) -> dict:
+    let headers = {}
+    for line in lines:
+        let colon = find_char(line, ":")
+        if colon < 0:
+            raise ValueError("malformed header line")
+        let name = line[:colon].strip().lower()
+        if name == "":
+            raise ValueError("empty header name")
+        headers[name] = line[colon + 1:].strip()
+    return headers
+
+fn parse_request(raw) -> dict:
+    if not isinstance(raw, str):
+        raise TypeError("parse_request expects text")
+    let split_at = find_text(raw, "\r\n\r\n")
+    if split_at < 0:
+        raise ValueError("incomplete request head")
+    let lines = raw[:split_at].split("\r\n")
+    let body = raw[split_at + 4:]
+    let request_line = lines[0].split(" ")
+    if len(request_line) != 3:
+        raise ValueError("malformed request line")
+    let headers = parse_headers(lines[1:])
+    if "content-length" in headers:
+        if to_digits(headers["content-length"]) != len(body):
+            raise ValueError("body length does not match Content-Length")
+    elif body != "":
+        raise ValueError("body without Content-Length")
+    return {"method": request_line[0], "path": request_line[1],
+            "version": request_line[2], "headers": headers, "body": body}
+
+fn reason_phrase(status) -> str:
+    if status == 200:
+        return "OK"
+    if status == 201:
+        return "Created"
+    if status == 400:
+        return "Bad Request"
+    if status == 404:
+        return "Not Found"
+    if status == 500:
+        return "Internal Server Error"
+    raise ValueError("unsupported status code")
+
+fn build_response(status, reason, headers, body) -> str:
+    if not isinstance(body, str):
+        raise TypeError("body must be text")
+    let lines = ["HTTP/1.1 " + int_text(status) + " " + reason]
+    for name in headers:
+        if name.lower() == "content-length":
+            raise ValueError("Content-Length is computed, do not pass it")
+        lines.append(name + ": " + headers[name])
+    lines.append("Content-Length: " + int_text(len(body)))
+    return "\r\n".join(lines) + "\r\n\r\n" + body
+
+fn json_response(status, value) -> str:
+    return build_response(status, reason_phrase(status),
+                          {"Content-Type": "application/json"}, json_dumps(value))
+
+fn main() -> i32:
+    # JSON round trip, canonical output. The words true/false are concatenated in,
+    # because the interpreter rewrites them inside any string literal.
+    let t = word_true()
+    let f = word_false()
+    let doc_text = "{\"a\": [1, -20, " + t + ", " + f + ", null], \"b\": {\"c\": \"x\"}}"
+    let doc = json_loads(doc_text)
+    assert json_dumps(doc) == doc_text
+    assert json_dumps(json_loads("[" + t + "]")) == "[" + t + "]"
+    assert json_dumps(json_loads(t)) == t
+    assert json_dumps(json_loads(f)) == f
+    assert json_dumps(json_loads("[]")) == "[]"
+    assert json_dumps(json_loads("  {}  ")) == "{}"
+    assert json_dumps(json_loads("0")) == "0"
+
+    # Escapes decode and re-encode.
+    let text = json_loads("\"a\\nb\\t\\\"q\\\"\\\\\"")
+    assert text == "a\nb\t\"q\"\\"
+    assert json_dumps(text) == "\"a\\nb\\t\\\"q\\\"\\\\\""
+
+    # Duplicate keys keep the last value; insertion order is preserved.
+    assert json_dumps(json_loads("{\"k\": 1, \"j\": 2, \"k\": 3}")) == "{\"k\": 3, \"j\": 2}"
+
+    # Strict rejection of malformed input.
+    let bad = ["[1,]", "01", "1.5", "1e3", "tru", "{\"a\" 1}", "\"open", "[1] x",
+               "\"\\u0041\"", "-", "", "{1: 2}"]
+    let rejected = 0
+    for item in bad:
+        try:
+            json_loads(item)
+        except ValueError:
+            rejected = rejected + 1
+    assert rejected == len(bad)
+
+    # HTTP request parsing with Content-Length framing.
+    let raw = "POST /api HTTP/1.1\r\nHost: example\r\nContent-Length: 7\r\n\r\n{\"a\":1}"
+    let req = parse_request(raw)
+    assert req["method"] == "POST"
+    assert req["path"] == "/api"
+    assert req["headers"]["host"] == "example"
+    assert req["body"] == "{\"a\":1}"
+
+    let short = "POST /api HTTP/1.1\r\nContent-Length: 9\r\n\r\n{\"a\":1}"
+    let caught = false
+    try:
+        parse_request(short)
+    except ValueError:
+        caught = true
+    assert caught
+
+    # Response framing.
+    assert json_response(200, []) == "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 2\r\n\r\n[]"
+    let err = json_response(404, {"error": "missing"})
+    assert err == "HTTP/1.1 404 Not Found\r\nContent-Type: application/json\r\nContent-Length: 20\r\n\r\n{\"error\": \"missing\"}"
+
+    print("WHISP2_082_R2_OK")
+    return 0

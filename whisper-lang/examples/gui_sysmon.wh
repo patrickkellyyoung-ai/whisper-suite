@@ -1,0 +1,25 @@
+# WHISP-562: live host monitor rendered with the std.ui window host.
+import whisper_lang.stdlib.sys_lib as metrics
+import whisper_lang.ui.core as ui
+import whisper_lang.ui.window as host
+snapshot = metrics.snapshot()
+cpu = metrics.cpu_percent(0.05)
+system = snapshot["os"]
+processor = snapshot["cpu"]
+memory = snapshot["memory"]
+disk = snapshot["disk"]
+rows = [("Host", system["node"] + " / " + system["system"] + " " + system["release"]), ("Processor", processor["model"] + " / " + str(processor["logical_cores"]) + " logical cores"), ("CPU sample", str(round(cpu, 1)) + "% busy on one core"), ("Memory", str(round(memory["used"] / 1073741824, 2)) + " / " + str(round(memory["total"] / 1073741824, 2)) + " GB (" + str(memory["percent"]) + "%)"), ("Disk", str(round(disk["used"] / 1073741824, 1)) + " / " + str(round(disk["total"] / 1073741824, 1)) + " GB (" + str(disk["percent"]) + "%)"), ("Uptime", str(round(snapshot["uptime_seconds"] / 3600, 1)) + " hours")]
+cards = []
+for label, value in rows:
+    cards.append(ui.h("article", {"style": "background:#fff;border:1px solid #dbe4f0;border-radius:10px;padding:14px"}, ui.h("h2", {}, label), ui.h("p", {"style": "font-size:20px;font-weight:600"}, value)))
+refresh = ui.h("button", {"type": "button", "onclick": "location.reload()"}, "Refresh live metrics")
+content = ui.h("main", {"style": "font-family:system-ui;max-width:760px;margin:auto;background:#f3f7fc;padding:18px"}, ui.h("h1", {}, "Whisper System Monitor"), ui.h("p", {}, "Live CPU, memory, disk, host, and uptime snapshot."), ui.h("section", {"style": "display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px"}, *cards), refresh)
+app = host.window("Whisper System Monitor", 820, 620, content=content, background="#f3f7fc")
+page = app.run(host="headless")
+assert "Whisper System Monitor" in page and "CPU sample" in page and "Memory" in page
+assert "Refresh live metrics" in page and "location.reload()" in page
+print("WHISP_562_GUI_SYSMON_PASS")
+print(page)
+# Re-run the program to collect a fresh snapshot; no cached sample is persisted.
+# The UI remains a regular std.ui tree and works with headless or served hosts.
+# Values come from sys_lib.snapshot and its CPU sampling helpers.

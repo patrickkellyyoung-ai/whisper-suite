@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke-84b6178b8bf2",
+  "kind": "smoke",
+  "argv": [
+    "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\cron_expr.py"
+  ],
+  "command": "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\cron_expr.py",
+  "cwd": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib",
+  "returncode": 0,
+  "passed": true,
+  "timed_out": false,
+  "duration_s": 0.079,
+  "expect_token": "WHISP-447 PASS",
+  "token_present": true,
+  "output": "reference: 2026-12-12T10:07:00\n*/15 * * * *    -> 2026-12-12 10:15     at minutes 0,15,30,45 of hours 0,1,2,3\n30 2 * * *      -> 2026-12-13 02:30     at 02:30\n0 9 * * MON     -> 2026-12-14 09:00     at 09:00; on MON\n@weekly         -> 2026-12-13 00:00     at 00:00; on SUN\n0 0 29 2 *      -> 2028-02-29 00:00     at 00:00; on days 29; in FEB\n0 0 31 2 *      -> never                at 00:00; on days 31; in FEB\nnext three quarter-hours: ['10:15', '10:30', '10:45']\nWHISP-447 PASS\n",
+  "output_sha256": "592a0a50f41760b67ff21eda54f377d3622ebe326a5e3531e019ffeb1ce49b9e",
+  "output_tail": "reference: 2026-12-12T10:07:00\n*/15 * * * *    -> 2026-12-12 10:15     at minutes 0,15,30,45 of hours 0,1,2,3\n30 2 * * *      -> 2026-12-13 02:30     at 02:30\n0 9 * * MON     -> 2026-12-14 09:00     at 09:00; on MON\n@weekly         -> 2026-12-13 00:00     at 00:00; on SUN\n0 0 29 2 *      -> 2028-02-29 00:00     at 00:00; on days 29; in FEB\n0 0 31 2 *      -> never                at 00:00; on days 31; in FEB\nnext three quarter-hours: ['10:15', '10:30', '10:45']\nWHISP-447 PASS",
+  "deliverable": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\cron_expr.py",
+  "deliverable_info": {
+    "path": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\cron_expr.py",
+    "sha256": "6c6c7315fa34ff1642ccbe2a10ab7d27e9be6dddc7ced85947424fb5253a095c",
+    "bytes": 15871
+  },
+  "created_at": "2026-12-12 18:42:29"
+}

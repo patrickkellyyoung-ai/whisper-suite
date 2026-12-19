@@ -1,0 +1,15 @@
+import std.ui
+import std.atlas
+
+fn main() -> i64 {
+    let models = [
+        ["atlas-default", "Loaded", "4.2 GB"],
+        ["qwen2.5-coder", "Ready", "7.1 GB"],
+    ]
+    ui.window("Local ATLAS Model Manager", fn() {
+        ui.kpi("Active Models", 2, "+1 online")
+        ui.table(["Model", "Status", "VRAM"], models)
+        ui.terminal("ATLAS Engine Logs")
+    })
+    return 0
+}

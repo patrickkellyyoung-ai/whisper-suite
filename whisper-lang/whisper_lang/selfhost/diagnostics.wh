@@ -1,0 +1,83 @@
+// Whisper Lang v2.0 Self-Hosted Diagnostic Formatter (WHISP2-051-R2)
+// Formats compiler errors/warnings with ANSI colors and source snippet carets.
+
+struct Diagnostic {
+    severity: str,
+    code: str,
+    message: str,
+    file: str,
+    line: int,
+    col: int,
+    span_len: int,
+    source_line: str
+}
+
+fn severity_color(severity: str, use_color: bool) -> str {
+    if !use_color {
+        return ""
+    }
+    if severity == "error" {
+        return "\x1b[31;1m"
+    }
+    if severity == "warning" {
+        return "\x1b[33;1m"
+    }
+    if severity == "note" {
+        return "\x1b[36;1m"
+    }
+    return "\x1b[37m"
+}
+
+fn reset_color(use_color: bool) -> str {
+    if use_color {
+        return "\x1b[0m"
+    }
+    return ""
+}
+
+fn repeat_char(ch: str, count: int) -> str {
+    let out = ""
+    let i = 0
+    while i < count {
+        out = out + ch
+        i = i + 1
+    }
+    return out
+}
+
+fn format_caret_line(col: int, span_len: int, color: str, reset: str) -> str {
+    let pad = col - 1
+    if pad < 0 {
+        pad = 0
+    }
+    let width = span_len
+    if width < 1 {
+        width = 1
+    }
+    return repeat_char(" ", pad) + color + repeat_char("^", width) + reset
+}
+
+fn format_diagnostic(d: Diagnostic, use_color: bool) -> str {
+    let col_str = severity_color(d.severity, use_color)
+    let rst = reset_color(use_color)
+    let header = col_str + d.severity + "[" + d.code + "]" + rst + ": " + d.message
+    let loc = "  --> " + d.file + ":" + str(d.line) + ":" + str(d.col)
+    let gutter = str(d.line) + " | "
+    let snippet = "   " + gutter + d.source_line
+    let caret_pad = repeat_char(" ", len(gutter) + 3)
+    let caret = caret_pad + format_caret_line(d.col, d.span_len, col_str, rst)
+    return header + "\n" + loc + "\n" + snippet + "\n" + caret
+}
+
+fn format_all(diags: list<Diagnostic>, use_color: bool) -> str {
+    let out = ""
+    let i = 0
+    while i < len(diags) {
+        if i > 0 {
+            out = out + "\n\n"
+        }
+        out = out + format_diagnostic(diags[i], use_color)
+        i = i + 1
+    }
+    return out
+}

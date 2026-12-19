@@ -12,12 +12,14 @@ Works on ANY hardware configuration without hardcoded paths or GPU assumptions:
 """
 from __future__ import annotations
 
+import collections
 import json
 import os
 import platform
 import shutil
 import socket
 import subprocess
+import threading
 import time
 import urllib.request
 from pathlib import Path
@@ -116,10 +118,12 @@ class GgufCudaPluginModel:
         self.dtype = "gguf-native"
         self.device = "cpu"
         self._proc: subprocess.Popen[bytes] | None = None
+        self._log_tail: collections.deque[str] = collections.deque(maxlen=200)
 
         size_mb = Path(self.model_path).stat().st_size / (1024 * 1024)
         gpus = detect_gpu_vram_mb()
-        cpu_threads = max(1, (os.cpu_count() or 4) // 2)
+        profile = os.environ.get("ATLAS_PROFILE", "default").strip().lower()
+        cpu_threads = int(os.environ.get("ATLAS_THREADS") or (8 if profile == "swarm" else max(1, (os.cpu_count() or 4) // 2)))
 
         base_cmd = [
             str(self.engine_path),
@@ -136,11 +140,29 @@ class GgufCudaPluginModel:
             total_free_mb = sum(f for f, _ in gpus)
             fit_target = compute_fit_targets(gpus)
             safe_target = ",".join(str(int(int(x) * 1.4)) for x in fit_target.split(","))
-            gpu_common = base_cmd + ["-fa", "on"]
+            gpu_common = base_cmd + ["-fa", "auto" if profile == "swarm" else "on"]
             if len(gpus) > 1:
                 gpu_common += ["--split-mode", "layer"]
             # Offload MoE experts to RAM automatically when model exceeds 80% of free VRAM
             moe_flag = ["--cpu-moe"] if size_mb > total_free_mb * 0.80 else []
+            if profile == "swarm":
+                n_parallel = int(os.environ.get("ATLAS_PARALLEL", "5"))
+                swarm_ctx = int(os.environ.get("ATLAS_CTX_SIZE", "163840"))
+                reasoning = os.environ.get("ATLAS_REASONING", "off")
+                # Keep large n-gram / per-layer token embedding tables (Qwen4 / Gemma-4) in RAM;
+                # safe no-op for models without that tensor.
+                extra_ot = ["-ot", "per_layer_token_embd=CPU"]
+                attempts.append((
+                    f"gpu-swarm({len(gpus)}x,{n_parallel}p)",
+                    gpu_common + [
+                        "-c", str(swarm_ctx),
+                        "-np", str(n_parallel),
+                        "--reasoning", reasoning,
+                        "-ngl", "auto",
+                        "--fit", "on",
+                        "--fit-target", "1024",
+                    ] + moe_flag + extra_ot,
+                ))
             attempts.append((f"gpu-fit({len(gpus)}x)", gpu_common + ["-c", str(ctx_size), "--fit", "on", "--fit-target", fit_target] + moe_flag))
             attempts.append((f"gpu-fit-safe({len(gpus)}x)", gpu_common + ["-c", "2048", "--fit", "on", "--fit-target", safe_target] + moe_flag))
             attempts.append(("gpu-partial-offload", gpu_common + ["-c", "2048", "-ngl", "16"] + moe_flag))
@@ -150,6 +172,7 @@ class GgufCudaPluginModel:
         last_err: Exception | None = None
         for mode_label, cmd in attempts:
             self.device = mode_label
+            self._log_tail.clear()
             self._proc = subprocess.Popen(
                 cmd,
                 cwd=str(self.engine_path.parent),
@@ -158,6 +181,21 @@ class GgufCudaPluginModel:
                 stderr=subprocess.STDOUT,
                 creationflags=creation_flags,
             )
+            # Continuously drain stdout on a daemon thread so the 4 KB Windows pipe
+            # buffer NEVER fills up and deadlocks llama-server under swarm load!
+            proc_ref = self._proc
+            log_ring = self._log_tail
+
+            def _drain_stdout() -> None:
+                try:
+                    if proc_ref.stdout is None:
+                        return
+                    for raw_line in proc_ref.stdout:
+                        log_ring.append(raw_line.decode("utf-8", "replace"))
+                except Exception:
+                    pass
+
+            threading.Thread(target=_drain_stdout, name=f"atlas-drain-{self.port}", daemon=True).start()
             try:
                 self._wait_ready(timeout_s=180.0)
                 return
@@ -174,13 +212,8 @@ class GgufCudaPluginModel:
         deadline = time.monotonic() + timeout_s
         while time.monotonic() < deadline:
             if self._proc is not None and self._proc.poll() is not None:
-                out = b""
-                try:
-                    if self._proc.stdout:
-                        out = self._proc.stdout.read(4096)
-                except Exception:
-                    pass
-                tail = out.decode("utf-8", "replace")[-800:]
+                time.sleep(0.1)
+                tail = "".join(self._log_tail)[-800:]
                 raise RuntimeError(f"GGUF worker exited ({self._proc.returncode}): {tail}")
             try:
                 with urllib.request.urlopen(f"{self.base_url}/health", timeout=2.0) as r:

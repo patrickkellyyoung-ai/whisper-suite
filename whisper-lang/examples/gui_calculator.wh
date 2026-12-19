@@ -1,0 +1,15 @@
+# WHISP-559: compact std.ui calculator; emits a standalone, interactive desktop-sized window.
+from whisper_lang.ui.core import h
+from whisper_lang.ui.window import window
+buttons = ["C", "7", "8", "9", "/", "4", "5", "6", "*", "1", "2", "3", "-", "0", ".", "=", "+"]
+keypad = []
+for key in buttons:
+    if key == "C": action = "document.getElementById('display').value = ''"
+    elif key == "=": action = "try { let d=document.getElementById('display'); if(!/^[0-9.+*/() -]+$/.test(d.value)) throw 0; d.value=Function('return ('+d.value+')')() } catch(e) { document.getElementById('display').value='Error' }"
+    else: action = "document.getElementById('display').value += '" + key + "'"
+    keypad.append(h("button", {"type": "button", "onclick": action, "style": "font-size:22px;padding:12px"}, key))
+app = window("Whisper Calculator", 380, 520, content=h("main", {"style": "max-width:320px;margin:20px auto;font-family:system-ui"}, h("h1", {}, "Whisper Calculator"), h("input", {"id": "display", "readonly": True, "aria-label": "Calculator display", "value": "0", "style": "font-size:26px;width:100%;box-sizing:border-box;text-align:right"}), h("section", {"style": "display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px"}, *keypad)), background="#f4f7fb")
+page = app.run(host="headless")
+assert "Whisper Calculator" in page and 'id="display"' in page and "Function" in page
+print("WHISP_559_GUI_CALCULATOR_PASS")
+print(page)

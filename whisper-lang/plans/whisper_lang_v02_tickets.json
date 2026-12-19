@@ -1,0 +1,608 @@
+{
+  "project": "Whisper Lang v0.2 \u2014 Daily-Driver & Production Expansion",
+  "ticket_count": 60,
+  "total_points": 20580,
+  "id_range": "WHISP-201..WHISP-260",
+  "tickets": [
+    {
+      "id": "WHISP-201",
+      "epic": "Track 1 \u2014 Unified Frontend & Ergonomics",
+      "tier": "M",
+      "points": 340,
+      "title": "Canonical unified parser supporting indent and brace blocks",
+      "file": "whisper_lang/frontend/unified_parser.py",
+      "deliverable": "Single AST parser handling both Python-indent and optional brace blocks with exact (line, col) spans for all constructs.",
+      "acceptance": "pytest tests/v02/test_whisp_201_unified_parser.py parses indent, brace, struct, enum, match, async & pyimport cleanly."
+    },
+    {
+      "id": "WHISP-202",
+      "epic": "Track 1 \u2014 Unified Frontend & Ergonomics",
+      "tier": "M",
+      "points": 340,
+      "title": "Full-language `whisper check` static validator",
+      "file": "whisper_lang/sema/full_checker.py",
+      "deliverable": "Wire `whisper check` to validate full functions, structs, imports, types, and undefined variables without skipping blocks.",
+      "acceptance": "pytest tests/v02/test_whisp_202_full_check.py catches real undefined names, bad arity & syntax errors inside functions."
+    },
+    {
+      "id": "WHISP-203",
+      "epic": "Track 1 \u2014 Unified Frontend & Ergonomics",
+      "tier": "M",
+      "points": 340,
+      "title": "Real `let` immutability & `var` mutability enforcement",
+      "file": "whisper_lang/sema/mutability_v2.py",
+      "deliverable": "Reject reassignment to `let` bindings at check/run time while permitting `var` mutation with actionable fix hints.",
+      "acceptance": "pytest tests/v02/test_whisp_203_mutability.py rejects `let` reassignment and allows `var` updates."
+    },
+    {
+      "id": "WHISP-204",
+      "epic": "Track 1 \u2014 Unified Frontend & Ergonomics",
+      "tier": "M",
+      "points": 350,
+      "title": "Full `match` pattern matching runtime & compiler",
+      "file": "whisper_lang/vm/pattern_match.py",
+      "deliverable": "Compile and execute `match` over literals, ranges, Ok/Err, Some/None, struct destructuring, wildcards, and `if` guards.",
+      "acceptance": "pytest tests/v02/test_whisp_204_match.py executes nested match arms including Result & Option destructuring."
+    },
+    {
+      "id": "WHISP-205",
+      "epic": "Track 1 \u2014 Unified Frontend & Ergonomics",
+      "tier": "M",
+      "points": 340,
+      "title": "Error propagation operator `?` for Result and Option",
+      "file": "whisper_lang/vm/try_operator.py",
+      "deliverable": "Support Rust-style postfix `expr?` inside Result/Option-returning functions to early-return Err/None cleanly.",
+      "acceptance": "pytest tests/v02/test_whisp_205_try_op.py verifies happy-path unwrapping and early Err propagation."
+    },
+    {
+      "id": "WHISP-206",
+      "epic": "Track 1 \u2014 Unified Frontend & Ergonomics",
+      "tier": "M",
+      "points": 335,
+      "title": "Arrow lambdas, closures & higher-order pipe chains",
+      "file": "whisper_lang/vm/closures.py",
+      "deliverable": "Support `(x) => x * 2`, multi-arg lambdas, lexical closure capture, and multi-stage `|>` pipe chains with partial args.",
+      "acceptance": "pytest tests/v02/test_whisp_206_closures.py verifies closure capture and chained `|>` pipelines."
+    },
+    {
+      "id": "WHISP-207",
+      "epic": "Track 1 \u2014 Unified Frontend & Ergonomics",
+      "tier": "M",
+      "points": 335,
+      "title": "List & map comprehensions, slicing & spread syntax",
+      "file": "whisper_lang/vm/comprehensions.py",
+      "deliverable": "Support `[x * 2 for x in nums if x > 0]`, `{k: v for ...}`, negative indexing, slices `xs[1:4]`, and list/struct spread.",
+      "acceptance": "pytest tests/v02/test_whisp_207_comprehensions.py validates comprehensions, slices & spread."
+    },
+    {
+      "id": "WHISP-208",
+      "epic": "Track 1 \u2014 Unified Frontend & Ergonomics",
+      "tier": "M",
+      "points": 340,
+      "title": "Enum algebraic data types & methods (`impl` blocks)",
+      "file": "whisper_lang/vm/enums_impl.py",
+      "deliverable": "Support `enum` with payload variants and `impl TypeName:` method blocks callable as `obj.method(...)`.",
+      "acceptance": "pytest tests/v02/test_whisp_208_enums_impl.py runs enum payloads and struct/enum methods."
+    },
+    {
+      "id": "WHISP-209",
+      "epic": "Track 1 \u2014 Unified Frontend & Ergonomics",
+      "tier": "M",
+      "points": 340,
+      "title": "Rust-style rich diagnostics with source snippets & suggestions",
+      "file": "whisper_lang/diagnostics/pretty.py",
+      "deliverable": "Render colored/plain source-line carets, error codes (`W001`..), and fuzzy 'did you mean?' identifier suggestions.",
+      "acceptance": "pytest tests/v02/test_whisp_209_diagnostics.py verifies caret alignment and typo suggestions."
+    },
+    {
+      "id": "WHISP-210",
+      "epic": "Track 1 \u2014 Unified Frontend & Ergonomics",
+      "tier": "M",
+      "points": 335,
+      "title": "String interpolation v2 (expressions, format specs & multiline)",
+      "file": "whisper_lang/vm/fstrings.py",
+      "deliverable": "Support full expression interpolation `\"{user.name}: {total:.2f}\"`, escaped braces `{{}}`, and triple-quoted strings.",
+      "acceptance": "pytest tests/v02/test_whisp_210_fstrings.py tests expressions, format specifiers, and multiline strings."
+    },
+    {
+      "id": "WHISP-211",
+      "epic": "Track 2 \u2014 Native .exe Compiler v2",
+      "tier": "L",
+      "points": 370,
+      "title": "Native `.exe` codegen for `match`, `enum`, `Result` & `?`",
+      "file": "whisper_lang/codegen/native_patterns.py",
+      "deliverable": "Emit compilable Rust `enum`, `match`, `Result<T, E>`, `Ok`/`Err`, and `?` propagation into native `.exe` binaries.",
+      "acceptance": "pytest tests/v02/test_whisp_211_native_match.py compiles and runs a native `.exe` using enums, Result & match."
+    },
+    {
+      "id": "WHISP-212",
+      "epic": "Track 2 \u2014 Native .exe Compiler v2",
+      "tier": "L",
+      "points": 360,
+      "title": "Native `.exe` codegen for `List<T>`, `Map<K, V>` & iteration",
+      "file": "whisper_lang/codegen/native_collections.py",
+      "deliverable": "Emit `Vec<T>` and `HashMap<K, V>` literals, `.push()`, indexing, `.len()`, and `for` iteration in native `.exe`.",
+      "acceptance": "pytest tests/v02/test_whisp_212_native_collections.py compiles and executes list/map native `.exe`."
+    },
+    {
+      "id": "WHISP-213",
+      "epic": "Track 2 \u2014 Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` file I/O (`fs.read_text`, `fs.write_text`, `fs.exists`)",
+      "file": "whisper_lang/codegen/native_fs.py",
+      "deliverable": "Emit zero-dependency `std::fs` runtime helpers so compiled `.exe` binaries read/write files natively.",
+      "acceptance": "pytest tests/v02/test_whisp_213_native_fs.py compiles an `.exe` that reads, transforms, and writes a real file."
+    },
+    {
+      "id": "WHISP-214",
+      "epic": "Track 2 \u2014 Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` CLI `argv`, `env` & exit codes",
+      "file": "whisper_lang/codegen/native_cli_rt.py",
+      "deliverable": "Expose `argv`, `env`, and `exit(code)` in compiled native `.exe` binaries via `std::env` and `std::process::exit`.",
+      "acceptance": "pytest tests/v02/test_whisp_214_native_argv.py passes CLI args and env vars to a compiled `.exe` and verifies exit codes."
+    },
+    {
+      "id": "WHISP-215",
+      "epic": "Track 2 \u2014 Native .exe Compiler v2",
+      "tier": "L",
+      "points": 370,
+      "title": "Native `.exe` zero-dep JSON parser & serializer runtime",
+      "file": "whisper_lang/codegen/native_json.py",
+      "deliverable": "Embed a lightweight zero-dependency Rust JSON parser/serializer in native builds for `json.loads` and `json.dumps`.",
+      "acceptance": "pytest tests/v02/test_whisp_215_native_json.py parses and serializes nested JSON inside a standalone `.exe`."
+    },
+    {
+      "id": "WHISP-216",
+      "epic": "Track 2 \u2014 Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` string methods & format interpolation",
+      "file": "whisper_lang/codegen/native_strings.py",
+      "deliverable": "Support `.split()`, `.trim()`, `.replace()`, `.contains()`, `.to_upper()`, `.to_lower()`, and `format!` interpolation natively.",
+      "acceptance": "pytest tests/v02/test_whisp_216_native_strings.py compiles and runs string-processing native `.exe`."
+    },
+    {
+      "id": "WHISP-217",
+      "epic": "Track 2 \u2014 Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Native `.exe` `impl` methods & multi-module visibility",
+      "file": "whisper_lang/codegen/native_modules.py",
+      "deliverable": "Compile multi-file `.wh` packages with `pub` functions, structs, and `impl` blocks cleanly into a single `.exe`.",
+      "acceptance": "pytest tests/v02/test_whisp_217_native_modules.py compiles a 3-file Whisper project to a standalone `.exe`."
+    },
+    {
+      "id": "WHISP-218",
+      "epic": "Track 2 \u2014 Native .exe Compiler v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Source-mapped Whisper error reporter for native `rustc` failures",
+      "file": "whisper_lang/codegen/native_diag.py",
+      "deliverable": "Map generated Rust line numbers back to original `.wh` file/line spans so users see Whisper errors, not raw Rust.",
+      "acceptance": "pytest tests/v02/test_whisp_218_native_diag.py verifies intentional native build errors cite the exact `.wh` line."
+    },
+    {
+      "id": "WHISP-219",
+      "epic": "Track 2 \u2014 Native .exe Compiler v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Incremental native build cache (`whisper build --native`)",
+      "file": "whisper_lang/codegen/native_cache.py",
+      "deliverable": "Hash `.wh` dependency graph + compiler version to skip redundant `rustc` invocations when source is unchanged.",
+      "acceptance": "pytest tests/v02/test_whisp_219_native_cache.py proves second identical build hits cache in <50ms."
+    },
+    {
+      "id": "WHISP-220",
+      "epic": "Track 2 \u2014 Native .exe Compiler v2",
+      "tier": "M",
+      "points": 350,
+      "title": "VM vs Native `.exe` differential equivalence suite (25 programs)",
+      "file": "tests/v02/test_whisp_220_vm_native_equiv.py",
+      "deliverable": "Execute 25 diverse `.wh` programs on both `whisper run` and `whisper build -o .exe` and assert byte-identical stdout.",
+      "acceptance": "pytest tests/v02/test_whisp_220_vm_native_equiv.py passes all 25 VM-vs-Native equivalence checks."
+    },
+    {
+      "id": "WHISP-221",
+      "epic": "Track 3 \u2014 PyImport & Native AI",
+      "tier": "M",
+      "points": 340,
+      "title": "Enhanced `pyimport` (`from py:pkg import a, b` & lazy loading)",
+      "file": "whisper_lang/runtime/pyimport_v2.py",
+      "deliverable": "Support `pyimport pkg.sub as alias`, `from py:pkg import fn1, fn2`, and clean missing-package install hints.",
+      "acceptance": "pytest tests/v02/test_whisp_221_pyimport_v2.py verifies submodule imports, from-imports & actionable error hints."
+    },
+    {
+      "id": "WHISP-222",
+      "epic": "Track 3 \u2014 PyImport & Native AI",
+      "tier": "M",
+      "points": 340,
+      "title": "Safe Python exception -> Whisper `Result` bridge (`py_try`)",
+      "file": "whisper_lang/runtime/py_bridge_safe.py",
+      "deliverable": "Provide `py_try(fn, *args)` returning `Ok(val)` or `Err(msg)` so Python exceptions integrate cleanly with Whisper `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_222_py_try.py verifies Python exceptions convert cleanly to `Err` values."
+    },
+    {
+      "id": "WHISP-223",
+      "epic": "Track 3 \u2014 PyImport & Native AI",
+      "tier": "M",
+      "points": 340,
+      "title": "Whisper virtualenv & Python package helper (`whisper pkg py-add`)",
+      "file": "whisper_lang/pkg/py_deps.py",
+      "deliverable": "Declare optional `[python-dependencies]` in `whisper.toml` and verify/list installed Python packages cleanly.",
+      "acceptance": "pytest tests/v02/test_whisp_223_py_deps.py validates `[python-dependencies]` parsing and environment audit."
+    },
+    {
+      "id": "WHISP-224",
+      "epic": "Track 3 \u2014 PyImport & Native AI",
+      "tier": "M",
+      "points": 350,
+      "title": "First-class `std.atlas` streaming & chat client",
+      "file": "whisper_lang/stdlib/atlas_v2.py",
+      "deliverable": "Provide `atlas.models()`, `atlas.chat(model, prompt)`, `atlas.stream(model, prompt)` returning typed Whisper `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_224_atlas_v2.py tests against local mock HTTP + optional live ATLAS detection."
+    },
+    {
+      "id": "WHISP-225",
+      "epic": "Track 3 \u2014 PyImport & Native AI",
+      "tier": "M",
+      "points": 340,
+      "title": "First-class `std.apex` agent tool bridge",
+      "file": "whisper_lang/stdlib/apex_bridge.py",
+      "deliverable": "Allow Whisper `.wh` scripts to query Whisper APEX status, personas, and run authorized tasks gracefully when APEX is live.",
+      "acceptance": "pytest tests/v02/test_whisp_225_apex_bridge.py verifies live/offline graceful Result handling."
+    },
+    {
+      "id": "WHISP-226",
+      "epic": "Track 3 \u2014 PyImport & Native AI",
+      "tier": "M",
+      "points": 340,
+      "title": "Structured AI JSON extraction helper (`atlas.extract_json`)",
+      "file": "whisper_lang/stdlib/atlas_structured.py",
+      "deliverable": "Helper to prompt a model and validate/parse JSON into a Whisper `type`/`struct` returning `Result<T, str>`.",
+      "acceptance": "pytest tests/v02/test_whisp_226_atlas_json.py validates schema extraction and malformed-JSON error handling."
+    },
+    {
+      "id": "WHISP-227",
+      "epic": "Track 3 \u2014 PyImport & Native AI",
+      "tier": "M",
+      "points": 340,
+      "title": "Async `pyimport` coroutine & threadpool bridge",
+      "file": "whisper_lang/runtime/py_async_bridge.py",
+      "deliverable": "Await Python coroutines and offload blocking Python calls via `await py_async(...)` without blocking Whisper's event loop.",
+      "acceptance": "pytest tests/v02/test_whisp_227_py_async.py runs concurrent async Whisper + Python tasks."
+    },
+    {
+      "id": "WHISP-228",
+      "epic": "Track 3 \u2014 PyImport & Native AI",
+      "tier": "M",
+      "points": 340,
+      "title": "Zero-copy NumPy/Tensor buffer interop in `std.tensor`",
+      "file": "whisper_lang/stdlib/tensor_v2.py",
+      "deliverable": "Support vector dot, cosine similarity, matmul, mean/std, and seamless conversion to/from Python lists and NumPy if installed.",
+      "acceptance": "pytest tests/v02/test_whisp_228_tensor_v2.py verifies numerical accuracy on matrix & cosine ops."
+    },
+    {
+      "id": "WHISP-229",
+      "epic": "Track 3 \u2014 PyImport & Native AI",
+      "tier": "M",
+      "points": 335,
+      "title": "Prompt template & local RAG chunker stdlib (`std.text_ai`)",
+      "file": "whisper_lang/stdlib/text_ai.py",
+      "deliverable": "Chunk text with overlap, tokenize estimates, and render typed prompt templates cleanly in pure Whisper stdlib.",
+      "acceptance": "pytest tests/v02/test_whisp_229_text_ai.py verifies deterministic chunking and template rendering."
+    },
+    {
+      "id": "WHISP-230",
+      "epic": "Track 3 \u2014 PyImport & Native AI",
+      "tier": "M",
+      "points": 340,
+      "title": "PyImport compatibility & sandbox stress test suite",
+      "file": "tests/v02/test_whisp_230_pyimport_suite.py",
+      "deliverable": "Verify 15 standard Python modules (`json`, `math`, `sqlite3`, `pathlib`, `re`, `csv`, `hashlib`, etc.) work cleanly from `.wh`.",
+      "acceptance": "pytest tests/v02/test_whisp_230_pyimport_suite.py passes all 15 real `.wh` + `pyimport` scripts."
+    },
+    {
+      "id": "WHISP-231",
+      "epic": "Track 4 \u2014 Everyday Stdlib",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.sqlite` database module (Result-based)",
+      "file": "whisper_lang/stdlib/sqlite_lib.py",
+      "deliverable": "Open SQLite databases, run parameterized queries/transactions, and return typed dict rows wrapped in `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_231_sqlite.py creates tables, inserts, queries & handles SQL errors via `Err`."
+    },
+    {
+      "id": "WHISP-232",
+      "epic": "Track 4 \u2014 Everyday Stdlib",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.http` micro-server + client (`http.serve`, `http.get/post`)",
+      "file": "whisper_lang/stdlib/http_server.py",
+      "deliverable": "Add a clean local HTTP route server (`app.get('/path', handler)`) alongside `http.get/post` returning `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_232_http_server.py boots a real local HTTP server from Whisper and hits it live."
+    },
+    {
+      "id": "WHISP-233",
+      "epic": "Track 4 \u2014 Everyday Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.regex` regular expressions module",
+      "file": "whisper_lang/stdlib/regex_lib.py",
+      "deliverable": "Provide `regex.match`, `regex.find_all`, `regex.replace`, and `regex.compile` with `Result`-wrapped pattern errors.",
+      "acceptance": "pytest tests/v02/test_whisp_233_regex.py validates matches, captures & invalid-pattern `Err` handling."
+    },
+    {
+      "id": "WHISP-234",
+      "epic": "Track 4 \u2014 Everyday Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.datetime` dates, parsing, formatting & durations",
+      "file": "whisper_lang/stdlib/datetime_lib.py",
+      "deliverable": "Provide `now()`, `parse_iso()`, `format()`, `add_days()`, and `diff_seconds()` with timezone-aware UTC/local support.",
+      "acceptance": "pytest tests/v02/test_whisp_234_datetime.py verifies ISO round-trips and duration arithmetic."
+    },
+    {
+      "id": "WHISP-235",
+      "epic": "Track 4 \u2014 Everyday Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.path` & `std.fs` v2 (glob, walk, atomic write, copy)",
+      "file": "whisper_lang/stdlib/fs_v2.py",
+      "deliverable": "Add `fs.glob`, `fs.walk`, `fs.write_atomic`, `fs.copy`, `fs.mkdir_p`, and `path.join/stem/ext` returning `Result`.",
+      "acceptance": "pytest tests/v02/test_whisp_235_fs_v2.py tests atomic writes, globbing & safe error paths."
+    },
+    {
+      "id": "WHISP-236",
+      "epic": "Track 4 \u2014 Everyday Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.cli` declarative CLI flag & subcommand parser",
+      "file": "whisper_lang/stdlib/cli_lib.py",
+      "deliverable": "Let `.wh` scripts declare flags, defaults, and help text in 5 lines with automatic `--help` generation.",
+      "acceptance": "pytest tests/v02/test_whisp_236_cli_lib.py parses flags, positional args & rejects missing required args."
+    },
+    {
+      "id": "WHISP-237",
+      "epic": "Track 4 \u2014 Everyday Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.process` safe command runner with timeouts",
+      "file": "whisper_lang/stdlib/process_lib.py",
+      "deliverable": "Run external commands capturing stdout, stderr, exit code, and timeout errors as `Result<ProcessOutput, str>`.",
+      "acceptance": "pytest tests/v02/test_whisp_237_process.py verifies real subprocess output, exit codes & timeout handling."
+    },
+    {
+      "id": "WHISP-238",
+      "epic": "Track 4 \u2014 Everyday Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.log` structured colored console & JSON file logger",
+      "file": "whisper_lang/stdlib/log_lib.py",
+      "deliverable": "Provide `log.info/warn/error/debug` with structured key-value fields and optional JSONL file sink.",
+      "acceptance": "pytest tests/v02/test_whisp_238_log.py verifies log levels and JSONL file output."
+    },
+    {
+      "id": "WHISP-239",
+      "epic": "Track 4 \u2014 Everyday Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.archive` zip/tar create, list & safe extract",
+      "file": "whisper_lang/stdlib/archive_lib.py",
+      "deliverable": "Create and safely extract `.zip` archives with built-in ZipSlip path-traversal protection.",
+      "acceptance": "pytest tests/v02/test_whisp_239_archive.py round-trips archives and blocks `../` traversal."
+    },
+    {
+      "id": "WHISP-240",
+      "epic": "Track 4 \u2014 Everyday Stdlib",
+      "tier": "M",
+      "points": 335,
+      "title": "Unified stdlib registry v2 wiring all 20 modules into `whisper run`",
+      "file": "whisper_lang/stdlib/registry_v2.py",
+      "deliverable": "Register every v0.1 + v0.2 stdlib module so `import std.<name>` and `import <name>` work seamlessly in `full_runtime.py`.",
+      "acceptance": "pytest tests/v02/test_whisp_240_registry_v2.py imports and smoke-tests all 20 stdlib modules from `.wh`."
+    },
+    {
+      "id": "WHISP-241",
+      "epic": "Track 5 \u2014 Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Multi-line full-language `whisper repl` with persistent state",
+      "file": "whisper_lang/vm/repl_v2.py",
+      "deliverable": "Upgrade `whisper repl` to support multi-line `fun`/`type`/`if`/`for` blocks, `pyimport`, `:help`, `:vars`, `:reset`.",
+      "acceptance": "pytest tests/v02/test_whisp_241_repl_v2.py runs multi-line function definitions and calls in a REPL session."
+    },
+    {
+      "id": "WHISP-242",
+      "epic": "Track 5 \u2014 Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Comment-preserving idempotent `whisper fmt` v2",
+      "file": "whisper_lang/tools/formatter_v2.py",
+      "deliverable": "Format both indent-style and brace-style `.wh` files cleanly while preserving inline/block comments and blank lines.",
+      "acceptance": "pytest tests/v02/test_whisp_242_fmt_v2.py verifies idempotence (`fmt(fmt(x)) == fmt(x)`) across all examples."
+    },
+    {
+      "id": "WHISP-243",
+      "epic": "Track 5 \u2014 Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Smart `whisper lint` v2 (unused vars, unreachable code, style)",
+      "file": "whisper_lang/tools/linter_v2.py",
+      "deliverable": "Detect unused variables, shadowed bindings, unreachable statements after `return`, and style issues with line numbers.",
+      "acceptance": "pytest tests/v02/test_whisp_243_lint_v2.py flags real unused/unreachable defects and stays quiet on clean code."
+    },
+    {
+      "id": "WHISP-244",
+      "epic": "Track 5 \u2014 Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Upgraded `whisper test` runner for full `.wh` test functions",
+      "file": "whisper_lang/tools/test_runner_v2.py",
+      "deliverable": "Discover and run `fun test_*():` functions inside `.wh` files with pass/fail summary, timing, and failure tracebacks.",
+      "acceptance": "pytest tests/v02/test_whisp_244_test_runner_v2.py runs real `test_*.wh` files with passing and failing assertions."
+    },
+    {
+      "id": "WHISP-245",
+      "epic": "Track 5 \u2014 Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Auto-doc generator (`whisper doc <file/dir>`)",
+      "file": "whisper_lang/tools/docgen.py",
+      "deliverable": "Extract `///` doc comments, function signatures, and `type` fields into clean Markdown API docs.",
+      "acceptance": "pytest tests/v02/test_whisp_245_docgen.py generates Markdown docs from commented `.wh` files."
+    },
+    {
+      "id": "WHISP-246",
+      "epic": "Track 5 \u2014 Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "LSP v2 live diagnostics, hover signatures & stdlib completion",
+      "file": "whisper_lang/lsp/lsp_v2.py",
+      "deliverable": "Wire `full_checker.py` + `registry_v2.py` into `whisper lsp` for real diagnostics, function hover docs & stdlib completions.",
+      "acceptance": "pytest tests/v02/test_whisp_246_lsp_v2.py verifies live JSON-RPC diagnostics, hover & completion over stdio."
+    },
+    {
+      "id": "WHISP-247",
+      "epic": "Track 5 \u2014 Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Whisper IDE v2 Run / Build-Native `.exe` / Doctor / Format API",
+      "file": "ide/server_v2.py",
+      "deliverable": "Upgrade `ide/server.py` endpoints so the IDE can run `.wh`, compile native `.exe`, run `whisper test`, and show `doctor`.",
+      "acceptance": "pytest tests/v02/test_whisp_247_ide_server_v2.py exercises live HTTP endpoints for run, native build & doctor."
+    },
+    {
+      "id": "WHISP-248",
+      "epic": "Track 5 \u2014 Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Whisper IDE standalone desktop window launcher (`whisper ide --window`)",
+      "file": "whisper_lang/cli/ide_window.py",
+      "deliverable": "Launch `ide/server.py` and open it in its own frameless Edge/Chrome `--app=` desktop window cleanly.",
+      "acceptance": "pytest tests/v02/test_whisp_248_ide_window.py verifies server startup, URL wiring & clean dry-run launch command."
+    },
+    {
+      "id": "WHISP-249",
+      "epic": "Track 5 \u2014 Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 335,
+      "title": "Interactive `whisper new` templates (cli, web-api, ai-app, native-exe)",
+      "file": "whisper_lang/cli/templates_v2.py",
+      "deliverable": "Add `--template cli|web-api|ai-app|native-exe` to `whisper new` generating immediately runnable projects.",
+      "acceptance": "pytest tests/v02/test_whisp_249_templates_v2.py scaffolds all 4 templates and runs each one cleanly."
+    },
+    {
+      "id": "WHISP-250",
+      "epic": "Track 5 \u2014 Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 340,
+      "title": "VS Code TextMate grammar & `.wh` extension package",
+      "file": "editors/vscode/syntaxes/whisper.tmLanguage.json",
+      "deliverable": "Ship a real VS Code syntax + language-configuration bundle so `.wh` files have full highlighting in VS Code too.",
+      "acceptance": "pytest tests/v02/test_whisp_250_vscode_ext.py validates JSON schema, regexes & manifest completeness."
+    },
+    {
+      "id": "WHISP-251",
+      "epic": "Track 6 \u2014 Real Apps, Speed & v0.2 Release",
+      "tier": "M",
+      "points": 340,
+      "title": "Daily-Driver App 1: SQLite Personal Notes & Tasks CLI in `.wh`",
+      "file": "examples/notes_cli.wh",
+      "deliverable": "Real `.wh` CLI using `std.sqlite` + `std.cli` to add, list, search, and complete notes in a local SQLite DB.",
+      "acceptance": "pytest tests/v02/test_whisp_251_notes_app.py runs `whisper run examples/notes_cli.wh` end-to-end."
+    },
+    {
+      "id": "WHISP-252",
+      "epic": "Track 6 \u2014 Real Apps, Speed & v0.2 Release",
+      "tier": "M",
+      "points": 340,
+      "title": "Daily-Driver App 2: Local JSON REST API Server in `.wh`",
+      "file": "examples/todo_api.wh",
+      "deliverable": "Real `.wh` HTTP server using `std.http` + `std.json` serving live GET/POST JSON endpoints.",
+      "acceptance": "pytest tests/v02/test_whisp_252_todo_api.py starts `examples/todo_api.wh` and verifies live HTTP CRUD."
+    },
+    {
+      "id": "WHISP-253",
+      "epic": "Track 6 \u2014 Real Apps, Speed & v0.2 Release",
+      "tier": "M",
+      "points": 345,
+      "title": "Daily-Driver App 3: Native `.exe` Folder Analyzer & File Organizer",
+      "file": "examples/file_organizer.wh",
+      "deliverable": "Pure Whisper `.wh` utility that compiles via `whisper build --native` into a standalone `.exe` and reports file stats.",
+      "acceptance": "pytest tests/v02/test_whisp_253_file_org_exe.py compiles to `.exe` and runs it outside the repo."
+    },
+    {
+      "id": "WHISP-254",
+      "epic": "Track 6 \u2014 Real Apps, Speed & v0.2 Release",
+      "tier": "M",
+      "points": 340,
+      "title": "Daily-Driver App 4: Live Whisper ATLAS AI Assistant CLI in `.wh`",
+      "file": "examples/atlas_chat.wh",
+      "deliverable": "Clean 30-line `.wh` CLI using `std.atlas` to list zero-copy models and stream answers from Whisper ATLAS.",
+      "acceptance": "pytest tests/v02/test_whisp_254_atlas_chat.py verifies CLI flow against a mock ATLAS server."
+    },
+    {
+      "id": "WHISP-255",
+      "epic": "Track 6 \u2014 Real Apps, Speed & v0.2 Release",
+      "tier": "M",
+      "points": 340,
+      "title": "Daily-Driver App 5: CSV/JSON Data Analyzer with `pyimport`",
+      "file": "examples/data_analyzer.wh",
+      "deliverable": "Real `.wh` script loading CSV/JSON datasets, computing summary stats, and writing a Markdown report.",
+      "acceptance": "pytest tests/v02/test_whisp_255_data_analyzer.py executes `examples/data_analyzer.wh` on sample CSV data."
+    },
+    {
+      "id": "WHISP-256",
+      "epic": "Track 6 \u2014 Real Apps, Speed & v0.2 Release",
+      "tier": "L",
+      "points": 360,
+      "title": "Rust `whisper_core` bytecode compiler & VM expansion (loops + calls)",
+      "file": "whisper_core/src/compiler.rs",
+      "deliverable": "Expand `whisper_core` Rust crate with real bytecode compilation for functions, loops, locals, and integer arithmetic.",
+      "acceptance": "cargo test in whisper_core passes all new Rust compiler & VM execution tests."
+    },
+    {
+      "id": "WHISP-257",
+      "epic": "Track 6 \u2014 Real Apps, Speed & v0.2 Release",
+      "tier": "M",
+      "points": 340,
+      "title": "Automated 3-way speed benchmark: Whisper Native `.exe` vs Whisper VM vs Python",
+      "file": "benchmarks/whisper_vs_python_bench.py",
+      "deliverable": "Reproducible benchmark measuring real compute workloads across Whisper Native `.exe`, Whisper VM, and CPython.",
+      "acceptance": "pytest tests/v02/test_whisp_257_speed_bench.py runs the benchmark and records real JSON metrics."
+    },
+    {
+      "id": "WHISP-258",
+      "epic": "Track 6 \u2014 Real Apps, Speed & v0.2 Release",
+      "tier": "M",
+      "points": 340,
+      "title": "Whisper Lang `v0.2` Cookbook & Beginner-to-Pro Guide",
+      "file": "docs/COOKBOOK.md",
+      "deliverable": "Friendly Python-to-Whisper guide with copy-pasteable examples for scripts, `pyimport`, SQLite, HTTP, ATLAS AI & native `.exe`.",
+      "acceptance": "pytest tests/v02/test_whisp_258_cookbook.py extracts and executes every code block in `docs/COOKBOOK.md`."
+    },
+    {
+      "id": "WHISP-259",
+      "epic": "Track 6 \u2014 Real Apps, Speed & v0.2 Release",
+      "tier": "M",
+      "points": 345,
+      "title": "Whisper `v0.2` Distribution Packager (Standalone CLI + Optional IDE zips)",
+      "file": "scripts/package_whisper_v02.py",
+      "deliverable": "Build clean, checksummed `whisper-lang-v0.2.0.zip` and `whisper-ide-v0.2.0.zip` release bundles ready for GitHub.",
+      "acceptance": "pytest tests/v02/test_whisp_259_packager.py builds both zips, verifies SHA-256 checksums & clean-room run."
+    },
+    {
+      "id": "WHISP-260",
+      "epic": "Track 6 \u2014 Real Apps, Speed & v0.2 Release",
+      "tier": "L",
+      "points": 380,
+      "title": "Whisper Lang `v0.2` Daily-Driver Hard Release Gate",
+      "file": "tests/v02/test_whisp_260_v02_gate.py",
+      "deliverable": "End-to-end release gate verifying unified parser, full check, match/?, 20 stdlib modules, pyimport, native .exe, IDE & 5 real apps.",
+      "acceptance": "pytest tests/v02/test_whisp_260_v02_gate.py passes 100% with zero stubs and sealed TEST RECEIPT."
+    }
+  ]
+}

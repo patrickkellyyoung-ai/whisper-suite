@@ -1,0 +1,31 @@
+# Whisper Lang Live Showcase: Python-clean syntax + pyimport + live Whisper ATLAS check
+pyimport math
+pyimport urllib.request as urlreq
+import json
+
+type ModelCard:
+    name: String
+    score: Float
+
+fun boost(x: Float) -> Float:
+    return round(x * 100.0, 2)
+
+fun main():
+    let label = "Whisper Lang 0.1"
+    print("Running {label}!")
+
+    # Pipe operator |> and null coalescing ??
+    let fallback = none ?? 0.96
+    let pct = fallback |> boost
+    print("Cosine score via |> and ??: {pct}%")
+
+    # Typed struct + JSON serialization
+    let card = ModelCard("Qwen4-35B-A3B", math.sqrt(789.0))
+    print(json.dumps(card))
+
+    # Live query to local Whisper ATLAS server via pyimport
+    let raw = urlreq.urlopen("http://127.0.0.1:11435/v1/atlas/models", timeout=3).read().decode("utf-8")
+    let data = json.loads(raw)
+    let count = len(data["models"])
+    print("Connected to live Whisper ATLAS: {count} zero-copy models ready!")
+    return 0

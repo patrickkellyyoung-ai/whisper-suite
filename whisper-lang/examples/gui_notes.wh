@@ -1,0 +1,17 @@
+import std.ui
+
+fn main() -> i64 {
+    let todo = ["Design spec", "Write tests"]
+    let doing = ["Build std.ui"]
+    let done = ["Ship v0.4"]
+
+    ui.window("Personal Kanban & Notes", fn() {
+        ui.row([
+            ui.column("To Do", todo),
+            ui.column("Doing", doing),
+            ui.column("Done", done),
+        ])
+        ui.markdown("## Quick Notes\n- Keep functions small\n- Run `whisper test`")
+    })
+    return 0
+}

@@ -1,0 +1,68 @@
+// Self-Hosted C/LLVM Backend Code Generator (WHISP2-056-R2)
+// Lowers Whisper IR (WHIR) instructions into C99 or LLVM IR text.
+
+fn emit_c_header() -> str {
+    return "#include <stdint.h>\n#include <stdio.h>\n\n";
+}
+
+fn emit_c_instr(inst: list) -> str {
+    let op = inst[0];
+    if op == "const" {
+        return "    int64_t " + inst[1] + " = " + str(inst[2]) + ";\n";
+    }
+    if op == "add" {
+        return "    int64_t " + inst[1] + " = " + inst[2] + " + " + inst[3] + ";\n";
+    }
+    if op == "sub" {
+        return "    int64_t " + inst[1] + " = " + inst[2] + " - " + inst[3] + ";\n";
+    }
+    if op == "mul" {
+        return "    int64_t " + inst[1] + " = " + inst[2] + " * " + inst[3] + ";\n";
+    }
+    if op == "div" {
+        return "    int64_t " + inst[1] + " = " + inst[2] + " / " + inst[3] + ";\n";
+    }
+    if op == "ret" {
+        return "    return " + inst[1] + ";\n";
+    }
+    return "    /* unknown op: " + op + " */\n";
+}
+
+fn generate_c_function(name: str, instrs: list) -> str {
+    let out = emit_c_header();
+    out = out + "int64_t " + name + "(void) {\n";
+    for inst in instrs {
+        out = out + emit_c_instr(inst);
+    }
+    out = out + "}\n";
+    return out;
+}
+
+fn emit_llvm_instr(inst: list) -> str {
+    let op = inst[0];
+    if op == "const" {
+        return "  %" + inst[1] + " = add i64 0, " + str(inst[2]) + "\n";
+    }
+    if op == "add" {
+        return "  %" + inst[1] + " = add i64 %" + inst[2] + ", %" + inst[3] + "\n";
+    }
+    if op == "sub" {
+        return "  %" + inst[1] + " = sub i64 %" + inst[2] + ", %" + inst[3] + "\n";
+    }
+    if op == "mul" {
+        return "  %" + inst[1] + " = mul i64 %" + inst[2] + ", %" + inst[3] + "\n";
+    }
+    if op == "ret" {
+        return "  ret i64 %" + inst[1] + "\n";
+    }
+    return "  ; unknown op: " + op + "\n";
+}
+
+fn generate_llvm_function(name: str, instrs: list) -> str {
+    let out = "define i64 @" + name + "() {\nentry:\n";
+    for inst in instrs {
+        out = out + emit_llvm_instr(inst);
+    }
+    out = out + "}\n";
+    return out;
+}

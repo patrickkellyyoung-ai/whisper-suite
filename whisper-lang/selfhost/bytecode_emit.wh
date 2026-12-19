@@ -1,0 +1,130 @@
+# WHISP2-054-R2: self-hosted emitter for the WHBC/1 register machine.
+# Output is a JSON array of instruction tuples consumed by the repository VM:
+# HALT=0, LOAD=1, ADD=2, SUB=3, MUL=4, PUSH=5, POP=6.
+# Supported source subset: integer let/mut assignments with + - *, print(name), return name.
+
+fn is_integer_literal(text) -> bool:
+    let digits = text
+    if text.startswith("-"):
+        digits = text[1:]
+    return len(digits) > 0 and digits.isdigit()
+
+fn alloc_register(state, name) -> int:
+    if name in state["variables"]:
+        return state["variables"][name]
+    let register = state["next_register"]
+    if register > 7:
+        raise ValueError("bytecode register limit exceeded (8 registers)")
+    state["next_register"] = register + 1
+    state["variables"][name] = register
+    return register
+
+fn temp_register(state) -> int:
+    let register = state["next_register"]
+    if register > 7:
+        raise ValueError("bytecode register limit exceeded (8 registers)")
+    state["next_register"] = register + 1
+    return register
+
+fn operand_register(state, token) -> int:
+    if token in state["variables"]:
+        return state["variables"][token]
+    if is_integer_literal(token):
+        let register = temp_register(state)
+        state["code"].append([1, register, int(token)])
+        return register
+    raise ValueError("undefined variable or invalid integer operand: " + token)
+
+fn encode_instruction(instruction) -> str:
+    let fields = []
+    for field in instruction:
+        fields.append(str(field))
+    return "[" + ",".join(fields) + "]"
+
+fn finish_value(state, register) -> none:
+    state["code"].append([5, register])
+    state["code"].append([6, 0])
+    state["result_register"] = 0
+
+fn emit_program(source) -> str:
+    if not isinstance(source, str) or not source.strip():
+        raise ValueError("source must contain at least one statement")
+    let state = {"variables": {}, "next_register": 1, "code": [], "last_register": -1,
+                 "result_register": -1, "terminated": false}
+    for raw in source.splitlines():
+        let line = raw.split("#")[0].strip()
+        if line == "":
+            continue
+        if state["terminated"]:
+            raise ValueError("statement after print/return is not supported")
+        let words = line.split()
+        if words[0] == "let" or words[0] == "mut":
+            if len(words) == 4 and words[2] == "=" and is_integer_literal(words[3]):
+                if not words[1].isidentifier():
+                    raise ValueError("assignment target must be an identifier")
+                let destination = alloc_register(state, words[1])
+                state["code"].append([1, destination, int(words[3])])
+                state["last_register"] = destination
+                continue
+            if len(words) == 6 and words[2] == "=":
+                if not words[1].isidentifier():
+                    raise ValueError("assignment target must be an identifier")
+                if words[4] != "+" and words[4] != "-" and words[4] != "*":
+                    raise ValueError("operator must be +, - or *")
+                let left = operand_register(state, words[3])
+                let right = operand_register(state, words[5])
+                let destination = alloc_register(state, words[1])
+                let opcode = 2
+                if words[4] == "-":
+                    opcode = 3
+                elif words[4] == "*":
+                    opcode = 4
+                state["code"].append([opcode, destination, left, right])
+                state["last_register"] = destination
+                continue
+            raise ValueError("expected let name = integer or let name = left operator right")
+        if line.startswith("print(") or words[0] == "return":
+            let expression = line
+            if line.startswith("print("):
+                if not expression.startswith("print(") or not expression.endswith(")"):
+                    raise ValueError("print syntax is print(value)")
+                expression = expression[6:-1].strip()
+            else:
+                expression = " ".join(words[1:]).strip()
+            let value = operand_register(state, expression)
+            finish_value(state, value)
+            state["terminated"] = true
+            continue
+        raise ValueError("unsupported bytecode source statement: " + line)
+    if len(state["code"]) == 0:
+        raise ValueError("program has no executable statements")
+    if not state["terminated"]:
+        if state["last_register"] < 0:
+            raise ValueError("program has no result")
+        finish_value(state, state["last_register"])
+    state["code"].append([0])
+    let encoded = []
+    for instruction in state["code"]:
+        encoded.append(encode_instruction(instruction))
+    return "[" + ",".join(encoded) + "]"
+
+fn rejects_invalid_source(source) -> bool:
+    try:
+        emit_program(source)
+    except ValueError:
+        return true
+    return false
+
+fn main() -> i32:
+    let source = "let a = 17\nlet b = 25\nlet c = a * b\nlet three = 3\nlet answer = c + three\nprint(answer)\n"
+    let encoded = emit_program(source)
+    let expected = "[[1,1,17],[1,2,25],[4,3,1,2],[1,4,3],[2,5,3,4],[5,5],[6,0],[0]]"
+    assert encoded == expected
+    assert emit_program("let x = 9\nlet y = x - 4\nreturn y\n") == "[[1,1,9],[1,2,4],[3,3,1,2],[5,3],[6,0],[0]]"
+    assert rejects_invalid_source("")
+    assert rejects_invalid_source("let x = missing + 2\n")
+    assert rejects_invalid_source("let x = 2 / 1\n")
+    assert rejects_invalid_source("let a = 1\nlet b = 2\nlet c = 3\nlet d = 4\nlet e = 5\nlet f = 6\nlet g = 7\nlet h = 8\n")
+    print(encoded)
+    print("WHISP2_054_R2_OK")
+    return 0

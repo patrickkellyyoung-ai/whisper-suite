@@ -1,0 +1,31 @@
+import os
+
+def main():
+    print("# Whisper Programming Language - Beginner Guide & Reference\n")
+    print("## Introduction\n")
+    print("Welcome to Whisper! This is a high-performance, safety-first language designed for the next generation of swarm-based computation.\n")
+    print("## Installation\n")
+    print("To get started, ensure you have the Whisper CLI installed and available in your PATH.\n")
+    print("## Language Syntax Overview\n")
+    print("### Variables\n")
+    print("Variables are declared using the `let` keyword.\n")
+    print("`let x = 10`\n\n")
+    print("### Types\n")
+    print("Supported types include:\n")
+    print("- Integer\n")
+    print("- Float\n")
+    print("- String\n")
+    print("- Boolean\n\n")
+    print("## Control Flow\n")
+    print("### If/Else\n")
+    print("```whisper\nif x > 5 {\n    print(\"Greater than 5\")\n} else {\n    print(\"5 or less\")\n}\n```\n\n")
+    print("### Loops\n")
+    print("```whisper\nfor i in 0..10 {\n    print(i)\n}\n```\n\n")
+    print("## Functions\n")
+    print("```whisper\nfn greet(name: String) {\n    print(\"Hello, \" + name)\n}\n```\n\n")
+    print("## Hello World\n")
+    print("```whisper\nfn main() {\n    print(\"Hello, Whisper World!\")\n}\n```\n\n")
+    print("TUTORIAL_OK")
+
+if __name__ == '__main__':
+    main()

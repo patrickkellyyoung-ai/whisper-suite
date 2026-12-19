@@ -19,6 +19,8 @@ from atlas.cancellation import CancellationToken
 
 CHAT_PATH = "/v1/chat/completions"
 GenerateFn = Callable[[str, dict[str, Any]], Iterator[str]]
+MAX_CHAT_MESSAGES = 128
+MAX_CHAT_PROMPT_TOKENS = 8192
 
 
 class OpenAIHandler(_Handler):
@@ -89,9 +91,19 @@ class OpenAIHandler(_Handler):
         msgs = payload.get("messages")
         if not isinstance(msgs, list) or not msgs:
             return "'messages' must be a non-empty list"
+        if len(msgs) > MAX_CHAT_MESSAGES:
+            return f"'messages' exceeds limit of {MAX_CHAT_MESSAGES}"
+        total_chars = 0
         for m in msgs:
             if not isinstance(m, dict) or not isinstance(m.get("role"), str) or not isinstance(m.get("content"), str):
                 return "each message needs string 'role' and 'content'"
+            total_chars += len(m["content"])
+        # Conservative pre-tokenizer bound (roughly 3 characters per token).
+        # This is checked before any model/tokenizer work is dispatched.
+        estimated_tokens = total_chars // 3 + 1
+        if estimated_tokens > MAX_CHAT_PROMPT_TOKENS:
+            return (f"prompt exceeds approximate token limit of "
+                    f"{MAX_CHAT_PROMPT_TOKENS}")
         return None
 
     def _stream(self, events: Iterator[str], token: CancellationToken, route: str) -> None:

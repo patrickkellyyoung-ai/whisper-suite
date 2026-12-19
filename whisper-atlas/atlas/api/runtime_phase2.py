@@ -40,6 +40,11 @@ class UniversalStreamModel:
     def forward(self, ids):
         return self.engine.forward(ids)
 
+    def kv_cache_snapshot(self) -> dict[str, int | str]:
+        """Phase 2 recomputes the growing sequence and retains no KV tensors."""
+        return {"status": "inactive", "active_requests": 0, "allocated_bytes": 0,
+                "sequence_tokens": 0, "context_limit": int(getattr(self.engine.cfg, "context_length", 0) or 0)}
+
     def generate_stream(self, prompt_ids: list[int], *, max_tokens: int = 64, temperature: float = 0.0,
                         top_p: float = 1.0, stop_token_ids: Optional[set] = None, seed: Optional[int] = None) -> Iterator[int]:
         if not prompt_ids:

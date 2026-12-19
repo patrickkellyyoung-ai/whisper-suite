@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke-3d49c228b948",
+  "kind": "smoke",
+  "argv": [
+    "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\interval_lib.py"
+  ],
+  "command": "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\interval_lib.py",
+  "cwd": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib",
+  "returncode": 0,
+  "passed": true,
+  "timed_out": false,
+  "duration_s": 0.063,
+  "expect_token": "WHISP-458 PASS",
+  "token_present": true,
+  "output": "windows: ['[9, 12]', '[11, 17]', '[20, 22]']\nmerged: ['[9, 17]', '[20, 22]']\ncovered hours: 10\ngaps: ['(17, 20)']\nfree after removing 10-11: ['[9, 10)', '(11, 17]']\nworkday hours: 8:30:00\noverlaps lunch: True\nproductive: ['[2026-12-12 09:00:00, 2026-12-12 12:00:00)', '(2026-12-12 13:00:00, 2026-12-12 17:30:00]']\nWHISP-458 PASS\n",
+  "output_sha256": "b887ccbb0ed0cf6117ba3b3e765cbf9f0b9d70887263d5027c2f889938cfca6c",
+  "output_tail": "windows: ['[9, 12]', '[11, 17]', '[20, 22]']\nmerged: ['[9, 17]', '[20, 22]']\ncovered hours: 10\ngaps: ['(17, 20)']\nfree after removing 10-11: ['[9, 10)', '(11, 17]']\nworkday hours: 8:30:00\noverlaps lunch: True\nproductive: ['[2026-12-12 09:00:00, 2026-12-12 12:00:00)', '(2026-12-12 13:00:00, 2026-12-12 17:30:00]']\nWHISP-458 PASS",
+  "deliverable": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\interval_lib.py",
+  "deliverable_info": {
+    "path": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\interval_lib.py",
+    "sha256": "6c502dfe8c5f303d5e6adb765b50f03cb22ac3cea14d36eae55613c8ec0467ce",
+    "bytes": 13455
+  },
+  "created_at": "2026-12-12 18:44:37"
+}

@@ -7,10 +7,17 @@ Implements:
 from __future__ import annotations
 
 import codecs
-import math
-import random
+import sys
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Dict, Iterator, List, Optional, Protocol, Sequence
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from atlas.native.text.seeded_rng import RandomSource, SeededSampler, categorical_sample
+from atlas.native.text.sampler_dry_xtc import apply_dry, apply_xtc
+from atlas.native.text.sampler_mirostat import MirostatV2
 
 
 class ModelBackend(Protocol):
@@ -32,6 +39,11 @@ class GenerationConfig:
     eos_token_ids: tuple[int, ...] = ()
     temperature: float = 0.0
     seed: Optional[int] = None
+    mirostat_tau: Optional[float] = None
+    mirostat_eta: float = 0.1
+    dry_multiplier: float = 0.0
+    xtc_probability: float = 0.0
+    xtc_threshold: float = 0.1
 
 
 @dataclass(frozen=True)
@@ -58,22 +70,12 @@ def greedy_sample(logits: Sequence[float]) -> int:
 def sample_token(
     logits: Sequence[float],
     temperature: float = 0.0,
-    rng: Optional[random.Random] = None,
+    rng: Optional[RandomSource] = None,
 ) -> int:
     """Sample a token ID from logits (greedy when temperature <= 0)."""
     if temperature <= 0.0:
         return greedy_sample(logits)
-    max_logit = max(logits)
-    exps = [math.exp((x - max_logit) / temperature) for x in logits]
-    total = sum(exps)
-    probs = [e / total for e in exps]
-    r = (rng or random).random()
-    acc = 0.0
-    for idx, p in enumerate(probs):
-        acc += p
-        if r <= acc:
-            return idx
-    return len(probs) - 1
+    return categorical_sample(logits, temperature, rng if rng is not None else SeededSampler(None))
 
 
 class IncrementalUtf8Decoder:
@@ -105,15 +107,27 @@ class StreamingGenerator:
         if cfg.max_new_tokens <= 0:
             return
 
-        rng = random.Random(cfg.seed) if cfg.seed is not None else None
+        rng = SeededSampler(cfg.seed)
+        mirostat = (MirostatV2(tau=cfg.mirostat_tau, eta=cfg.mirostat_eta)
+                    if cfg.mirostat_tau is not None else None)
         utf8 = IncrementalUtf8Decoder()
         logits = self.backend.prefill(prompt_tokens)
+        history: list[int] = []
 
         for step in range(cfg.max_new_tokens):
             if cancel_token is not None and hasattr(cancel_token, "check"):
                 cancel_token.check()
 
-            next_id = sample_token(logits, temperature=cfg.temperature, rng=rng)
+            scores = logits
+            if cfg.dry_multiplier:
+                scores = apply_dry(scores, history, multiplier=cfg.dry_multiplier)
+            if cfg.xtc_probability:
+                scores = apply_xtc(scores, probability=cfg.xtc_probability, threshold=cfg.xtc_threshold,
+                                   temperature=cfg.temperature, rng=rng)
+            next_id = (mirostat.sample(scores, temperature=cfg.temperature, rng=rng)
+                       if mirostat is not None else sample_token(scores, temperature=cfg.temperature, rng=rng))
+            if cfg.dry_multiplier:
+                history.append(next_id)
             is_eos = next_id in cfg.eos_token_ids
             raw_bytes = self.backend.token_to_bytes(next_id)
             text = utf8.push(raw_bytes)

@@ -152,6 +152,7 @@
     <main id="app-main">
       <!-- OVERVIEW -->
       <section class="view active" id="view-overview">
+        <div class="card" id="silicon-controls"></div>
         <div class="card">
           <h2>Runtime Overview</h2>
           <div class="grid">
@@ -235,15 +236,23 @@
           <h2>Live Runtime Logs</h2>
           <div id="runtime-logs" style="max-height:420px;overflow-y:auto"></div>
         </div>
+        <div class="card" id="silicon-telemetry-panel">
+          <p>Loading Pure-Silicon runtime telemetry…</p>
+        </div>
       </section>
     </main>
   </div>
 
+  <script src="js/silicon_telemetry.js"></script>
   <script>
     const API_BASE = window.location.origin.startsWith("http")
       ? window.location.origin
       : "http://127.0.0.1:11435";
     document.getElementById("endpoint-label").textContent = API_BASE.replace(/^https?:\/\//, "");
+    if (window.AtlasSiliconTelemetry) {
+      window.AtlasSiliconTelemetry.mount(document.getElementById("silicon-telemetry-panel"),
+        {url: API_BASE + "/api/silicon/telemetry", intervalMs: 5000});
+    }
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -611,6 +620,10 @@
     }
     refreshAll();
     setInterval(refreshAll, 5000);
+  </script>
+  <script type="module">
+    import { mountSiliconControls } from "./silicon_controls.js";
+    mountSiliconControls(document.getElementById("silicon-controls"), { apiBase: API_BASE });
   </script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+// @mv3-extension
+// @name        Whisper Page Word Counter
+// @version     0.4.0
+// @permissions activeTab, scripting
+
+import std.dom
+
+fn count_words(text: str) -> i64 {
+    return text.trim().split(" ").len()
+}
+
+fn main() -> i64 {
+    let words = count_words(dom.body_text())
+    dom.badge(str(words))
+    return 0
+}

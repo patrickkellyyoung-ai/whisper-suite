@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke-1f2b6e2dac8d",
+  "kind": "smoke",
+  "argv": [
+    "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\ai_cache.py"
+  ],
+  "command": "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\ai_cache.py",
+  "cwd": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai",
+  "returncode": 0,
+  "passed": true,
+  "timed_out": false,
+  "duration_s": 0.665,
+  "expect_token": "WHISP-349 PASS",
+  "token_present": true,
+  "output": "key: f63fba6695c7d6ef ...\ninitial: None\nafter put: {'text': 'cached answer', 'tokens': 12}\ncross-instance: {'text': 'cached answer', 'tokens': 12}\ndecorated: HELLO HELLO BYE\nproducer calls: 2\nttl expired immediately: True\nstats: {'hits': 2, 'misses': 3, 'writes': 3, 'evictions': 0, 'expirations': 0, 'corrupt': 0, 'hit_rate': 0.4}\npruned: 0 entries: 0\nWHISP-349 PASS\n",
+  "output_sha256": "0f7c64be40809d1aa6bcb9c180757001816e917a4a01959e2123f27d72a61e3d",
+  "output_tail": "key: f63fba6695c7d6ef ...\ninitial: None\nafter put: {'text': 'cached answer', 'tokens': 12}\ncross-instance: {'text': 'cached answer', 'tokens': 12}\ndecorated: HELLO HELLO BYE\nproducer calls: 2\nttl expired immediately: True\nstats: {'hits': 2, 'misses': 3, 'writes': 3, 'evictions': 0, 'expirations': 0, 'corrupt': 0, 'hit_rate': 0.4}\npruned: 0 entries: 0\nWHISP-349 PASS",
+  "deliverable": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\ai_cache.py",
+  "deliverable_info": {
+    "path": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\ai_cache.py",
+    "sha256": "448fb36b048a06ab72dd3bf48cba07355aa73b36f3e6ac40cc4013bfafb2c102",
+    "bytes": 18688
+  },
+  "created_at": "2026-12-12 18:24:16"
+}

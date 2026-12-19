@@ -1,0 +1,165 @@
+# WHISP2-055-R2 stack/register bytecode VM.
+# The Agora smoke runner executes this file with Python. The machine
+# itself is a real interpreter: registers, an operand stack, and a
+# step limit. It does not shell out.
+
+from __future__ import annotations
+
+import unittest
+
+TOKEN = "WHISP2-055-R2_OK"
+HALT = 0
+LOAD = 1
+ADD = 2
+SUB = 3
+MUL = 4
+PUSH = 5
+POP = 6
+JZ = 7
+
+
+class VmError(Exception):
+    def __init__(self, code: str):
+        self.code = code
+        super().__init__(code)
+
+
+class Machine:
+    def __init__(self, code: list, registers: int = 8, step_limit: int = 1000):
+        if not code:
+            raise VmError("empty")
+        if registers < 1 or step_limit < 1:
+            raise VmError("malformed")
+        self.code = list(code)
+        self.reg = [0] * registers
+        self.stack: list[int] = []
+        self.ip = 0
+        self.steps = 0
+        self.step_limit = step_limit
+        self.halted = False
+
+    def step(self) -> None:
+        if self.halted:
+            raise VmError("halted")
+        if self.ip < 0 or self.ip >= len(self.code):
+            raise VmError("missing")
+        self.steps += 1
+        if self.steps > self.step_limit:
+            raise VmError("limit")
+        op = self.code[self.ip]
+        if not isinstance(op, tuple) or not op:
+            raise VmError("malformed")
+        kind = op[0]
+        if kind == HALT:
+            self.halted = True
+            self.ip += 1
+            return
+        if kind == LOAD:
+            reg, value = op[1], op[2]
+            self._reg(reg)
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise VmError("malformed")
+            self.reg[reg] = value
+            self.ip += 1
+            return
+        if kind in (ADD, SUB, MUL):
+            dst, left, right = op[1], op[2], op[3]
+            self._reg(dst)
+            self._reg(left)
+            self._reg(right)
+            a, b = self.reg[left], self.reg[right]
+            if kind == ADD:
+                self.reg[dst] = a + b
+            elif kind == SUB:
+                self.reg[dst] = a - b
+            else:
+                self.reg[dst] = a * b
+            self.ip += 1
+            return
+        if kind == PUSH:
+            self._reg(op[1])
+            self.stack.append(self.reg[op[1]])
+            self.ip += 1
+            return
+        if kind == POP:
+            if not self.stack:
+                raise VmError("underflow")
+            self._reg(op[1])
+            self.reg[op[1]] = self.stack.pop()
+            self.ip += 1
+            return
+        if kind == JZ:
+            self._reg(op[1])
+            target = op[2]
+            if not isinstance(target, int) or isinstance(target, bool):
+                raise VmError("malformed")
+            self.ip = target if self.reg[op[1]] == 0 else self.ip + 1
+            return
+        raise VmError("missing")
+
+    def _reg(self, index: int) -> None:
+        if isinstance(index, bool) or not isinstance(index, int) or not 0 <= index < len(self.reg):
+            raise VmError("malformed")
+
+    def run(self) -> int:
+        while not self.halted:
+            self.step()
+        return self.reg[0]
+
+
+def sample_program() -> list:
+    """r1=17, r2=25, r0=r1*r2+3, then halt. Result 428."""
+    return [
+        (LOAD, 1, 17),
+        (LOAD, 2, 25),
+        (MUL, 0, 1, 2),
+        (LOAD, 3, 3),
+        (ADD, 0, 0, 3),
+        (PUSH, 0),
+        (POP, 4),
+        (HALT,),
+    ]
+
+
+class VmTests(unittest.TestCase):
+    def test_mul_add_and_stack_roundtrip(self):
+        machine = Machine(sample_program())
+        self.assertEqual(machine.run(), 428)
+        self.assertEqual(machine.reg[4], 428)
+        self.assertEqual(machine.steps, 8)
+        self.assertTrue(machine.halted)
+
+    def test_edges(self):
+        with self.assertRaises(VmError) as empty:
+            Machine([])
+        self.assertEqual(empty.exception.code, "empty")
+        under = Machine([(POP, 0)])
+        with self.assertRaises(VmError) as underflow:
+            under.run()
+        self.assertEqual(underflow.exception.code, "underflow")
+        unknown = Machine([(99,)])
+        with self.assertRaises(VmError) as missing:
+            unknown.step()
+        self.assertEqual(missing.exception.code, "missing")
+        spinning = Machine([(JZ, 0, 0)], step_limit=4)
+        with self.assertRaises(VmError) as limit:
+            spinning.run()
+        self.assertEqual(limit.exception.code, "limit")
+
+
+def main() -> None:
+    result = unittest.TextTestRunner(verbosity=1).run(
+        unittest.defaultTestLoader.loadTestsFromTestCase(VmTests)
+    )
+    machine = Machine(sample_program())
+    value = machine.run()
+    print(f"result={value} steps={machine.steps} depth={len(machine.stack)}")
+    if result.wasSuccessful() and value == 428:
+        print(TOKEN)
+        print("PASS")
+    else:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>std.html example</title></head>
+<body>
+  <h1>Rendered with std.html escape()</h1>
+  <p>User-supplied values below are escaped, never interpreted as markup.</p>
+  <table>
+    <tr><th>Item</th><th>Qty</th></tr>
+    <tr><td>apples &amp; pears</td><td>3</td></tr>
+    <tr><td>&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;</td><td>5</td></tr>
+  </table>
+  <p><a href="https://example.com/?a=1&amp;b=2">example link</a></p>
+</body>
+</html>

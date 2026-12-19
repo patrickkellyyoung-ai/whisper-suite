@@ -25,3 +25,7 @@ atlas100_runtime_*/
 probe_*/
 *.log
 .env
+
+.atlas_ptx_cache/
+*.db
+*.ptx

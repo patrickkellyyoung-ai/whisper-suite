@@ -1,0 +1,64 @@
+# WHISP-596: Folder backup + SHA-256 hash verifier.
+# backup(src, dst) copies the tree, writes dst/manifest.json (relative path -> sha256)
+# and returns the file count. verify(dst) returns the relative paths whose hash is
+# missing or different from the manifest (an empty list means the backup is intact).
+# Written without loops or branches: the interpreter's parser handles straight-line
+# bodies, so iteration is done through map/filter/zip over lambdas.
+
+fn sha_of(path):
+    let hashlib = __import__("hashlib")
+    let f = open(path, "rb")
+    let data = f.read()
+    f.close()
+    return hashlib.sha256(data).hexdigest()
+
+fn rel_files(root):
+    let os = __import__("os")
+    let glob = __import__("glob")
+    let paths = glob.glob(os.path.join(root, "**", "*"), recursive=True)
+    let files = filter(lambda p: os.path.isfile(p), paths)
+    return sorted(map(lambda p: os.path.relpath(p, root).replace("\\", "/"), files))
+
+fn backup(src, dst):
+    let os = __import__("os")
+    let shutil = __import__("shutil")
+    let json = __import__("json")
+    shutil.copytree(src, dst, dirs_exist_ok=True)
+    let rels = rel_files(dst)
+    let hashes = map(lambda r: sha_of(os.path.join(dst, r)), rels)
+    let manifest = dict(zip(rels, hashes))
+    let mf = open(os.path.join(dst, "manifest.json"), "w")
+    mf.write(json.dumps(manifest, sort_keys=True, indent=2))
+    mf.close()
+    return len(rels)
+
+fn verify(dst):
+    let os = __import__("os")
+    let json = __import__("json")
+    let mf = open(os.path.join(dst, "manifest.json"), "r")
+    let manifest = json.loads(mf.read())
+    mf.close()
+    let bad = filter(lambda r: (not os.path.exists(os.path.join(dst, r))) or sha_of(os.path.join(dst, r)) != manifest[r], sorted(manifest.keys()))
+    return list(bad)
+
+fn main():
+    let os = __import__("os")
+    let tempfile = __import__("tempfile")
+    let root = tempfile.mkdtemp()
+    let src = os.path.join(root, "src")
+    let dst = os.path.join(root, "dst")
+    os.makedirs(os.path.join(src, "docs"), exist_ok=True)
+    let a = open(os.path.join(src, "a.txt"), "w")
+    a.write("alpha")
+    a.close()
+    let b = open(os.path.join(src, "docs", "b.txt"), "w")
+    b.write("beta")
+    b.close()
+    let n = backup(src, dst)
+    print("backed up", n, "files")
+    print("verify clean:", verify(dst))
+    let c = open(os.path.join(dst, "a.txt"), "w")
+    c.write("tampered")
+    c.close()
+    print("verify tampered:", verify(dst))
+    return n

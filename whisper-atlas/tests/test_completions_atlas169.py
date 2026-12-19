@@ -45,6 +45,7 @@ from atlas.api.routes_openai import (  # noqa: E402
 from atlas.cancellation import CancellationToken  # noqa: E402
 from atlas.engine.generator import GenerationConfig, StreamingGenerator, _GoldenModelBackend  # noqa: E402
 from atlas.interfaces import TokenizerAdapter  # noqa: E402
+from atlas.native.text.stop_matcher import TextStopMatcher  # noqa: E402
 
 GOLDEN = ROOT / "fixtures" / "golden_llama_tiny"
 REF = json.loads((GOLDEN / "reference_outputs.json").read_text(encoding="utf-8"))
@@ -401,15 +402,15 @@ def test_multiple_stops_earliest_wins_and_final_token_stop():
 
 
 def test_stop_matcher_unit_behaviour():
-    m = R._StopMatcher(("abc",))
+    m = TextStopMatcher(("abc",))
     assert m.feed("xa") == ("x", False) and m.feed("b") == ("", False) and m.feed("cd") == ("", True)
-    m = R._StopMatcher(("abc",))
+    m = TextStopMatcher(("abc",))
     assert m.feed("ab") == ("", False) and m.feed("x") == ("abx", False) and m.flush() == ""
-    m = R._StopMatcher(("aab",))
+    m = TextStopMatcher(("aab",))
     assert m.feed("aaa") == ("a", False) and m.feed("b") == ("", True)  # overlapping prefix handled
-    m = R._StopMatcher(())
+    m = TextStopMatcher(())
     assert m.feed("anything") == ("anything", False)
-    m = R._StopMatcher(("zz",))
+    m = TextStopMatcher(("zz",))
     m.feed("az")
     assert m.flush() == "z"
 

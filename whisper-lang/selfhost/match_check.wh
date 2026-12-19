@@ -1,0 +1,44 @@
+# WHISP2-050-R2: Self-hosted exhaustiveness checker for `match` expressions in .wh
+
+fn has_wildcard_arm(arms) {
+    let i = 0
+    while i < len(arms) {
+        if arms[i] == "_" {
+            return true
+        }
+        i = i + 1
+    }
+    return false
+}
+
+fn check_match_exhaustive(variants, arms) {
+    if has_wildcard_arm(arms) {
+        return true
+    }
+    let i = 0
+    while i < len(variants) {
+        let v = variants[i]
+        let found = false
+        let j = 0
+        while j < len(arms) {
+            if arms[j] == v {
+                found = true
+            }
+            j = j + 1
+        }
+        if !found {
+            return false
+        }
+        i = i + 1
+    }
+    return true
+}
+
+fn main() {
+    let ok1 = check_match_exhaustive(["Some", "None"], ["Some", "None"])
+    let ok2 = check_match_exhaustive(["Red", "Green", "Blue"], ["Red", "_"])
+    let bad = check_match_exhaustive(["Red", "Green", "Blue"], ["Red", "Green"])
+    if ok1 && ok2 && !bad {
+        print("WHISP2-050-R2 PASS: match_check.wh verified")
+    }
+}

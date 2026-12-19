@@ -1,0 +1,114 @@
+// Self-hosted SSA Intermediate Representation (WHIR) builder in Whisper Lang (.wh)
+
+struct WhirInst {
+    op: str,
+    dest: str,
+    args: list[str],
+    ty: str,
+}
+
+struct WhirBlock {
+    label: str,
+    insts: list[WhirInst],
+    terminated: bool,
+}
+
+struct WhirBuilder {
+    func_name: str,
+    next_id: int,
+    blocks: list[WhirBlock],
+    current_block: int,
+}
+
+fn new_whir_builder(func_name: str) -> WhirBuilder {
+    let entry = WhirBlock {
+        label: "entry",
+        insts: [],
+        terminated: false,
+    };
+    return WhirBuilder {
+        func_name: func_name,
+        next_id: 0,
+        blocks: [entry],
+        current_block: 0,
+    };
+}
+
+fn fresh_ssa(b: WhirBuilder) -> str {
+    let id = b.next_id;
+    b.next_id = id + 1;
+    return "%" + str(id);
+}
+
+fn new_block(b: WhirBuilder, label: str) -> int {
+    let blk = WhirBlock {
+        label: label,
+        insts: [],
+        terminated: false,
+    };
+    b.blocks.append(blk);
+    return len(b.blocks) - 1;
+}
+
+fn set_insert_point(b: WhirBuilder, block_idx: int) {
+    b.current_block = block_idx;
+}
+
+fn emit_inst(b: WhirBuilder, op: str, args: list[str], ty: str) -> str {
+    let blk = b.blocks[b.current_block];
+    if blk.terminated {
+        return "";
+    }
+    let dest = fresh_ssa(b);
+    let inst = WhirInst { op: op, dest: dest, args: args, ty: ty };
+    blk.insts.append(inst);
+    return dest;
+}
+
+fn emit_const(b: WhirBuilder, value: str, ty: str) -> str {
+    return emit_inst(b, "const", [value], ty);
+}
+
+fn emit_binop(b: WhirBuilder, op: str, lhs: str, rhs: str, ty: str) -> str {
+    return emit_inst(b, op, [lhs, rhs], ty);
+}
+
+fn emit_call(b: WhirBuilder, callee: str, call_args: list[str], ty: str) -> str {
+    let args = [callee];
+    for a in call_args {
+        args.append(a);
+    }
+    return emit_inst(b, "call", args, ty);
+}
+
+fn emit_branch(b: WhirBuilder, target_label: str) {
+    let blk = b.blocks[b.current_block];
+    if !blk.terminated {
+        blk.insts.append(WhirInst { op: "br", dest: "", args: [target_label], ty: "void" });
+        blk.terminated = true;
+    }
+}
+
+fn emit_ret(b: WhirBuilder, val: str, ty: str) {
+    let blk = b.blocks[b.current_block];
+    if !blk.terminated {
+        blk.insts.append(WhirInst { op: "ret", dest: "", args: [val], ty: ty });
+        blk.terminated = true;
+    }
+}
+
+fn whir_dump(b: WhirBuilder) -> str {
+    let out = "fn @" + b.func_name + "() {\n";
+    for blk in b.blocks {
+        out = out + blk.label + ":\n";
+        for inst in blk.insts {
+            if inst.dest != "" {
+                out = out + "  " + inst.dest + " = " + inst.op + " " + join(inst.args, ", ") + " : " + inst.ty + "\n";
+            } else {
+                out = out + "  " + inst.op + " " + join(inst.args, ", ") + "\n";
+            }
+        }
+    }
+    out = out + "}\n";
+    return out;
+}

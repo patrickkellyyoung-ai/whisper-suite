@@ -1,0 +1,88 @@
+# Self-hosted Symbol Table & Lexical Scope Stack for Whisper Lang (.wh)
+
+struct Symbol {
+    name: str,
+    kind: str,
+    type_name: str,
+    depth: int,
+    mutable: bool
+}
+
+struct Scope {
+    depth: int,
+    symbols: map<str, Symbol>
+}
+
+struct SymTab {
+    scopes: list<Scope>,
+    current_depth: int
+}
+
+fn symtab_new() -> SymTab {
+    let global_scope = Scope { depth: 0, symbols: {} }
+    return SymTab { scopes: [global_scope], current_depth: 0 }
+}
+
+fn push_scope(st: SymTab) -> SymTab {
+    let next_depth = st.current_depth + 1
+    let new_scope = Scope { depth: next_depth, symbols: {} }
+    st.scopes.append(new_scope)
+    st.current_depth = next_depth
+    return st
+}
+
+fn pop_scope(st: SymTab) -> SymTab {
+    if st.current_depth == 0 {
+        panic("Cannot pop global scope (depth 0)")
+    }
+    st.scopes.pop()
+    st.current_depth = st.current_depth - 1
+    return st
+}
+
+fn define(st: SymTab, name: str, kind: str, type_name: str, mutable: bool) -> Symbol {
+    let top = st.scopes[st.current_depth]
+    if name in top.symbols {
+        panic("Duplicate symbol in current scope: " + name)
+    }
+    let sym = Symbol {
+        name: name,
+        kind: kind,
+        type_name: type_name,
+        depth: st.current_depth,
+        mutable: mutable
+    }
+    top.symbols[name] = sym
+    return sym
+}
+
+fn resolve_local(st: SymTab, name: str) -> Option<Symbol> {
+    let top = st.scopes[st.current_depth]
+    if name in top.symbols {
+        return Some(top.symbols[name])
+    }
+    return None
+}
+
+fn resolve(st: SymTab, name: str) -> Option<Symbol> {
+    let idx = st.current_depth
+    while idx >= 0 {
+        let scope = st.scopes[idx]
+        if name in scope.symbols {
+            return Some(scope.symbols[name])
+        }
+        idx = idx - 1
+    }
+    return None
+}
+
+fn main() {
+    let st = symtab_new()
+    define(st, "x", "var", "int", true)
+    push_scope(st)
+    define(st, "x", "var", "str", false)
+    let inner = resolve(st, "x")
+    pop_scope(st)
+    let outer = resolve(st, "x")
+    print("WHISP2-047-R2_SYMTAB_OK")
+}

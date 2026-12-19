@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke-333dc0ceecce",
+  "kind": "smoke",
+  "argv": [
+    "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\tools\\fix_verifier.py"
+  ],
+  "command": "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\tools\\fix_verifier.py",
+  "cwd": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\tools",
+  "returncode": 0,
+  "passed": true,
+  "timed_out": false,
+  "duration_s": 1.171,
+  "expect_token": "WHISP-383 PASS",
+  "token_present": true,
+  "output": "broken fix: failed in 0.56s (not applied); files=['calculator.py']; tests failed in sandbox (exit 1)\noriginal untouched: True\ngood fix: passed in 0.51s (applied); files=['calculator.py']; verified and applied\ntree now: def add(a, b): |     return a + b\nbackups: ['calculator.py']\nWHISP-383 PASS\n",
+  "output_sha256": "4bcb07c94f4067a90651843a328a2a961297df748aade8af8942b8f2a55a11eb",
+  "output_tail": "broken fix: failed in 0.56s (not applied); files=['calculator.py']; tests failed in sandbox (exit 1)\noriginal untouched: True\ngood fix: passed in 0.51s (applied); files=['calculator.py']; verified and applied\ntree now: def add(a, b): |     return a + b\nbackups: ['calculator.py']\nWHISP-383 PASS",
+  "deliverable": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\tools\\fix_verifier.py",
+  "deliverable_info": {
+    "path": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\tools\\fix_verifier.py",
+    "sha256": "8173d5b92260fc54cedd03b3525453534c507fbd11e18cf70cb786b6a32c35ec",
+    "bytes": 18399
+  },
+  "created_at": "2026-12-12 18:34:51"
+}

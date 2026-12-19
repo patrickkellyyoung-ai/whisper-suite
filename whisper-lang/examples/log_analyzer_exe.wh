@@ -1,0 +1,23 @@
+import std.fs
+
+fn count_errors(lines: List<str>) -> i64 {
+    let count = 0
+    for line in lines {
+        if line.contains("ERROR") {
+            count = count + 1
+        }
+    }
+    return count
+}
+
+fn main() -> i64 {
+    let sample = [
+        "INFO started",
+        "ERROR failed to bind",
+        "WARN retrying",
+        "ERROR timeout",
+    ]
+    let errs = count_errors(sample)
+    println("Errors: {}", errs)
+    return 0
+}

@@ -1,0 +1,108 @@
+# WHISP2-075-R2 parallel module compile pool.
+# Each worker folds one module with the stage-1 compiler. A per-module
+# pause makes the overlap measurable. Results are keyed by module name.
+
+from __future__ import annotations
+
+import sys
+import time
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bootstrap_stage2 import BootError, compile_program  # noqa: E402
+
+TOKEN = "WHISP2-075-R2_OK"
+PAUSE_S = 0.08
+
+
+class PoolError(ValueError):
+    def __init__(self, code: str):
+        self.code = code
+        super().__init__(code)
+
+
+def _one(item: tuple[str, str]) -> tuple[str, str]:
+    name, source = item
+    time.sleep(PAUSE_S)
+    try:
+        return name, compile_program(source)
+    except BootError as exc:
+        raise PoolError(exc.code) from exc
+
+
+def compile_parallel(modules: dict[str, str], workers: int = 4) -> dict:
+    if not modules:
+        raise PoolError("empty")
+    if isinstance(workers, bool) or not isinstance(workers, int) or workers < 1:
+        raise PoolError("malformed")
+    items = list(modules.items())
+    started = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=min(workers, len(items))) as pool:
+        pairs = list(pool.map(_one, items))
+    elapsed_ms = (time.perf_counter() - started) * 1000.0
+    return {
+        "artifacts": dict(pairs),
+        "elapsed_ms": round(elapsed_ms, 2),
+        "workers": min(workers, len(items)),
+        "modules": len(items),
+    }
+
+
+def compile_sequential(modules: dict[str, str]) -> dict:
+    started = time.perf_counter()
+    artifacts = {}
+    for name, source in modules.items():
+        artifacts[name] = _one((name, source))[1]
+    return {"artifacts": artifacts, "elapsed_ms": round((time.perf_counter() - started) * 1000.0, 2)}
+
+
+MODULES = {
+    "alpha": "let a = 17\nlet b = 25\nlet c = a * b\nprint(c)\n",
+    "beta": "let n = 8\nlet m = 9\nlet p = n * m\nprint(p)\n",
+    "gamma": "let x = 3\nlet y = 4\nlet z = x + y\nprint(z)\n",
+    "delta": "let q = 100\nprint(q)\n",
+}
+
+
+class PoolTests(unittest.TestCase):
+    def test_pool_matches_sequential_and_overlaps(self):
+        parallel = compile_parallel(MODULES, workers=4)
+        sequential = compile_sequential(MODULES)
+        self.assertEqual(parallel["artifacts"], sequential["artifacts"])
+        self.assertIn("emit c 425", parallel["artifacts"]["alpha"])
+        self.assertIn("emit p 72", parallel["artifacts"]["beta"])
+        self.assertLess(parallel["elapsed_ms"], sequential["elapsed_ms"] * 0.75)
+        self.assertEqual(parallel["workers"], 4)
+
+    def test_edges(self):
+        with self.assertRaises(PoolError) as empty:
+            compile_parallel({})
+        self.assertEqual(empty.exception.code, "empty")
+        with self.assertRaises(PoolError) as bad:
+            compile_parallel(MODULES, workers=0)
+        self.assertEqual(bad.exception.code, "malformed")
+        with self.assertRaises(PoolError) as broken:
+            compile_parallel({"bad": "nope\n"})
+        self.assertEqual(broken.exception.code, "malformed")
+
+
+def main() -> None:
+    result = unittest.TextTestRunner(verbosity=1).run(
+        unittest.defaultTestLoader.loadTestsFromTestCase(PoolTests)
+    )
+    report = compile_parallel(MODULES, workers=4)
+    print(
+        f"modules={report['modules']} workers={report['workers']} "
+        f"elapsed_ms={report['elapsed_ms']} alpha={report['artifacts']['alpha'].strip().splitlines()[-1]}"
+    )
+    if result.wasSuccessful():
+        print(TOKEN)
+        print("PASS")
+    else:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

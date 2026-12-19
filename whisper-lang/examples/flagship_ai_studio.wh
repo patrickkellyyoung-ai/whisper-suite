@@ -1,0 +1,47 @@
+# WHISP-689: Desktop AI Chat Studio with a streamed local responder.
+import whisper_lang.ui.chat_panel as chat
+import whisper_lang.ui.core as ui
+import whisper_lang.ui.window as host
+PROMPT = "Ask about Whisper, the local runtime, or the std.ui toolkit."
+def local_reply(prompt):
+    text = prompt.strip().lower()
+    if "whisper" in text:
+        answer = "Whisper is a friendly language for building local-first apps."
+    elif "ui" in text or "window" in text:
+        answer = "std.ui renders accessible component trees in a desktop-sized window."
+    elif "privacy" in text or "local" in text:
+        answer = "This demo keeps prompts and replies in this process; nothing is uploaded."
+    else:
+        answer = "I am the local Studio demo. Try asking about Whisper or privacy."
+    return [word + " " for word in answer.split()]
+def build_studio():
+    panel = chat.ChatPanel(title="Whisper Studio", placeholder=PROMPT)
+    welcome = panel.start_stream()
+    welcome.push_many(["## Welcome to Whisper Studio\n\n", "A local-first chat workspace."])
+    welcome.finish()
+    panel.send("What is Whisper?", responder=local_reply)
+    content = ui.h(
+        "main", {"style": "font-family:system-ui;max-width:760px;margin:auto;padding:22px;color:#172033"},
+        ui.h("header", {"style": "border-bottom:1px solid #dbe3ef;padding-bottom:12px"},
+              ui.h("h1", {}, "Whisper Studio"), ui.h("p", {}, "Desktop AI Chat Studio Â· private local demo")),
+        ui.h("section", {"aria-label": "Conversation", "style": "min-height:260px;padding:14px"},
+              ui.h("div", {"data-chat-panel": ""}, ui.h("p", {}, panel.html()))),
+        ui.h("form", {"aria-label": "Send a message", "onsubmit": "return false"},
+              ui.h("label", {"for": "prompt"}, "Message"),
+              ui.h("input", {"id": "prompt", "name": "prompt", "placeholder": "Type a messageâ€¦",
+                             "autocomplete": "off", "style": "width:75%;padding:12px"}),
+              ui.h("button", {"type": "submit", "style": "padding:12px"}, "Send")),
+        ui.h("button", {"type": "button", "onclick": "location.reload()"}, "New conversation"),
+        ui.h("footer", {}, "Replies in this showcase are generated locally; no network request is made."))
+    return panel, host.window("Whisper Studio", 900, 680, content=content, background="#f5f7fb")
+def main():
+    panel, window = build_studio()
+    document = window.run(host="headless")
+    assert "Whisper Studio" in document and "Welcome to Whisper Studio" in document
+    assert "What is Whisper?" in document and "Replies in this showcase are generated locally" in document
+    assert "javascript:" not in document
+    panel.dispose()
+    print("WHISP-689 PASS: local-first Desktop AI Chat Studio rendered")
+    return 0
+if __name__ == "__main__":
+    raise SystemExit(main())

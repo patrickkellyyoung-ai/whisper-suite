@@ -1,0 +1,25 @@
+# One bounded uptime probe; schedule this script externally for recurring checks.
+# Set WHISPER_MONITOR_URL to an HTTP(S) endpoint you own or may monitor.
+# Alerts go to stdout, so automation can capture them without desktop popups.
+pyimport os
+pyimport json
+pyimport time
+pyimport whisper_lang.stdlib.http_server as http
+
+fn probe(url):
+    let started = time.monotonic()
+    let response = http.request("GET", url)
+    let elapsed_ms = (time.monotonic() - started) * 1000
+    let received = isinstance(response, http.Ok)
+    let status = response.status if received else None
+    let healthy = received and 200 <= status < 400
+    let detail = response.text()[:256] if received else response.message
+    let state = "OK" if healthy else "ALERT"
+    let report = {"state": state, "url": url, "status": status, "elapsed_ms": elapsed_ms, "detail": detail}
+    print(json.dumps(report, ensure_ascii=True))
+    return healthy
+
+fn main():
+    let url = os.environ["WHISPER_MONITOR_URL"]
+    let healthy = probe(url)
+    return healthy

@@ -1,0 +1,158 @@
+# WHISP2-073-R2: documentation comment scanner and renderer in Whisper.
+# Supported declarations: fn, struct, enum, trait, and type (optionally pub).
+
+fn clean_doc(raw_lines, marker) -> str:
+    let cleaned = []
+    for raw in raw_lines:
+        let text = raw.lstrip()[len(marker):]
+        if text.startswith(" "):
+            text = text[1:]
+        cleaned.append(text.rstrip())
+    while len(cleaned) > 0 and cleaned[0] == "":
+        cleaned.pop(0)
+    while len(cleaned) > 0 and cleaned[len(cleaned) - 1] == "":
+        cleaned.pop()
+    return "\n".join(cleaned)
+
+fn declaration(line) -> map:
+    let parts = line.strip().split()
+    if len(parts) == 0:
+        return {}
+    let index = 0
+    if parts[0] == "pub":
+        index = 1
+    if len(parts) <= index:
+        return {}
+    let kind = parts[index]
+    if kind not in ("fn", "struct", "enum", "trait", "type") or len(parts) <= index + 1:
+        return {}
+    let raw_name = parts[index + 1]
+    let name = ""
+    for ch in raw_name:
+        if ch in ("(", ":", "{", "<", "="):
+            break
+        name = name + ch
+    if name == "":
+        return {}
+    return {"name": name, "kind": kind}
+
+fn scan(source) -> map:
+    let lines = source.splitlines()
+    let blocks = []
+    let declarations = []
+    let errors = []
+    let seen_code = false
+    let i = 0
+    while i < len(lines):
+        let stripped = lines[i].lstrip()
+        if stripped.startswith("//!"):
+            let start = i
+            let raw = []
+            while i < len(lines) and lines[i].lstrip().startswith("//!"):
+                raw.append(lines[i])
+                i = i + 1
+            blocks.append({"start": start + 1, "end": i, "text": clean_doc(raw, "//!"), "kind": "module"})
+            if seen_code:
+                errors.append("line " + str(start + 1) + ": late module documentation")
+            continue
+        if stripped.startswith("///") and not stripped.startswith("////"):
+            let start = i
+            let raw = []
+            while i < len(lines):
+                let current = lines[i].lstrip()
+                if current.startswith("///") and not current.startswith("////"):
+                    raw.append(lines[i])
+                    i = i + 1
+                else:
+                    break
+            blocks.append({"start": start + 1, "end": i, "text": clean_doc(raw, "///"), "kind": "item"})
+            continue
+        if stripped != "" and not stripped.startswith("//"):
+            seen_code = true
+            let found = declaration(lines[i])
+            if len(found) > 0:
+                declarations.append({"name": found["name"], "kind": found["kind"], "line": i + 1})
+        i = i + 1
+
+    let module_doc = none
+    let attached = []
+    let orphans = []
+    let used_names = []
+    for block in blocks:
+        if block["kind"] == "module":
+            if module_doc == none:
+                module_doc = block["text"]
+            else:
+                orphans.append(block)
+            continue
+        let target = {}
+        for item in declarations:
+            if item["line"] == block["end"] + 1:
+                target = item
+                break
+            if item["line"] > block["end"] + 1:
+                break
+        if len(target) == 0 or target["name"] in used_names:
+            orphans.append(block)
+        else:
+            used_names.append(target["name"])
+            attached.append({"name": target["name"], "kind": target["kind"], "doc": block["text"],
+                             "decl_line": target["line"], "doc_start_line": block["start"]})
+    return {"module_doc": module_doc, "attached": attached, "orphans": orphans, "errors": errors}
+
+fn escape_html(value) -> str:
+    let out = ""
+    for ch in str(value):
+        if ch == "&":
+            out = out + "&amp;"
+        elif ch == "<":
+            out = out + "&lt;"
+        elif ch == ">":
+            out = out + "&gt;"
+        elif ch == "\"":
+            out = out + "&quot;"
+        elif ch == "'":
+            out = out + "&#x27;"
+        else:
+            out = out + ch
+    return out
+
+fn render_markdown(result, module_name) -> str:
+    let lines = ["# `" + module_name + "`", ""]
+    if result["module_doc"] != none:
+        lines.append(result["module_doc"])
+        lines.append("")
+    for item in result["attached"]:
+        lines.append("## `" + item["name"] + "` (" + item["kind"] + ")")
+        lines.append("")
+        lines.append(item["doc"])
+        lines.append("")
+    return "\n".join(lines)
+
+fn render_html(result, module_name) -> str:
+    let out = "<!doctype html><html><head><meta charset=\"utf-8\"><title>" + escape_html(module_name) + "</title></head><body>"
+    out = out + "<h1>" + escape_html(module_name) + "</h1>"
+    if result["module_doc"] != none:
+        out = out + "<pre class=\"module-doc\">" + escape_html(result["module_doc"]) + "</pre>"
+    for item in result["attached"]:
+        out = out + "<section><h2>" + escape_html(item["name"]) + " <small>" + escape_html(item["kind"]) + "</small></h2>"
+        out = out + "<pre>" + escape_html(item["doc"]) + "</pre></section>"
+    return out + "</body></html>"
+
+fn main() -> i32:
+    let sample = "//! Demo <module>\n//!\n//! module docs\n/// Greets & welcomes.\npub fn greet(name: str):\n    return name\n\n/// orphaned docs\n"
+    let result = scan(sample)
+    assert result["module_doc"] == "Demo <module>\n\nmodule docs"
+    assert len(result["attached"]) == 1
+    assert result["attached"][0]["name"] == "greet"
+    assert result["attached"][0]["doc"] == "Greets & welcomes."
+    assert len(result["orphans"]) == 1
+    assert len(result["errors"]) == 0
+    let markdown = render_markdown(result, "demo")
+    let html = render_html(result, "demo")
+    assert "## `greet` (fn)" in markdown
+    assert ("Demo " + chr(38) + "lt;module" + chr(38) + "gt;") in html
+    assert ("Greets " + chr(38) + "amp; welcomes.") in html
+    assert "<script>" not in html
+    print("WHISP2_073_R2_OK")
+    return 0

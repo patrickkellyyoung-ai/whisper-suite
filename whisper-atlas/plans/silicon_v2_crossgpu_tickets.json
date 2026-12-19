@@ -1,0 +1,508 @@
+{
+  "project": "Whisper ATLAS v2.0 \u2014 Pure Silicon Track 6: Universal Cross-GPU (AMD / Intel / Apple / NVIDIA)",
+  "ticket_count": 50,
+  "total_points": 18370,
+  "id_range": "SILICON-151..SILICON-200",
+  "tickets": [
+    {
+      "id": "SILICON-151",
+      "epic": "Track 6A \u2014 Universal wgpu Compute Infrastructure (Vulkan / DX12 / Metal)",
+      "tier": "M",
+      "points": 350,
+      "title": "Multi-vendor wgpu adapter enumerator & backend selector (Vulkan/DX12/Metal)",
+      "file": "atlas/silicon/wgpu/adapters.py",
+      "deliverable": "Implement Multi-vendor wgpu adapter enumerator & backend selector (Vulkan/DX12/Metal) at atlas/silicon/wgpu/adapters.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-151 (adapters) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-152",
+      "epic": "Track 6A \u2014 Universal wgpu Compute Infrastructure (Vulkan / DX12 / Metal)",
+      "tier": "M",
+      "points": 350,
+      "title": "WGSL shader disk cache, SPIR-V/DXIL/MSL validation & error diagnostics",
+      "file": "atlas/silicon/wgpu/shader_cache.py",
+      "deliverable": "Implement WGSL shader disk cache, SPIR-V/DXIL/MSL validation & error diagnostics at atlas/silicon/wgpu/shader_cache.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-152 (shader_cache) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-153",
+      "epic": "Track 6A \u2014 Universal wgpu Compute Infrastructure (Vulkan / DX12 / Metal)",
+      "tier": "M",
+      "points": 355,
+      "title": "wgpu GPU storage buffer arena, staging ring & async readback pool",
+      "file": "atlas/silicon/wgpu/buffer_arena.py",
+      "deliverable": "Implement wgpu GPU storage buffer arena, staging ring & async readback pool at atlas/silicon/wgpu/buffer_arena.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-153 (buffer_arena) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-154",
+      "epic": "Track 6A \u2014 Universal wgpu Compute Infrastructure (Vulkan / DX12 / Metal)",
+      "tier": "M",
+      "points": 365,
+      "title": "Multi-adapter heterogeneous GPU split executor (e.g. NVIDIA + Intel/AMD iGPU)",
+      "file": "atlas/silicon/wgpu/multi_adapter.py",
+      "deliverable": "Implement Multi-adapter heterogeneous GPU split executor (e.g. NVIDIA + Intel/AMD iGPU) at atlas/silicon/wgpu/multi_adapter.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-154 (multi_adapter) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-155",
+      "epic": "Track 6A \u2014 Universal wgpu Compute Infrastructure (Vulkan / DX12 / Metal)",
+      "tier": "M",
+      "points": 355,
+      "title": "Workgroup-size & subgroup auto-tuner for AMD RDNA, Intel Xe, Apple M & NVIDIA",
+      "file": "atlas/silicon/wgpu/workgroup_tuner.py",
+      "deliverable": "Implement Workgroup-size & subgroup auto-tuner for AMD RDNA, Intel Xe, Apple M & NVIDIA at atlas/silicon/wgpu/workgroup_tuner.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-155 (workgroup_tuner) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-156",
+      "epic": "Track 6A \u2014 Universal wgpu Compute Infrastructure (Vulkan / DX12 / Metal)",
+      "tier": "M",
+      "points": 355,
+      "title": "wgpu command-encoder batching & fused compute-pass pipeline runner",
+      "file": "atlas/silicon/wgpu/cmd_batcher.py",
+      "deliverable": "Implement wgpu command-encoder batching & fused compute-pass pipeline runner at atlas/silicon/wgpu/cmd_batcher.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-156 (cmd_batcher) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-157",
+      "epic": "Track 6A \u2014 Universal wgpu Compute Infrastructure (Vulkan / DX12 / Metal)",
+      "tier": "M",
+      "points": 350,
+      "title": "WGSL `shader-f16` capability detection & automatic FP32 fallback emitter",
+      "file": "atlas/silicon/wgpu/f16_compat.py",
+      "deliverable": "Implement WGSL `shader-f16` capability detection & automatic FP32 fallback emitter at atlas/silicon/wgpu/f16_compat.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-157 (f16_compat) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-158",
+      "epic": "Track 6A \u2014 Universal wgpu Compute Infrastructure (Vulkan / DX12 / Metal)",
+      "tier": "M",
+      "points": 350,
+      "title": "Cross-vendor GPU memory bandwidth & TFLOPS micro-benchmark suite",
+      "file": "atlas/silicon/wgpu/bench_wgpu.py",
+      "deliverable": "Implement Cross-vendor GPU memory bandwidth & TFLOPS micro-benchmark suite at atlas/silicon/wgpu/bench_wgpu.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-158 (bench_wgpu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-159",
+      "epic": "Track 6A \u2014 Universal wgpu Compute Infrastructure (Vulkan / DX12 / Metal)",
+      "tier": "M",
+      "points": 350,
+      "title": "wgpu adapter OOM guard, device-lost handler & graceful CPU fallback",
+      "file": "atlas/silicon/wgpu/oom_guard.py",
+      "deliverable": "Implement wgpu adapter OOM guard, device-lost handler & graceful CPU fallback at atlas/silicon/wgpu/oom_guard.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-159 (oom_guard) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-160",
+      "epic": "Track 6A \u2014 Universal wgpu Compute Infrastructure (Vulkan / DX12 / Metal)",
+      "tier": "M",
+      "points": 360,
+      "title": "Track 6A wgpu Infrastructure Gate QA (live on NVIDIA Vulkan + Intel Vulkan)",
+      "file": "tests/silicon/test_silicon_160_track6a_gate.py",
+      "deliverable": "Implement Track 6A wgpu Infrastructure Gate QA (live on NVIDIA Vulkan + Intel Vulkan) at tests/silicon/test_silicon_160_track6a_gate.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-160 (test_silicon_160_track6a_gate) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-161",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "L",
+      "points": 370,
+      "title": "WGSL `Q8_0` dequantize & fused `Q8_0xF32` GEMV compute shader",
+      "file": "atlas/silicon/wgpu/kernels/q8_0_wgsl.py",
+      "deliverable": "Implement WGSL `Q8_0` dequantize & fused `Q8_0xF32` GEMV compute shader at atlas/silicon/wgpu/kernels/q8_0_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-161 (q8_0_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-162",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "L",
+      "points": 370,
+      "title": "WGSL `Q4_0` & `Q4_1` fused dequant-GEMV compute shaders",
+      "file": "atlas/silicon/wgpu/kernels/q4_0_q4_1_wgsl.py",
+      "deliverable": "Implement WGSL `Q4_0` & `Q4_1` fused dequant-GEMV compute shaders at atlas/silicon/wgpu/kernels/q4_0_q4_1_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-162 (q4_0_q4_1_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-163",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "M",
+      "points": 360,
+      "title": "WGSL `Q5_0` & `Q5_1` fused dequant-GEMV compute shaders",
+      "file": "atlas/silicon/wgpu/kernels/q5_0_q5_1_wgsl.py",
+      "deliverable": "Implement WGSL `Q5_0` & `Q5_1` fused dequant-GEMV compute shaders at atlas/silicon/wgpu/kernels/q5_0_q5_1_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-163 (q5_0_q5_1_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-164",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "L",
+      "points": 385,
+      "title": "WGSL `Q4_K` (256-elem superblock) fused dequant-GEMV compute shader",
+      "file": "atlas/silicon/wgpu/kernels/q4_k_wgsl.py",
+      "deliverable": "Implement WGSL `Q4_K` (256-elem superblock) fused dequant-GEMV compute shader at atlas/silicon/wgpu/kernels/q4_k_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-164 (q4_k_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-165",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "L",
+      "points": 375,
+      "title": "WGSL `Q5_K` (256-elem superblock) fused dequant-GEMV compute shader",
+      "file": "atlas/silicon/wgpu/kernels/q5_k_wgsl.py",
+      "deliverable": "Implement WGSL `Q5_K` (256-elem superblock) fused dequant-GEMV compute shader at atlas/silicon/wgpu/kernels/q5_k_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-165 (q5_k_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-166",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "L",
+      "points": 385,
+      "title": "WGSL `Q6_K` (256-elem superblock) fused dequant-GEMV compute shader",
+      "file": "atlas/silicon/wgpu/kernels/q6_k_wgsl.py",
+      "deliverable": "Implement WGSL `Q6_K` (256-elem superblock) fused dequant-GEMV compute shader at atlas/silicon/wgpu/kernels/q6_k_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-166 (q6_k_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-167",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "L",
+      "points": 375,
+      "title": "WGSL `Q2_K` & `Q3_K` superblock fused dequant-GEMV compute shaders",
+      "file": "atlas/silicon/wgpu/kernels/q2_q3_k_wgsl.py",
+      "deliverable": "Implement WGSL `Q2_K` & `Q3_K` superblock fused dequant-GEMV compute shaders at atlas/silicon/wgpu/kernels/q2_q3_k_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-167 (q2_q3_k_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-168",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "L",
+      "points": 390,
+      "title": "WGSL `IQ4_XS` LUT fused dequant-GEMV compute shader (Gemma-4/Qwen4 cross-GPU!)",
+      "file": "atlas/silicon/wgpu/kernels/iq4_xs_wgsl.py",
+      "deliverable": "Implement WGSL `IQ4_XS` LUT fused dequant-GEMV compute shader (Gemma-4/Qwen4 cross-GPU!) at atlas/silicon/wgpu/kernels/iq4_xs_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-168 (iq4_xs_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-169",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "L",
+      "points": 375,
+      "title": "WGSL `IQ4_NL` non-linear 16-entry LUT fused dequant-GEMV compute shader",
+      "file": "atlas/silicon/wgpu/kernels/iq4_nl_wgsl.py",
+      "deliverable": "Implement WGSL `IQ4_NL` non-linear 16-entry LUT fused dequant-GEMV compute shader at atlas/silicon/wgpu/kernels/iq4_nl_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-169 (iq4_nl_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-170",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "L",
+      "points": 375,
+      "title": "WGSL FP16/FP32 tiled prefill GEMM & decode GEMV compute shaders",
+      "file": "atlas/silicon/wgpu/kernels/gemm_wgsl.py",
+      "deliverable": "Implement WGSL FP16/FP32 tiled prefill GEMM & decode GEMV compute shaders at atlas/silicon/wgpu/kernels/gemm_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-170 (gemm_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-171",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "M",
+      "points": 365,
+      "title": "WGSL fused QKV triple-projection & Gate+Up dual-projection quantized shaders",
+      "file": "atlas/silicon/wgpu/kernels/fused_proj_wgsl.py",
+      "deliverable": "Implement WGSL fused QKV triple-projection & Gate+Up dual-projection quantized shaders at atlas/silicon/wgpu/kernels/fused_proj_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-171 (fused_proj_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-172",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "M",
+      "points": 365,
+      "title": "WGSL LM-Head quantized vocab projection & partial top-K argmax shader",
+      "file": "atlas/silicon/wgpu/kernels/lm_head_wgsl.py",
+      "deliverable": "Implement WGSL LM-Head quantized vocab projection & partial top-K argmax shader at atlas/silicon/wgpu/kernels/lm_head_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-172 (lm_head_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-173",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "M",
+      "points": 360,
+      "title": "Unified wgpu quantized linear dispatcher (`wgpu_quant_linear`)",
+      "file": "atlas/silicon/wgpu/quant_linear.py",
+      "deliverable": "Implement Unified wgpu quantized linear dispatcher (`wgpu_quant_linear`) at atlas/silicon/wgpu/quant_linear.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-173 (quant_linear) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-174",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "M",
+      "points": 365,
+      "title": "Cross-vendor quant accuracy suite (NVIDIA Vulkan vs Intel Vulkan vs CPU oracle)",
+      "file": "tests/silicon/test_silicon_174_wgpu_quants.py",
+      "deliverable": "Implement Cross-vendor quant accuracy suite (NVIDIA Vulkan vs Intel Vulkan vs CPU oracle) at tests/silicon/test_silicon_174_wgpu_quants.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-174 (test_silicon_174_wgpu_quants) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-175",
+      "epic": "Track 6B \u2014 Universal WGSL Quantized GGUF Kernels (AMD, Intel, Apple, NVIDIA)",
+      "tier": "L",
+      "points": 380,
+      "title": "Track 6B WGSL Quantized Kernels Gate QA",
+      "file": "tests/silicon/test_silicon_175_track6b_gate.py",
+      "deliverable": "Implement Track 6B WGSL Quantized Kernels Gate QA at tests/silicon/test_silicon_175_track6b_gate.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-175 (test_silicon_175_track6b_gate) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-176",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "M",
+      "points": 360,
+      "title": "WGSL Fused RMSNorm (+ Gemma `+1` offset) & QK-Norm compute shaders",
+      "file": "atlas/silicon/wgpu/kernels/rmsnorm_wgsl.py",
+      "deliverable": "Implement WGSL Fused RMSNorm (+ Gemma `+1` offset) & QK-Norm compute shaders at atlas/silicon/wgpu/kernels/rmsnorm_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-176 (rmsnorm_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-177",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "M",
+      "points": 355,
+      "title": "WGSL Fused Residual-Add + RMSNorm single-pass compute shader",
+      "file": "atlas/silicon/wgpu/kernels/fused_add_norm_wgsl.py",
+      "deliverable": "Implement WGSL Fused Residual-Add + RMSNorm single-pass compute shader at atlas/silicon/wgpu/kernels/fused_add_norm_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-177 (fused_add_norm_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-178",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "M",
+      "points": 365,
+      "title": "WGSL Rotary Position Embedding (RoPE: NeoX, Normal, YaRN, MRoPE) shader",
+      "file": "atlas/silicon/wgpu/kernels/rope_wgsl.py",
+      "deliverable": "Implement WGSL Rotary Position Embedding (RoPE: NeoX, Normal, YaRN, MRoPE) shader at atlas/silicon/wgpu/kernels/rope_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-178 (rope_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-179",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "M",
+      "points": 355,
+      "title": "WGSL Fused SwiGLU & GeGLU activation compute shaders",
+      "file": "atlas/silicon/wgpu/kernels/swiglu_wgsl.py",
+      "deliverable": "Implement WGSL Fused SwiGLU & GeGLU activation compute shaders at atlas/silicon/wgpu/kernels/swiglu_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-179 (swiglu_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-180",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "M",
+      "points": 355,
+      "title": "WGSL Causal Softmax with logit soft-capping (Gemma-2/3/4) shader",
+      "file": "atlas/silicon/wgpu/kernels/softmax_wgsl.py",
+      "deliverable": "Implement WGSL Causal Softmax with logit soft-capping (Gemma-2/3/4) shader at atlas/silicon/wgpu/kernels/softmax_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-180 (softmax_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-181",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "L",
+      "points": 385,
+      "title": "WGSL FlashAttention-2 Decode shader (GQA / MQA / Sliding Window)",
+      "file": "atlas/silicon/wgpu/kernels/flash_decode_wgsl.py",
+      "deliverable": "Implement WGSL FlashAttention-2 Decode shader (GQA / MQA / Sliding Window) at atlas/silicon/wgpu/kernels/flash_decode_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-181 (flash_decode_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-182",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "L",
+      "points": 385,
+      "title": "WGSL FlashAttention-2 Prefill tiled online-softmax shader",
+      "file": "atlas/silicon/wgpu/kernels/flash_prefill_wgsl.py",
+      "deliverable": "Implement WGSL FlashAttention-2 Prefill tiled online-softmax shader at atlas/silicon/wgpu/kernels/flash_prefill_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-182 (flash_prefill_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-183",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "L",
+      "points": 375,
+      "title": "WGSL Paged KV Cache & Q8_0 Quantized KV Cache scatter/gather shaders",
+      "file": "atlas/silicon/wgpu/paged_kv_wgsl.py",
+      "deliverable": "Implement WGSL Paged KV Cache & Q8_0 Quantized KV Cache scatter/gather shaders at atlas/silicon/wgpu/paged_kv_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-183 (paged_kv_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-184",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "L",
+      "points": 380,
+      "title": "WGSL DeltaNet / Gated-Linear-Attention shader (Qwen3.5/3.6 on AMD/Intel/Mac!)",
+      "file": "atlas/silicon/wgpu/kernels/deltanet_wgsl.py",
+      "deliverable": "Implement WGSL DeltaNet / Gated-Linear-Attention shader (Qwen3.5/3.6 on AMD/Intel/Mac!) at atlas/silicon/wgpu/kernels/deltanet_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-184 (deltanet_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-185",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "L",
+      "points": 375,
+      "title": "WGSL Top-K MoE Router & Hybrid GPU/CPU Expert Dispatcher",
+      "file": "atlas/silicon/wgpu/moe_wgsl.py",
+      "deliverable": "Implement WGSL Top-K MoE Router & Hybrid GPU/CPU Expert Dispatcher at atlas/silicon/wgpu/moe_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-185 (moe_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-186",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "M",
+      "points": 360,
+      "title": "WGSL Top-K / Top-P / Min-P / Temperature GPU Sampler shader",
+      "file": "atlas/silicon/wgpu/kernels/sampler_wgsl.py",
+      "deliverable": "Implement WGSL Top-K / Top-P / Min-P / Temperature GPU Sampler shader at atlas/silicon/wgpu/kernels/sampler_wgsl.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-186 (sampler_wgsl) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-187",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "L",
+      "points": 375,
+      "title": "End-to-end wgpu Transformer Block & Generation Smoke Test (NVIDIA + Intel Vulkan)",
+      "file": "tests/silicon/test_silicon_187_wgpu_e2e.py",
+      "deliverable": "Implement End-to-end wgpu Transformer Block & Generation Smoke Test (NVIDIA + Intel Vulkan) at tests/silicon/test_silicon_187_wgpu_e2e.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-187 (test_silicon_187_wgpu_e2e) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-188",
+      "epic": "Track 6C \u2014 Universal WGSL Transformer, FlashAttention, KV Cache & MoE",
+      "tier": "L",
+      "points": 380,
+      "title": "Track 6C WGSL Transformer & Attention Gate QA",
+      "file": "tests/silicon/test_silicon_188_track6c_gate.py",
+      "deliverable": "Implement Track 6C WGSL Transformer & Attention Gate QA at tests/silicon/test_silicon_188_track6c_gate.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-188 (test_silicon_188_track6c_gate) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-189",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "L",
+      "points": 375,
+      "title": "CUDA-to-HIP (`.cu` -> `.hip`) compatibility header & runtime transpiler",
+      "file": "atlas/silicon/hip_bridge.py",
+      "deliverable": "Implement CUDA-to-HIP (`.cu` -> `.hip`) compatibility header & runtime transpiler at atlas/silicon/hip_bridge.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-189 (hip_bridge) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-190",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "L",
+      "points": 375,
+      "title": "AMD `hiprtc` runtime compiler & `amdhip64` dynamic driver loader",
+      "file": "atlas/silicon/hiprtc_driver.py",
+      "deliverable": "Implement AMD `hiprtc` runtime compiler & `amdhip64` dynamic driver loader at atlas/silicon/hiprtc_driver.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-190 (hiprtc_driver) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-191",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "L",
+      "points": 375,
+      "title": "Apple Metal (`.metal` / MetalPerformanceShaders) runtime compiler bridge",
+      "file": "atlas/silicon/metal_bridge.py",
+      "deliverable": "Implement Apple Metal (`.metal` / MetalPerformanceShaders) runtime compiler bridge at atlas/silicon/metal_bridge.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-191 (metal_bridge) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-192",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "L",
+      "points": 380,
+      "title": "Universal `SiliconBackend` trait & auto-router (`cuda -> hip -> metal -> wgpu -> cpu`)",
+      "file": "atlas/silicon/universal_router.py",
+      "deliverable": "Implement Universal `SiliconBackend` trait & auto-router (`cuda -> hip -> metal -> wgpu -> cpu`) at atlas/silicon/universal_router.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-192 (universal_router) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-193",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "M",
+      "points": 355,
+      "title": "CLI `--backend auto|cuda|wgpu|vulkan|dx12|metal|hip|cpu` & `--gpu-adapter` flags",
+      "file": "atlas/silicon/cli_backends.py",
+      "deliverable": "Implement CLI `--backend auto|cuda|wgpu|vulkan|dx12|metal|hip|cpu` & `--gpu-adapter` flags at atlas/silicon/cli_backends.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-193 (cli_backends) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-194",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "M",
+      "points": 355,
+      "title": "REST `/v1/system/gpus` & `/v1/silicon/backends` multi-vendor discovery endpoint",
+      "file": "atlas/api/silicon_gpu_routes.py",
+      "deliverable": "Implement REST `/v1/system/gpus` & `/v1/silicon/backends` multi-vendor discovery endpoint at atlas/api/silicon_gpu_routes.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-194 (silicon_gpu_routes) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-195",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "M",
+      "points": 360,
+      "title": "Dashboard Cross-GPU Adapter Selector & Telemetry Card (NVIDIA/AMD/Intel/Apple)",
+      "file": "atlas/web/gpu_selector_ui.py",
+      "deliverable": "Implement Dashboard Cross-GPU Adapter Selector & Telemetry Card (NVIDIA/AMD/Intel/Apple) at atlas/web/gpu_selector_ui.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-195 (gpu_selector_ui) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-196",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "L",
+      "points": 380,
+      "title": "Cross-Vendor Parity Suite (CUDA vs Vulkan NVIDIA vs Vulkan Intel vs DX12 vs CPU)",
+      "file": "tests/silicon/test_silicon_196_cross_vendor_parity.py",
+      "deliverable": "Implement Cross-Vendor Parity Suite (CUDA vs Vulkan NVIDIA vs Vulkan Intel vs DX12 vs CPU) at tests/silicon/test_silicon_196_cross_vendor_parity.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-196 (test_silicon_196_cross_vendor_parity) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-197",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "M",
+      "points": 355,
+      "title": "AMD HIP `.cu -> .hip` transpilation & kernel syntax validation test suite",
+      "file": "tests/silicon/test_silicon_197_hip_validation.py",
+      "deliverable": "Implement AMD HIP `.cu -> .hip` transpilation & kernel syntax validation test suite at tests/silicon/test_silicon_197_hip_validation.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-197 (test_silicon_197_hip_validation) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-198",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "M",
+      "points": 355,
+      "title": "Apple Metal `.metal` shader syntax & bridge unit test suite",
+      "file": "tests/silicon/test_silicon_198_metal_validation.py",
+      "deliverable": "Implement Apple Metal `.metal` shader syntax & bridge unit test suite at tests/silicon/test_silicon_198_metal_validation.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-198 (test_silicon_198_metal_validation) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-199",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "M",
+      "points": 345,
+      "title": "Universal Cross-GPU Architecture & Hardware Matrix Docs",
+      "file": "docs/CROSS_GPU_PURE_SILICON.md",
+      "deliverable": "Implement Universal Cross-GPU Architecture & Hardware Matrix Docs at docs/CROSS_GPU_PURE_SILICON.md using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-199 (CROSS_GPU_PURE_SILICON) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-200",
+      "epic": "Track 6D \u2014 AMD ROCm/HIP Bridge, Apple Metal Bridge & Universal Auto-Router",
+      "tier": "L",
+      "points": 420,
+      "title": "WHISPER ATLAS `v2.0` UNIVERSAL PURE SILICON FINAL SIGN-OFF (ALL GPUs, 0% llama.cpp!)",
+      "file": "tests/silicon/test_silicon_200_universal_signoff.py",
+      "deliverable": "Implement WHISPER ATLAS `v2.0` UNIVERSAL PURE SILICON FINAL SIGN-OFF (ALL GPUs, 0% llama.cpp!) at tests/silicon/test_silicon_200_universal_signoff.py using our Universal Cross-GPU WGSL bridge (`atlas.silicon.wgpu_driver.get_wgpu_driver()`, verified live on NVIDIA Vulkan & Intel Vulkan) and/or HIP/Metal bridges with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest test passes on live Vulkan/DX12/CPU hardware for SILICON-200 (test_silicon_200_universal_signoff) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    }
+  ]
+}

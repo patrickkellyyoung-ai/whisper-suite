@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whisper IDE v1.0 — Visual Studio & Code Workbench</title>
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --panel: #131826;
+      --panel2: #1a2134;
+      --border: #26304b;
+      --text: #e6edf3;
+      --muted: #8c98b5;
+      --accent: #8b5cf6;
+      --cyan: #38bdf8;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 52px 1fr;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      background: linear-gradient(90deg, #a855f7, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #1d2742;
+      color: #93c5fd;
+      -webkit-text-fill-color: #93c5fd;
+      border: 1px solid #2f3e66;
+    }
+    .tabs, .actions { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
+    button {
+      background: var(--panel2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.12s;
+      white-space: nowrap;
+    }
+    button:hover { border-color: var(--cyan); background: #222c46; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: #7c3aed; }
+    button.run { background: #15803d; border-color: #16a34a; color: #fff; }
+    button.run:hover { background: #16a34a; }
+    button.native { background: #0369a1; border-color: #0284c7; color: #fff; }
+    button.native:hover { background: #0284c7; }
+    button.active-tab { background: #26204a; border-color: var(--accent); color: #ddd6fe; }
+
+    .workspace { display: flex; height: 100%; min-height: 0; position: relative; }
+    .view { display: none; flex: 1; height: 100%; min-height: 0; min-width: 0; }
+    .view.active { display: grid; }
+
+    /* CODE VIEW */
+    #code-view { grid-template-columns: 245px 1fr; }
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .sec-hdr {
+      padding: 9px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .file-list { overflow-y: auto; padding: 8px; flex: 1; }
+    .file-item {
+      padding: 6px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .file-item:hover { background: var(--panel2); }
+    .file-item.selected { background: #251f47; color: #e9d5ff; border: 1px solid #4c1d95; }
+
+    .editor-col { display: grid; grid-template-rows: 34px 1fr 205px; min-height: 0; }
+    .file-bar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    textarea#editor {
+      width: 100%;
+      height: 100%;
+      background: #0d101b;
+      color: #f1f5f9;
+      border: 0;
+      outline: none;
+      padding: 16px;
+      resize: none;
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      tab-size: 4;
+    }
+    .console-wrap {
+      background: #090b12;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    #output {
+      flex: 1;
+      margin: 0;
+      padding: 12px 16px;
+      overflow-y: auto;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      color: #d1fae5;
+    }
+
+    /* VISUAL DESIGNER VIEW */
+    #designer-view {
+      grid-template-columns: 235px 1fr 280px;
+      grid-template-rows: 1fr 205px;
+    }
+    .toolbox, .props { background: var(--panel); overflow-y: auto; padding: 12px; }
+    .toolbox { border-right: 1px solid var(--border); }
+    .props { border-left: 1px solid var(--border); }
+    .tool-btn {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 8px;
+      padding: 10px 12px;
+      background: var(--panel2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: grab;
+    }
+    .canvas-area {
+      background: radial-gradient(#1e2640 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .form-frame {
+      width: 100%;
+      max-width: 640px;
+      background: #131826;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .form-frame.drag-over { border: 2px dashed var(--cyan); }
+    .form-titlebar {
+      background: #1b2236;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .form-body { padding: 16px; min-height: 260px; display: flex; flex-direction: column; gap: 10px; }
+    .widget-box {
+      border: 1px solid #2b3654;
+      border-radius: 10px;
+      padding: 12px;
+      background: #182034;
+      cursor: grab;
+      position: relative;
+    }
+    .widget-box.selected { border: 2px solid var(--cyan); background: #1c2640; }
+    .widget-ctrl { position: absolute; top: 6px; right: 8px; display: flex; gap: 4px; }
+    .widget-ctrl button { padding: 2px 6px; font-size: 11px; }
+    .prop-field { margin-bottom: 12px; }
+    .prop-field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    .prop-field input, .prop-field select, .ai-drawer textarea, .ai-drawer select {
+      width: 100%;
+      background: #0d101b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+    .codegen-bar {
+      grid-column: 1 / 4;
+      background: #090b12;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    #generated-code {
+      flex: 1;
+      margin: 0;
+      padding: 12px 16px;
+      overflow-y: auto;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12.5px;
+      color: #93c5fd;
+      white-space: pre;
+    }
+
+    /* ASK ATLAS DRAWER */
+    .ai-drawer {
+      display: none;
+      width: 340px;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      flex-direction: column;
+      min-height: 0;
+    }
+    .ai-drawer.open { display: flex; }
+    .ai-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+    #ai-reply {
+      flex: 1;
+      background: #090b12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      overflow-y: auto;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>WHISPER IDE</span>
+      <span class="pill">v1.0.0</span>
+    </div>
+    <div class="tabs">
+      <button id="tab-code" class="active-tab">💻 Code</button>
+      <button id="tab-designer">🎨 Designer</button>
+      <button id="btn-new">📄 New</button>
+      <button id="btn-open">📂 Open</button>
+      <button id="btn-save">💾 Save</button>
+      <input type="file" id="file-opener" accept=".wh,.txt" style="display:none" />
+    </div>
+    <div class="actions">
+      <button id="btn-run" class="run">▶ Run</button>
+      <button id="btn-native" class="native">🔨 Build .exe</button>
+      <button id="btn-fmt">✨ Format</button>
+      <button id="btn-doctor">🩺 Doctor</button>
+      <button id="btn-ai" class="primary">🤖 Ask ATLAS</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- CODE EDITOR VIEW -->
+    <section id="code-view" class="view active">
+      <aside class="sidebar">
+        <div class="sec-hdr"><span>Examples & Files</span><span id="ex-count">0</span></div>
+        <div class="file-list" id="file-list"></div>
+      </aside>
+      <div class="editor-col">
+        <div class="file-bar">
+          <span id="active-filename">scratch.wh</span>
+          <span id="status-pill">Ready</span>
+        </div>
+        <textarea id="editor" spellcheck="false"></textarea>
+        <div class="console-wrap">
+          <div class="sec-hdr">
+            <span>Output Console</span>
+            <button id="btn-clear" style="padding:2px 8px;font-size:11px;">Clear</button>
+          </div>
+          <pre id="output">Welcome to Whisper IDE v1.0! Use 📄 New / 📂 Open / 💾 Save, drag widgets in 🎨 Designer, or ask 🤖 ATLAS to write Whisper code for you.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL STUDIO-STYLE DRAG-AND-DROP UI DESIGNER -->
+    <section id="designer-view" class="view">
+      <aside class="toolbox">
+        <div class="sec-hdr" style="margin:-12px -12px 12px;">Toolbox (Drag or Click)</div>
+        <button class="tool-btn" draggable="true" data-kind="title">🏷️ Header Title</button>
+        <button class="tool-btn" draggable="true" data-kind="metric">📊 Metric KPI Card</button>
+        <button class="tool-btn" draggable="true" data-kind="input">⌨️ Text Input</button>
+        <button class="tool-btn" draggable="true" data-kind="button">🔘 Action Button</button>
+        <button class="tool-btn" draggable="true" data-kind="table">📋 Data Table</button>
+        <button class="tool-btn" draggable="true" data-kind="chat">🤖 ATLAS AI Chat</button>
+      </aside>
+
+      <div class="canvas-area">
+        <div class="form-frame" id="form-frame">
+          <div class="form-titlebar">
+            <span id="form-win-title">My Whisper App</span>
+            <button id="btn-preview-pop" style="padding:2px 8px;font-size:11px;">🪟 Live Preview</button>
+          </div>
+          <div class="form-body" id="canvas-body"></div>
+        </div>
+      </div>
+
+      <aside class="props">
+        <div class="sec-hdr" style="margin:-12px -12px 12px;">Properties Inspector</div>
+        <div class="prop-field">
+          <label>Window Title</label>
+          <input id="prop-win-title" value="My Whisper App" />
+        </div>
+        <div id="widget-props"></div>
+      </aside>
+
+      <div class="codegen-bar">
+        <div class="sec-hdr">
+          <span>Live Generated Whisper (.wh) Code</span>
+          <button id="btn-send-code" class="primary" style="padding:3px 12px;font-size:12px;">⚡ Send to Editor & Run</button>
+        </div>
+        <pre id="generated-code"></pre>
+      </div>
+    </section>
+
+    <!-- ASK ATLAS AI DRAWER -->
+    <aside class="ai-drawer" id="ai-drawer">
+      <div class="sec-hdr">
+        <span>🤖 Ask Whisper ATLAS</span>
+        <button id="btn-ai-close" style="padding:2px 7px;font-size:11px;">✕</button>
+      </div>
+      <div class="ai-body">
+        <select id="ai-model"></select>
+        <textarea id="ai-prompt" rows="3" placeholder="Ask ATLAS in plain English: e.g. 'Write a Whisper script that reads a CSV and prints totals' or 'Explain this file'"></textarea>
+        <div style="display:flex;gap:6px;">
+          <button id="btn-ai-send" class="primary" style="flex:1;">Send to ATLAS</button>
+          <button id="btn-ai-insert" title="Insert code block into editor">↙ Insert</button>
+        </div>
+        <pre id="ai-reply">ATLAS AI Assistant ready. Pick any local zero-copy model above and ask away!</pre>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const editor = document.getElementById("editor");
+    const output = document.getElementById("output");
+    const statusPill = document.getElementById("status-pill");
+    const activeFilename = document.getElementById("active-filename");
+
+    function logOut(text, isErr = false) {
+      output.style.color = isErr ? "#fca5a5" : "#d1fae5";
+      output.textContent = text;
+    }
+
+    // Tabs
+    document.getElementById("tab-code").onclick = () => {
+      document.getElementById("code-view").classList.add("active");
+      document.getElementById("designer-view").classList.remove("active");
+      document.getElementById("tab-code").classList.add("active-tab");
+      document.getElementById("tab-designer").classList.remove("active-tab");
+    };
+    document.getElementById("tab-designer").onclick = () => {
+      document.getElementById("designer-view").classList.add("active");
+      document.getElementById("code-view").classList.remove("active");
+      document.getElementById("tab-designer").classList.add("active-tab");
+      document.getElementById("tab-code").classList.remove("active-tab");
+      renderDesigner();
+    };
+
+    // New / Open / Save
+    document.getElementById("btn-new").onclick = () => {
+      activeFilename.textContent = "untitled.wh";
+      editor.value = "# New Whisper (.wh) script\nfun main():\n    print(\"Hello from Whisper Lang v1.0!\")\n    return 0\n";
+      document.getElementById("tab-code").click();
+      statusPill.textContent = "New file";
+    };
+    document.getElementById("btn-open").onclick = () => document.getElementById("file-opener").click();
+    document.getElementById("file-opener").onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      editor.value = await f.text();
+      activeFilename.textContent = f.name;
+      document.getElementById("tab-code").click();
+      statusPill.textContent = `Opened ${f.name}`;
+      e.target.value = "";
+    };
+    document.getElementById("btn-save").onclick = async () => {
+      let name = activeFilename.textContent || "untitled.wh";
+      if (name === "untitled.wh" || name === "scratch.wh" || name === "visual_app.wh") {
+        const entered = prompt("Save Whisper file as (saved into examples/):", name);
+        if (!entered) return;
+        name = entered.trim();
+      }
+      const res = await fetch("/api/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, source: editor.value }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        activeFilename.textContent = data.name;
+        statusPill.textContent = `Saved ${data.name}`;
+        logOut(`Saved -> ${data.path}`);
+        await loadExamples(data.name);
+      } else {
+        logOut("SAVE ERROR: " + (data.error?.message || "failed"), true);
+      }
+    };
+
+    // Tab key & Ctrl+S
+    editor.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const s = editor.selectionStart, end = editor.selectionEnd;
+        editor.value = editor.value.substring(0, s) + "    " + editor.value.substring(end);
+        editor.selectionStart = editor.selectionEnd = s + 4;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        document.getElementById("btn-save").click();
+      }
+    });
+
+    async function loadExamples(selectName = null) {
+      const res = await fetch("/api/examples");
+      const data = await res.json();
+      const list = document.getElementById("file-list");
+      const exs = data.examples || [];
+      document.getElementById("ex-count").textContent = exs.length;
+      list.innerHTML = "";
+      exs.forEach((ex, idx) => {
+        const div = document.createElement("div");
+        div.className = "file-item";
+        div.textContent = ex.name;
+        div.onclick = () => {
+          document.querySelectorAll(".file-item").forEach(n => n.classList.remove("selected"));
+          div.classList.add("selected");
+          activeFilename.textContent = ex.name;
+          editor.value = ex.source;
+        };
+        list.appendChild(div);
+        if ((selectName && ex.name === selectName) || (!selectName && (ex.name === "whisper_command_center.wh" || (idx === 0 && !editor.value)))) {
+          div.click();
+        }
+      });
+    }
+
+    document.getElementById("btn-run").onclick = async () => {
+      statusPill.textContent = "Running...";
+      const t0 = performance.now();
+      const res = await fetch("/api/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source: editor.value }),
+      });
+      const data = await res.json();
+      const ms = (performance.now() - t0).toFixed(1);
+      if (data.ok) {
+        statusPill.textContent = `OK (${ms} ms)`;
+        logOut((data.output || []).join("\n") || "(finished with no stdout)");
+      } else {
+        statusPill.textContent = "Error";
+        logOut("ERROR: " + (data.error || "Unknown error"), true);
+      }
+    };
+
+    document.getElementById("btn-native").onclick = async () => {
+      statusPill.textContent = "Compiling native .exe via rustc...";
+      const t0 = performance.now();
+      const res = await fetch("/api/build-native", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source: editor.value }),
+      });
+      const data = await res.json();
+      const ms = (performance.now() - t0).toFixed(0);
+      if (data.ok) {
+        statusPill.textContent = `Native .exe OK (${data.size_kb} KB in ${ms} ms)`;
+        logOut(`[Native .exe · ${data.size_kb} KB · compiled & executed in ${ms} ms]\n` + (data.output || []).join("\n"));
+      } else {
+        statusPill.textContent = "Native Build Error";
+        logOut("NATIVE BUILD ERROR:\n" + (data.error || "failed"), true);
+      }
+    };
+
+    document.getElementById("btn-fmt").onclick = async () => {
+      const res = await fetch("/api/format", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source: editor.value }),
+      });
+      const data = await res.json();
+      if (data.ok) { editor.value = data.formatted; statusPill.textContent = "Formatted"; }
+    };
+
+    document.getElementById("btn-doctor").onclick = async () => {
+      const res = await fetch("/api/doctor");
+      const d = await res.json();
+      logOut(
+        `Whisper Lang : ${d.whisper}\n` +
+        `Python Bridge: ${d.python}\n` +
+        `Native Build : ${d.rustc}\n` +
+        `Whisper ATLAS: ${d.atlas_online ? "ONLINE (http://127.0.0.1:11435)" : "offline"}`
+      );
+      statusPill.textContent = "Doctor OK";
+    };
+
+    document.getElementById("btn-clear").onclick = () => logOut("");
+
+    // Ask ATLAS Drawer
+    const aiDrawer = document.getElementById("ai-drawer");
+    document.getElementById("btn-ai").onclick = async () => {
+      aiDrawer.classList.toggle("open");
+      if (aiDrawer.classList.contains("open") && document.getElementById("ai-model").options.length === 0) {
+        const res = await fetch("/api/atlas/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        const data = await res.json();
+        const sel = document.getElementById("ai-model");
+        sel.innerHTML = "";
+        (data.models || []).forEach(m => {
+          const opt = document.createElement("option");
+          opt.value = m.alias;
+          opt.textContent = `${m.alias} (${(m.size_bytes/1e9).toFixed(1)} GB)`;
+          if (m.alias === "qwen3.5-9b-ud-q4-k-xl") opt.selected = true;
+          sel.appendChild(opt);
+        });
+        if (sel.options.length === 0) {
+          const opt = document.createElement("option");
+          opt.value = "qwen3.5-9b-ud-q4-k-xl";
+          opt.textContent = "qwen3.5-9b-ud-q4-k-xl";
+          sel.appendChild(opt);
+        }
+      }
+    };
+    document.getElementById("btn-ai-close").onclick = () => aiDrawer.classList.remove("open");
+
+    let lastAiReply = "";
+    document.getElementById("btn-ai-send").onclick = async () => {
+      const promptTxt = document.getElementById("ai-prompt").value.trim();
+      if (!promptTxt) return;
+      const model = document.getElementById("ai-model").value;
+      document.getElementById("ai-reply").textContent = `Asking ${model} via Whisper ATLAS...`;
+      const res = await fetch("/api/atlas/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: promptTxt, model, code: editor.value }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        lastAiReply = data.reply;
+        document.getElementById("ai-reply").textContent = data.reply;
+      } else {
+        document.getElementById("ai-reply").textContent = "ERROR: " + (data.error || "ATLAS unavailable");
+      }
+    };
+    document.getElementById("btn-ai-insert").onclick = () => {
+      if (!lastAiReply) return;
+      const match = lastAiReply.match(/```(?:whisper|python|wh)?\n([\s\S]*?)```/);
+      editor.value = match ? match[1] : lastAiReply;
+      document.getElementById("tab-code").click();
+      statusPill.textContent = "Inserted from ATLAS";
+    };
+
+    // Visual Designer with true HTML5 Drag-and-Drop
+    let widgets = [
+      { id: 1, kind: "title", label: "Whisper Control Panel", value: "Built visually in Whisper IDE v1.0", color: "#38bdf8" },
+      { id: 2, kind: "metric", label: "Disk Saved vs Ollama", value: "121.16 GB", color: "#22c55e" },
+      { id: 3, kind: "button", label: "Run Live Telemetry", value: "on_run_clicked", color: "#8b5cf6" },
+    ];
+    let selectedId = 1, nextId = 4, dragKind = null, dragWidgetIdx = null;
+
+    function addWidget(kind) {
+      const defaults = {
+        title:  { label: "New Section Heading", value: "Subtitle text", color: "#38bdf8" },
+        metric: { label: "Active Models", value: "8", color: "#22c55e" },
+        input:  { label: "User Prompt", value: "Type a message...", color: "#94a3b8" },
+        button: { label: "Click Me", value: "handle_click", color: "#8b5cf6" },
+        table:  { label: "Model Inventory", value: "models_rows", color: "#38bdf8" },
+        chat:   { label: "Whisper ATLAS Chat", value: "qwen3.5-9b-ud-q4-k-xl", color: "#a855f7" },
+      }[kind];
+      if (!defaults) return;
+      const w = { id: nextId++, kind, ...defaults };
+      widgets.push(w);
+      selectedId = w.id;
+      renderDesigner();
+    }
+
+    document.querySelectorAll(".tool-btn").forEach(btn => {
+      btn.onclick = () => addWidget(btn.dataset.kind);
+      btn.ondragstart = () => { dragKind = btn.dataset.kind; dragWidgetIdx = null; };
+    });
+
+    const formFrame = document.getElementById("form-frame");
+    formFrame.ondragover = (e) => { e.preventDefault(); formFrame.classList.add("drag-over"); };
+    formFrame.ondragleave = () => formFrame.classList.remove("drag-over");
+    formFrame.ondrop = (e) => {
+      e.preventDefault();
+      formFrame.classList.remove("drag-over");
+      if (dragKind) { addWidget(dragKind); dragKind = null; }
+    };
+
+    document.getElementById("prop-win-title").oninput = (e) => {
+      document.getElementById("form-win-title").textContent = e.target.value;
+      renderCode();
+    };
+
+    document.getElementById("btn-preview-pop").onclick = () => {
+      const winTitle = document.getElementById("prop-win-title").value || "My Whisper App";
+      const html = `<!doctype html><html><head><meta charset='utf-8'><title>${winTitle}</title>
+        <style>body{margin:0;background:#0b0e17;color:#e6edf3;font-family:Segoe UI,sans-serif;padding:24px}
+        .card{background:#131826;border:1px solid #26304b;border-radius:12px;padding:14px;margin-bottom:12px}</style></head><body>` +
+        widgets.map(w => {
+          if (w.kind === "title") return `<div class="card"><h2 style="margin:0;color:${w.color}">${w.label}</h2><div style="color:#94a3b8">${w.value}</div></div>`;
+          if (w.kind === "metric") return `<div class="card"><div style="font-size:12px;color:#94a3b8">${w.label}</div><div style="font-size:30px;font-weight:700;color:${w.color}">${w.value}</div></div>`;
+          if (w.kind === "input") return `<div class="card"><label style="display:block;margin-bottom:6px">${w.label}</label><input placeholder="${w.value}" style="width:100%;padding:8px;background:#0d101b;color:#fff;border:1px solid #334155;border-radius:6px"/></div>`;
+          if (w.kind === "button") return `<button onclick="alert('Triggered ${w.value}()!')" style="background:${w.color};color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:600;cursor:pointer;margin-bottom:12px">${w.label}</button>`;
+          return `<div class="card"><b style="color:${w.color}">${w.label}</b><div style="color:#94a3b8;font-size:12px">${w.value}</div></div>`;
+        }).join("") + `</body></html>`;
+      const w = window.open("", "_blank", "width=560,height=640");
+      if (w) { w.document.write(html); w.document.close(); }
+    };
+
+    function renderDesigner() {
+      const body = document.getElementById("canvas-body");
+      body.innerHTML = "";
+      widgets.forEach((w, idx) => {
+        const box = document.createElement("div");
+        box.className = "widget-box" + (w.id === selectedId ? " selected" : "");
+        box.draggable = true;
+        box.ondragstart = () => { dragWidgetIdx = idx; dragKind = null; };
+        box.ondragover = (e) => e.preventDefault();
+        box.ondrop = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (dragWidgetIdx !== null && dragWidgetIdx !== idx) {
+            const [moved] = widgets.splice(dragWidgetIdx, 1);
+            widgets.splice(idx, 0, moved);
+            dragWidgetIdx = null;
+            renderDesigner();
+          } else if (dragKind) {
+            addWidget(dragKind);
+            dragKind = null;
+          }
+        };
+        box.onclick = () => { selectedId = w.id; renderDesigner(); };
+
+        let preview = "";
+        if (w.kind === "title") preview = `<div style="font-size:18px;font-weight:700;color:${w.color}">${w.label}</div><div style="font-size:12px;color:#94a3b8">${w.value}</div>`;
+        if (w.kind === "metric") preview = `<div style="font-size:11px;color:#94a3b8">${w.label}</div><div style="font-size:26px;font-weight:700;color:${w.color}">${w.value}</div>`;
+        if (w.kind === "input") preview = `<div style="font-size:12px;margin-bottom:4px">${w.label}</div><div style="background:#0d101b;border:1px solid #334155;border-radius:6px;padding:7px;color:#64748b;font-size:12px">${w.value}</div>`;
+        if (w.kind === "button") preview = `<span style="display:inline-block;background:${w.color};color:#fff;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600">${w.label}</span> <span style="font-size:11px;color:#64748b">→ ${w.value}()</span>`;
+        if (w.kind === "table") preview = `<div style="font-size:12px;font-weight:600;color:${w.color};margin-bottom:4px">📋 ${w.label}</div><div style="font-size:11px;color:#94a3b8">Bound to: ${w.value}</div>`;
+        if (w.kind === "chat") preview = `<div style="font-size:12px;font-weight:600;color:${w.color}">🤖 ${w.label}</div><div style="font-size:11px;color:#94a3b8">Model: ${w.value}</div>`;
+
+        box.innerHTML = `<div class="widget-ctrl"><button data-act="up">↑</button><button data-act="dn">↓</button><button data-act="del" style="color:#fca5a5;">✕</button></div>${preview}`;
+        box.querySelector('[data-act="up"]').onclick = (e) => { e.stopPropagation(); if (idx > 0) { [widgets[idx-1], widgets[idx]] = [widgets[idx], widgets[idx-1]]; renderDesigner(); } };
+        box.querySelector('[data-act="dn"]').onclick = (e) => { e.stopPropagation(); if (idx < widgets.length - 1) { [widgets[idx+1], widgets[idx]] = [widgets[idx], widgets[idx+1]]; renderDesigner(); } };
+        box.querySelector('[data-act="del"]').onclick = (e) => { e.stopPropagation(); widgets = widgets.filter(x => x.id !== w.id); if (selectedId === w.id) selectedId = widgets[0]?.id || null; renderDesigner(); };
+        body.appendChild(box);
+      });
+      renderProps();
+      renderCode();
+    }
+
+    function renderProps() {
+      const host = document.getElementById("widget-props");
+      const w = widgets.find(x => x.id === selectedId);
+      if (!w) { host.innerHTML = "<div style='color:#64748b;font-size:12px'>Select a widget on the canvas.</div>"; return; }
+      host.innerHTML = `
+        <div class="prop-field"><label>Widget Type</label><input value="${w.kind}" disabled /></div>
+        <div class="prop-field"><label>Label / Heading</label><input id="p-label" value="${w.label}" /></div>
+        <div class="prop-field"><label>Value / Action / Model</label><input id="p-val" value="${w.value}" /></div>
+        <div class="prop-field"><label>Accent Color</label><input id="p-col" type="color" value="${w.color}" style="height:36px;padding:2px;" /></div>
+      `;
+      document.getElementById("p-label").oninput = (e) => { w.label = e.target.value; renderDesigner(); };
+      document.getElementById("p-val").oninput = (e) => { w.value = e.target.value; renderDesigner(); };
+      document.getElementById("p-col").oninput = (e) => { w.color = e.target.value; renderDesigner(); };
+    }
+
+    function renderCode() {
+      const winTitle = document.getElementById("prop-win-title").value || "My Whisper App";
+      const lines = [`# Generated by Whisper IDE v1.0 Visual Designer`, `import json`, ``, `fun main():`, `    print("=== ${winTitle} ===")`];
+      widgets.forEach(w => {
+        if (w.kind === "title") lines.push(`    print("[Title] ${w.label} — ${w.value}")`);
+        if (w.kind === "metric") lines.push(`    print("[KPI]   ${w.label}: ${w.value}")`);
+        if (w.kind === "input") lines.push(`    let user_input = "${w.value}"`);
+        if (w.kind === "button") lines.push(`    print("[Btn]   ${w.label} -> ${w.value}()")`);
+        if (w.kind === "table") lines.push(`    print("[Table] ${w.label} (source: ${w.value})")`);
+        if (w.kind === "chat") lines.push(`    print("[ATLAS] Chat ready on model: ${w.value}")`);
+      });
+      lines.push(`    return 0`);
+      document.getElementById("generated-code").textContent = lines.join("\n") + "\n";
+    }
+
+    document.getElementById("btn-send-code").onclick = () => {
+      editor.value = document.getElementById("generated-code").textContent;
+      activeFilename.textContent = "visual_app.wh";
+      document.getElementById("tab-code").click();
+      document.getElementById("btn-run").click();
+    };
+
+    loadExamples();
+  </script>
+</body>
+</html>

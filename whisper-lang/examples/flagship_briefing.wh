@@ -1,0 +1,49 @@
+// Flagship App 6: Automated Morning AI Briefing Daemon
+// Collects weather, calendar, and top news feeds, summarizes them, and dispatches a briefing.
+
+module flagship_briefing
+
+struct FeedItem {
+    source: string,
+    title: string,
+    priority: int
+}
+
+struct BriefingConfig {
+    recipient: string,
+    schedule_cron: string,
+    max_items: int
+}
+
+fn collect_feeds() -> list<FeedItem> {
+    let items = [
+        FeedItem { source: "weather", title: "Sunny 72F, light wind", priority: 1 },
+        FeedItem { source: "calendar", title: "09:30 Architecture Review", priority: 3 },
+        FeedItem { source: "news", title: "Whisper v1.0.0 released", priority: 2 }
+    ]
+    return items
+}
+
+fn format_briefing(cfg: BriefingConfig, items: list<FeedItem>) -> string {
+    let header = "Morning Briefing for " + cfg.recipient + " (" + cfg.schedule_cron + ")\n"
+    let body = ""
+    let count = 0
+    for item in items {
+        if count < cfg.max_items {
+            body = body + "- [" + item.source + "] " + item.title + "\n"
+            count = count + 1
+        }
+    }
+    return header + body
+}
+
+fn main() {
+    let cfg = BriefingConfig {
+        recipient: "kelly@whisper.local",
+        schedule_cron: "0 7 * * *",
+        max_items: 5
+    }
+    let items = collect_feeds()
+    let report = format_briefing(cfg, items)
+    print(report)
+}

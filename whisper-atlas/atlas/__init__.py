@@ -1,3 +1,3 @@
-"""Whisper ATLAS — Universal Local AI Inference Engine (Hybrid Rust Core + Python Control Plane)."""
+"""Whisper ATLAS v2.0 — Pure Silicon Universal Local AI Inference Engine (NVRTC CUDA + wgpu Vulkan/DX12/Metal + HIP/Metal + Rust Core)."""
 
-__version__ = "0.1.0-alpha"
+__version__ = "2.0.0"

@@ -1,0 +1,36 @@
+// Flagship App 10: WebAssembly Interactive Calculator
+// Compiles to WASM and evaluates arithmetic expressions with history tracking.
+
+module flagship_wasm_calc
+
+struct CalcOp {
+    op: string,
+    lhs: float,
+    rhs: float,
+    result: float
+}
+
+fn eval_op(op: string, lhs: float, rhs: float) -> float {
+    if op == "+" {
+        return lhs + rhs
+    }
+    if op == "-" {
+        return lhs - rhs
+    }
+    if op == "*" {
+        return lhs * rhs
+    }
+    if op == "/" {
+        if rhs == 0.0 {
+            return 0.0
+        }
+        return lhs / rhs
+    }
+    return 0.0
+}
+
+fn main() {
+    let r1 = eval_op("+", 12.5, 7.5)
+    let r2 = eval_op("*", r1, 2.0)
+    print("WASM Calc Result: " + str(r2))
+}

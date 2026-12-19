@@ -1,0 +1,1508 @@
+{
+  "project": "Whisper ATLAS v2.0 \u2014 Pure Silicon (100% Native NVRTC CUDA GGUF Engine, Zero llama.cpp)",
+  "ticket_count": 150,
+  "total_points": 53885,
+  "id_range": "SILICON-001..SILICON-150",
+  "tickets": [
+    {
+      "id": "SILICON-001",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 345,
+      "title": "NVRTC PTX disk cache with arch/version invalidation & stats",
+      "file": "atlas/silicon/ptx_cache.py",
+      "deliverable": "Implement NVRTC PTX disk cache with arch/version invalidation & stats at atlas/silicon/ptx_cache.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-001 (ptx_cache) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-002",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 350,
+      "title": "Multi-GPU CUDA stream pool & async event sync manager",
+      "file": "atlas/silicon/streams.py",
+      "deliverable": "Implement Multi-GPU CUDA stream pool & async event sync manager at atlas/silicon/streams.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-002 (streams) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-003",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 350,
+      "title": "Pinned host-memory staging pool for async H2D/D2H DMA transfers",
+      "file": "atlas/silicon/pinned_dma.py",
+      "deliverable": "Implement Pinned host-memory staging pool for async H2D/D2H DMA transfers at atlas/silicon/pinned_dma.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-003 (pinned_dma) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-004",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 345,
+      "title": "GPU device capability & warp/SM occupancy auto-tuner",
+      "file": "atlas/silicon/occupancy.py",
+      "deliverable": "Implement GPU device capability & warp/SM occupancy auto-tuner at atlas/silicon/occupancy.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-004 (occupancy) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-005",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 360,
+      "title": "CUDA Graph capture & replay wrapper for low-latency decode steps",
+      "file": "atlas/silicon/cuda_graphs.py",
+      "deliverable": "Implement CUDA Graph capture & replay wrapper for low-latency decode steps at atlas/silicon/cuda_graphs.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-005 (cuda_graphs) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-006",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 355,
+      "title": "Zero-copy VRAM slab allocator & fragmentation monitor",
+      "file": "atlas/silicon/vram_arena.py",
+      "deliverable": "Implement Zero-copy VRAM slab allocator & fragmentation monitor at atlas/silicon/vram_arena.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-006 (vram_arena) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-007",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 355,
+      "title": "Multi-GPU peer-to-peer / staged activation transfer (`cuda:0 <-> cuda:1`)",
+      "file": "atlas/silicon/gpu_p2p.py",
+      "deliverable": "Implement Multi-GPU peer-to-peer / staged activation transfer (`cuda:0 <-> cuda:1`) at atlas/silicon/gpu_p2p.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-007 (gpu_p2p) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-008",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 345,
+      "title": "CUDA kernel micro-benchmark harness (GB/s bandwidth & TFLOPS)",
+      "file": "atlas/silicon/bench_harness.py",
+      "deliverable": "Implement CUDA kernel micro-benchmark harness (GB/s bandwidth & TFLOPS) at atlas/silicon/bench_harness.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-008 (bench_harness) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-009",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 345,
+      "title": "FP16 / BF16 / FP32 device conversion CUDA `.cu` kernels",
+      "file": "atlas/silicon/kernels/cast_cu.py",
+      "deliverable": "Implement FP16 / BF16 / FP32 device conversion CUDA `.cu` kernels at atlas/silicon/kernels/cast_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-009 (cast_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-010",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 345,
+      "title": "Warp-level shuffle reduction & block-wide sum/max `.cuh` snippets",
+      "file": "atlas/silicon/kernels/warp_ops.py",
+      "deliverable": "Implement Warp-level shuffle reduction & block-wide sum/max `.cuh` snippets at atlas/silicon/kernels/warp_ops.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-010 (warp_ops) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-011",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 340,
+      "title": "Elementwise fused add-residual & scale CUDA `.cu` kernels",
+      "file": "atlas/silicon/kernels/residual_cu.py",
+      "deliverable": "Implement Elementwise fused add-residual & scale CUDA `.cu` kernels at atlas/silicon/kernels/residual_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-011 (residual_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-012",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 345,
+      "title": "Fused copy-transpose & contiguous layout CUDA `.cu` kernels",
+      "file": "atlas/silicon/kernels/layout_cu.py",
+      "deliverable": "Implement Fused copy-transpose & contiguous layout CUDA `.cu` kernels at atlas/silicon/kernels/layout_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-012 (layout_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-013",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 350,
+      "title": "In-place embedding table lookup CUDA `.cu` kernel (FP16/BF16/Q8_0)",
+      "file": "atlas/silicon/kernels/embed_cu.py",
+      "deliverable": "Implement In-place embedding table lookup CUDA `.cu` kernel (FP16/BF16/Q8_0) at atlas/silicon/kernels/embed_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-013 (embed_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-014",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 355,
+      "title": "CPU-resident large embedding streaming fetcher (Qwen4/Gemma-4 RAM table)",
+      "file": "atlas/silicon/cpu_embed_stream.py",
+      "deliverable": "Implement CPU-resident large embedding streaming fetcher (Qwen4/Gemma-4 RAM table) at atlas/silicon/cpu_embed_stream.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-014 (cpu_embed_stream) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-015",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 340,
+      "title": "Kernel compilation error formatter with `.cu` line-number context",
+      "file": "atlas/silicon/nvrtc_diag.py",
+      "deliverable": "Implement Kernel compilation error formatter with `.cu` line-number context at atlas/silicon/nvrtc_diag.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-015 (nvrtc_diag) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-016",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 345,
+      "title": "Deterministic GPU seed & Philox RNG CUDA `.cu` kernel for sampling",
+      "file": "atlas/silicon/kernels/rng_cu.py",
+      "deliverable": "Implement Deterministic GPU seed & Philox RNG CUDA `.cu` kernel for sampling at atlas/silicon/kernels/rng_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-016 (rng_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-017",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 350,
+      "title": "Multi-GPU VRAM headroom & safe-fit layer planner v2",
+      "file": "atlas/silicon/fit_planner.py",
+      "deliverable": "Implement Multi-GPU VRAM headroom & safe-fit layer planner v2 at atlas/silicon/fit_planner.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-017 (fit_planner) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-018",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 345,
+      "title": "CPU fallback dispatcher when running on 0-GPU laptops",
+      "file": "atlas/silicon/cpu_fallback.py",
+      "deliverable": "Implement CPU fallback dispatcher when running on 0-GPU laptops at atlas/silicon/cpu_fallback.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-018 (cpu_fallback) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-019",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 345,
+      "title": "NVRTC multi-GPU concurrent launch stress test",
+      "file": "tests/silicon/test_silicon_019_multigpu.py",
+      "deliverable": "Implement NVRTC multi-GPU concurrent launch stress test at tests/silicon/test_silicon_019_multigpu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-019 (test_silicon_019_multigpu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-020",
+      "epic": "Track 1 \u2014 NVRTC Runtime CUDA Compiler & Multi-GPU Infrastructure",
+      "tier": "M",
+      "points": 355,
+      "title": "Track 1 Infrastructure Gate QA",
+      "file": "tests/silicon/test_silicon_020_track1_gate.py",
+      "deliverable": "Implement Track 1 Infrastructure Gate QA at tests/silicon/test_silicon_020_track1_gate.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-020 (test_silicon_020_track1_gate) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-021",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 370,
+      "title": "CUDA `.cu` Q8_0 dequantize & fused Q8_0\u00d7F32 GEMV kernel",
+      "file": "atlas/silicon/kernels/q8_0_cu.py",
+      "deliverable": "Implement CUDA `.cu` Q8_0 dequantize & fused Q8_0\u00d7F32 GEMV kernel at atlas/silicon/kernels/q8_0_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-021 (q8_0_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-022",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 370,
+      "title": "CUDA `.cu` Q4_0 dequantize & fused Q4_0\u00d7F32 GEMV kernel",
+      "file": "atlas/silicon/kernels/q4_0_cu.py",
+      "deliverable": "Implement CUDA `.cu` Q4_0 dequantize & fused Q4_0\u00d7F32 GEMV kernel at atlas/silicon/kernels/q4_0_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-022 (q4_0_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-023",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 355,
+      "title": "CUDA `.cu` Q4_1 & Q5_0 dequantize + fused GEMV kernels",
+      "file": "atlas/silicon/kernels/q4_1_q5_0_cu.py",
+      "deliverable": "Implement CUDA `.cu` Q4_1 & Q5_0 dequantize + fused GEMV kernels at atlas/silicon/kernels/q4_1_q5_0_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-023 (q4_1_q5_0_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-024",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 350,
+      "title": "CUDA `.cu` Q5_1 dequantize & fused GEMV kernel",
+      "file": "atlas/silicon/kernels/q5_1_cu.py",
+      "deliverable": "Implement CUDA `.cu` Q5_1 dequantize & fused GEMV kernel at atlas/silicon/kernels/q5_1_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-024 (q5_1_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-025",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 380,
+      "title": "CUDA `.cu` Q4_K (256-elem superblock) fused dequant-GEMV kernel",
+      "file": "atlas/silicon/kernels/q4_k_cu.py",
+      "deliverable": "Implement CUDA `.cu` Q4_K (256-elem superblock) fused dequant-GEMV kernel at atlas/silicon/kernels/q4_k_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-025 (q4_k_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-026",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 375,
+      "title": "CUDA `.cu` Q5_K (256-elem superblock) fused dequant-GEMV kernel",
+      "file": "atlas/silicon/kernels/q5_k_cu.py",
+      "deliverable": "Implement CUDA `.cu` Q5_K (256-elem superblock) fused dequant-GEMV kernel at atlas/silicon/kernels/q5_k_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-026 (q5_k_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-027",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 380,
+      "title": "CUDA `.cu` Q6_K (256-elem superblock) fused dequant-GEMV kernel",
+      "file": "atlas/silicon/kernels/q6_k_cu.py",
+      "deliverable": "Implement CUDA `.cu` Q6_K (256-elem superblock) fused dequant-GEMV kernel at atlas/silicon/kernels/q6_k_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-027 (q6_k_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-028",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 370,
+      "title": "CUDA `.cu` Q3_K superblock fused dequant-GEMV kernel",
+      "file": "atlas/silicon/kernels/q3_k_cu.py",
+      "deliverable": "Implement CUDA `.cu` Q3_K superblock fused dequant-GEMV kernel at atlas/silicon/kernels/q3_k_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-028 (q3_k_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-029",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 370,
+      "title": "CUDA `.cu` Q2_K superblock fused dequant-GEMV kernel",
+      "file": "atlas/silicon/kernels/q2_k_cu.py",
+      "deliverable": "Implement CUDA `.cu` Q2_K superblock fused dequant-GEMV kernel at atlas/silicon/kernels/q2_k_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-029 (q2_k_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-030",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 390,
+      "title": "CUDA `.cu` IQ4_XS lookup-table & fused dequant-GEMV kernel (Gemma-4/Qwen4!)",
+      "file": "atlas/silicon/kernels/iq4_xs_cu.py",
+      "deliverable": "Implement CUDA `.cu` IQ4_XS lookup-table & fused dequant-GEMV kernel (Gemma-4/Qwen4!) at atlas/silicon/kernels/iq4_xs_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-030 (iq4_xs_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-031",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 375,
+      "title": "CUDA `.cu` IQ4_NL non-linear 16-entry LUT fused GEMV kernel",
+      "file": "atlas/silicon/kernels/iq4_nl_cu.py",
+      "deliverable": "Implement CUDA `.cu` IQ4_NL non-linear 16-entry LUT fused GEMV kernel at atlas/silicon/kernels/iq4_nl_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-031 (iq4_nl_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-032",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 365,
+      "title": "CUDA `.cu` IQ3_XXS / IQ3_S grid dequantize kernel",
+      "file": "atlas/silicon/kernels/iq3_cu.py",
+      "deliverable": "Implement CUDA `.cu` IQ3_XXS / IQ3_S grid dequantize kernel at atlas/silicon/kernels/iq3_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-032 (iq3_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-033",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 365,
+      "title": "CUDA `.cu` IQ2_XXS / IQ2_XS grid dequantize kernel",
+      "file": "atlas/silicon/kernels/iq2_cu.py",
+      "deliverable": "Implement CUDA `.cu` IQ2_XXS / IQ2_XS grid dequantize kernel at atlas/silicon/kernels/iq2_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-033 (iq2_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-034",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 360,
+      "title": "CUDA `.cu` BF16 & FP16 tiled GEMV kernel for decode (M=1..8)",
+      "file": "atlas/silicon/kernels/bf16_gemv_cu.py",
+      "deliverable": "Implement CUDA `.cu` BF16 & FP16 tiled GEMV kernel for decode (M=1..8) at atlas/silicon/kernels/bf16_gemv_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-034 (bf16_gemv_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-035",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 380,
+      "title": "CUDA `.cu` batched prefill GEMM (Q4_K/Q6_K/IQ4_XS dequant -> FP16 Tensor Core)",
+      "file": "atlas/silicon/kernels/quant_gemm_prefill.py",
+      "deliverable": "Implement CUDA `.cu` batched prefill GEMM (Q4_K/Q6_K/IQ4_XS dequant -> FP16 Tensor Core) at atlas/silicon/kernels/quant_gemm_prefill.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-035 (quant_gemm_prefill) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-036",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 365,
+      "title": "CUDA `.cu` on-the-fly activation quantization (F32 -> Q8_1) for DP4A dot products",
+      "file": "atlas/silicon/kernels/q8_1_act_cu.py",
+      "deliverable": "Implement CUDA `.cu` on-the-fly activation quantization (F32 -> Q8_1) for DP4A dot products at atlas/silicon/kernels/q8_1_act_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-036 (q8_1_act_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-037",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 385,
+      "title": "CUDA `.cu` `__dp4a` int8 warp-dot-product accelerated Q4_K\u00d7Q8_1 kernel",
+      "file": "atlas/silicon/kernels/dp4a_q4k_cu.py",
+      "deliverable": "Implement CUDA `.cu` `__dp4a` int8 warp-dot-product accelerated Q4_K\u00d7Q8_1 kernel at atlas/silicon/kernels/dp4a_q4k_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-037 (dp4a_q4k_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-038",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 375,
+      "title": "CUDA `.cu` `__dp4a` int8 warp-dot-product accelerated Q8_0\u00d7Q8_1 kernel",
+      "file": "atlas/silicon/kernels/dp4a_q8_cu.py",
+      "deliverable": "Implement CUDA `.cu` `__dp4a` int8 warp-dot-product accelerated Q8_0\u00d7Q8_1 kernel at atlas/silicon/kernels/dp4a_q8_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-038 (dp4a_q8_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-039",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 360,
+      "title": "CUDA `.cu` fused QKV triple-projection quantized linear kernel",
+      "file": "atlas/silicon/kernels/fused_qkv_cu.py",
+      "deliverable": "Implement CUDA `.cu` fused QKV triple-projection quantized linear kernel at atlas/silicon/kernels/fused_qkv_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-039 (fused_qkv_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-040",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 360,
+      "title": "CUDA `.cu` fused Gate+Up dual-projection quantized MLP kernel",
+      "file": "atlas/silicon/kernels/fused_gate_up_cu.py",
+      "deliverable": "Implement CUDA `.cu` fused Gate+Up dual-projection quantized MLP kernel at atlas/silicon/kernels/fused_gate_up_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-040 (fused_gate_up_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-041",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 360,
+      "title": "CUDA `.cu` fused LM-Head quantized vocab projection + top-K pre-filter",
+      "file": "atlas/silicon/kernels/lm_head_cu.py",
+      "deliverable": "Implement CUDA `.cu` fused LM-Head quantized vocab projection + top-K pre-filter at atlas/silicon/kernels/lm_head_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-041 (lm_head_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-042",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 355,
+      "title": "Unified quantized linear dispatcher (`quant_linear(x, qweight, qtype)`)",
+      "file": "atlas/silicon/quant_linear.py",
+      "deliverable": "Implement Unified quantized linear dispatcher (`quant_linear(x, qweight, qtype)`) at atlas/silicon/quant_linear.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-042 (quant_linear) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-043",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 360,
+      "title": "Raw GGUF packed-block GPU uploader (zero CPU dequant on load!)",
+      "file": "atlas/silicon/gguf_gpu_loader.py",
+      "deliverable": "Implement Raw GGUF packed-block GPU uploader (zero CPU dequant on load!) at atlas/silicon/gguf_gpu_loader.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-043 (gguf_gpu_loader) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-044",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 345,
+      "title": "GGUF block-size & byte-stride validator for all 18 GGML tensor types",
+      "file": "atlas/silicon/ggml_types.py",
+      "deliverable": "Implement GGUF block-size & byte-stride validator for all 18 GGML tensor types at atlas/silicon/ggml_types.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-044 (ggml_types) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-045",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 350,
+      "title": "CPU reference decoders for Q4_K, Q6_K, IQ4_XS, IQ4_NL mathematical oracle",
+      "file": "atlas/silicon/ref_dequant.py",
+      "deliverable": "Implement CPU reference decoders for Q4_K, Q6_K, IQ4_XS, IQ4_NL mathematical oracle at atlas/silicon/ref_dequant.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-045 (ref_dequant) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-046",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 350,
+      "title": "Bit-exact numerical accuracy suite: Q4_0 / Q8_0 / Q4_1 / Q5_0 / Q5_1",
+      "file": "tests/silicon/test_silicon_046_legacy_quants.py",
+      "deliverable": "Implement Bit-exact numerical accuracy suite: Q4_0 / Q8_0 / Q4_1 / Q5_0 / Q5_1 at tests/silicon/test_silicon_046_legacy_quants.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-046 (test_silicon_046_legacy_quants) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-047",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 355,
+      "title": "Bit-exact numerical accuracy suite: Q2_K / Q3_K / Q4_K / Q5_K / Q6_K",
+      "file": "tests/silicon/test_silicon_047_k_quants.py",
+      "deliverable": "Implement Bit-exact numerical accuracy suite: Q2_K / Q3_K / Q4_K / Q5_K / Q6_K at tests/silicon/test_silicon_047_k_quants.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-047 (test_silicon_047_k_quants) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-048",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 355,
+      "title": "Bit-exact numerical accuracy suite: IQ4_XS / IQ4_NL / IQ3 / IQ2",
+      "file": "tests/silicon/test_silicon_048_i_quants.py",
+      "deliverable": "Implement Bit-exact numerical accuracy suite: IQ4_XS / IQ4_NL / IQ3 / IQ2 at tests/silicon/test_silicon_048_i_quants.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-048 (test_silicon_048_i_quants) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-049",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 355,
+      "title": "DP4A vs FP32 dequant-GEMV accuracy & bandwidth benchmark",
+      "file": "tests/silicon/test_silicon_049_dp4a_bench.py",
+      "deliverable": "Implement DP4A vs FP32 dequant-GEMV accuracy & bandwidth benchmark at tests/silicon/test_silicon_049_dp4a_bench.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-049 (test_silicon_049_dp4a_bench) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-050",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 355,
+      "title": "Prefill GEMM (M=1..512) accuracy & throughput verification",
+      "file": "tests/silicon/test_silicon_050_prefill_gemm.py",
+      "deliverable": "Implement Prefill GEMM (M=1..512) accuracy & throughput verification at tests/silicon/test_silicon_050_prefill_gemm.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-050 (test_silicon_050_prefill_gemm) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-051",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 350,
+      "title": "Fused QKV & Gate+Up numerical equivalence tests",
+      "file": "tests/silicon/test_silicon_051_fused_proj.py",
+      "deliverable": "Implement Fused QKV & Gate+Up numerical equivalence tests at tests/silicon/test_silicon_051_fused_proj.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-051 (test_silicon_051_fused_proj) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-052",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 360,
+      "title": "Real GGUF tensor load & GPU GEMV test against `qwen3.5-9b` header/blocks",
+      "file": "tests/silicon/test_silicon_052_real_gguf_blocks.py",
+      "deliverable": "Implement Real GGUF tensor load & GPU GEMV test against `qwen3.5-9b` header/blocks at tests/silicon/test_silicon_052_real_gguf_blocks.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-052 (test_silicon_052_real_gguf_blocks) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-053",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 360,
+      "title": "Real IQ4_XS GPU GEMV test against `gemma-4-26B` / `Qwen4-35B` blocks",
+      "file": "tests/silicon/test_silicon_053_real_iq4xs.py",
+      "deliverable": "Implement Real IQ4_XS GPU GEMV test against `gemma-4-26B` / `Qwen4-35B` blocks at tests/silicon/test_silicon_053_real_iq4xs.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-053 (test_silicon_053_real_iq4xs) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-054",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "M",
+      "points": 350,
+      "title": "Memory bandwidth roof-line profiler across all quantized CUDA kernels",
+      "file": "benchmarks/silicon_quant_bandwidth.py",
+      "deliverable": "Implement Memory bandwidth roof-line profiler across all quantized CUDA kernels at benchmarks/silicon_quant_bandwidth.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-054 (silicon_quant_bandwidth) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-055",
+      "epic": "Track 2 \u2014 Native Quantized GGUF CUDA Kernels (Zero llama.cpp)",
+      "tier": "L",
+      "points": 375,
+      "title": "Track 2 Quantized GGUF CUDA Kernels Gate QA",
+      "file": "tests/silicon/test_silicon_055_track2_gate.py",
+      "deliverable": "Implement Track 2 Quantized GGUF CUDA Kernels Gate QA at tests/silicon/test_silicon_055_track2_gate.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-055 (test_silicon_055_track2_gate) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-056",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "CUDA `.cu` Fused RMSNorm (FP32/FP16/BF16) + Gemma `+1` weight offset mode",
+      "file": "atlas/silicon/kernels/rmsnorm_cu.py",
+      "deliverable": "Implement CUDA `.cu` Fused RMSNorm (FP32/FP16/BF16) + Gemma `+1` weight offset mode at atlas/silicon/kernels/rmsnorm_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-056 (rmsnorm_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-057",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "CUDA `.cu` Fused LayerNorm + QK-Norm (for Qwen3/3.5/Gemma-4)",
+      "file": "atlas/silicon/kernels/qknorm_cu.py",
+      "deliverable": "Implement CUDA `.cu` Fused LayerNorm + QK-Norm (for Qwen3/3.5/Gemma-4) at atlas/silicon/kernels/qknorm_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-057 (qknorm_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-058",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "CUDA `.cu` Fused Residual-Add + RMSNorm single-pass kernel",
+      "file": "atlas/silicon/kernels/fused_add_norm_cu.py",
+      "deliverable": "Implement CUDA `.cu` Fused Residual-Add + RMSNorm single-pass kernel at atlas/silicon/kernels/fused_add_norm_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-058 (fused_add_norm_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-059",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 365,
+      "title": "CUDA `.cu` Rotary Position Embedding (RoPE: NeoX, Normal, YaRN, NTK, MRoPE)",
+      "file": "atlas/silicon/kernels/rope_cu.py",
+      "deliverable": "Implement CUDA `.cu` Rotary Position Embedding (RoPE: NeoX, Normal, YaRN, NTK, MRoPE) at atlas/silicon/kernels/rope_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-059 (rope_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-060",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "CUDA `.cu` Fused SiLU\u00d7Gate (SwiGLU) & GeLU\u00d7Gate (GeGLU) activation kernels",
+      "file": "atlas/silicon/kernels/swiglu_cu.py",
+      "deliverable": "Implement CUDA `.cu` Fused SiLU\u00d7Gate (SwiGLU) & GeLU\u00d7Gate (GeGLU) activation kernels at atlas/silicon/kernels/swiglu_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-060 (swiglu_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-061",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "CUDA `.cu` Causal Softmax with logit soft-capping (Gemma-2/3/4)",
+      "file": "atlas/silicon/kernels/softmax_cap_cu.py",
+      "deliverable": "Implement CUDA `.cu` Causal Softmax with logit soft-capping (Gemma-2/3/4) at atlas/silicon/kernels/softmax_cap_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-061 (softmax_cap_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-062",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "L",
+      "points": 385,
+      "title": "CUDA `.cu` FlashAttention-2 Decode kernel (GQA / MQA / Sliding Window)",
+      "file": "atlas/silicon/kernels/flash_decode_cu.py",
+      "deliverable": "Implement CUDA `.cu` FlashAttention-2 Decode kernel (GQA / MQA / Sliding Window) at atlas/silicon/kernels/flash_decode_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-062 (flash_decode_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-063",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "L",
+      "points": 385,
+      "title": "CUDA `.cu` FlashAttention-2 Prefill kernel (tiled online softmax)",
+      "file": "atlas/silicon/kernels/flash_prefill_cu.py",
+      "deliverable": "Implement CUDA `.cu` FlashAttention-2 Prefill kernel (tiled online softmax) at atlas/silicon/kernels/flash_prefill_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-063 (flash_prefill_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-064",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "L",
+      "points": 375,
+      "title": "CUDA `.cu` Paged KV Cache manager & block-table scatter/gather kernel",
+      "file": "atlas/silicon/paged_kv.py",
+      "deliverable": "Implement CUDA `.cu` Paged KV Cache manager & block-table scatter/gather kernel at atlas/silicon/paged_kv.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-064 (paged_kv) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-065",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "L",
+      "points": 375,
+      "title": "CUDA `.cu` Q8_0 Quantized KV Cache (2\u00d7 longer context on 6 GB GPUs!)",
+      "file": "atlas/silicon/kv_q8_cu.py",
+      "deliverable": "Implement CUDA `.cu` Q8_0 Quantized KV Cache (2\u00d7 longer context on 6 GB GPUs!) at atlas/silicon/kv_q8_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-065 (kv_q8_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-066",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "CUDA `.cu` Multi-head GQA KV-repeat zero-copy strided indexing",
+      "file": "atlas/silicon/gqa_attn.py",
+      "deliverable": "Implement CUDA `.cu` Multi-head GQA KV-repeat zero-copy strided indexing at atlas/silicon/gqa_attn.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-066 (gqa_attn) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-067",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 380,
+      "title": "CUDA `.cu` Linear-Attention / DeltaNet / Gated-Recurrent kernel (Qwen3.5/3.6!)",
+      "file": "atlas/silicon/kernels/deltanet_cu.py",
+      "deliverable": "Implement CUDA `.cu` Linear-Attention / DeltaNet / Gated-Recurrent kernel (Qwen3.5/3.6!) at atlas/silicon/kernels/deltanet_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-067 (deltanet_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-068",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 365,
+      "title": "CUDA `.cu` Top-K Softmax MoE Gate Router (8..256 experts)",
+      "file": "atlas/silicon/kernels/moe_router_cu.py",
+      "deliverable": "Implement CUDA `.cu` Top-K Softmax MoE Gate Router (8..256 experts) at atlas/silicon/kernels/moe_router_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-068 (moe_router_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-069",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "L",
+      "points": 380,
+      "title": "Hybrid GPU/CPU MoE Expert Dispatcher (hot experts in VRAM, cold in pinned RAM)",
+      "file": "atlas/silicon/moe_hybrid.py",
+      "deliverable": "Implement Hybrid GPU/CPU MoE Expert Dispatcher (hot experts in VRAM, cold in pinned RAM) at atlas/silicon/moe_hybrid.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-069 (moe_hybrid) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-070",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 375,
+      "title": "AVX2/Rust CPU MoE expert executor for RAM-offloaded experts (`atlas_core`)",
+      "file": "atlas_core/src/moe_cpu_exec.rs",
+      "deliverable": "Implement AVX2/Rust CPU MoE expert executor for RAM-offloaded experts (`atlas_core`) at atlas_core/src/moe_cpu_exec.rs using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-070 (moe_cpu_exec) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-071",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "MoE Shared-Expert + Routed-Expert parallel accumulator",
+      "file": "atlas/silicon/moe_shared.py",
+      "deliverable": "Implement MoE Shared-Expert + Routed-Expert parallel accumulator at atlas/silicon/moe_shared.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-071 (moe_shared) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-072",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 360,
+      "title": "CUDA `.cu` Top-K / Top-P / Min-P / Temperature / Repetition-Penalty Sampler",
+      "file": "atlas/silicon/kernels/sampler_cu.py",
+      "deliverable": "Implement CUDA `.cu` Top-K / Top-P / Min-P / Temperature / Repetition-Penalty Sampler at atlas/silicon/kernels/sampler_cu.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-072 (sampler_cu) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-073",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "Grammar / JSON-Schema constrained token mask kernel (for tool calls)",
+      "file": "atlas/silicon/grammar_mask.py",
+      "deliverable": "Implement Grammar / JSON-Schema constrained token mask kernel (for tool calls) at atlas/silicon/grammar_mask.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-073 (grammar_mask) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-074",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 360,
+      "title": "Live Activation Steering Hook inside transformer blocks (Frontier #2!)",
+      "file": "atlas/silicon/steering.py",
+      "deliverable": "Implement Live Activation Steering Hook inside transformer blocks (Frontier #2!) at atlas/silicon/steering.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-074 (steering) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-075",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 360,
+      "title": "MoE Expert Activity Profiler & Dead-Expert Pruner (Frontier #4!)",
+      "file": "atlas/silicon/moe_pruner.py",
+      "deliverable": "Implement MoE Expert Activity Profiler & Dead-Expert Pruner (Frontier #4!) at atlas/silicon/moe_pruner.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-075 (moe_pruner) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-076",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 365,
+      "title": "Multi-GPU Pipeline-Parallel Layer Split Executor (`cuda:0 -> cuda:1`)",
+      "file": "atlas/silicon/pipeline_split.py",
+      "deliverable": "Implement Multi-GPU Pipeline-Parallel Layer Split Executor (`cuda:0 -> cuda:1`) at atlas/silicon/pipeline_split.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-076 (pipeline_split) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-077",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 365,
+      "title": "Unified Transformer Layer Block (Dense + MoE + Hybrid Attention)",
+      "file": "atlas/silicon/transformer_block.py",
+      "deliverable": "Implement Unified Transformer Layer Block (Dense + MoE + Hybrid Attention) at atlas/silicon/transformer_block.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-077 (transformer_block) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-078",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 350,
+      "title": "RMSNorm, QK-Norm, RoPE & SwiGLU CUDA verification tests",
+      "file": "tests/silicon/test_silicon_078_norm_rope.py",
+      "deliverable": "Implement RMSNorm, QK-Norm, RoPE & SwiGLU CUDA verification tests at tests/silicon/test_silicon_078_norm_rope.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-078 (test_silicon_078_norm_rope) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-079",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 360,
+      "title": "FlashAttention-2 Decode & Prefill vs PyTorch SDPA accuracy tests",
+      "file": "tests/silicon/test_silicon_079_flash_attn.py",
+      "deliverable": "Implement FlashAttention-2 Decode & Prefill vs PyTorch SDPA accuracy tests at tests/silicon/test_silicon_079_flash_attn.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-079 (test_silicon_079_flash_attn) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-080",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "Paged KV Cache & Q8_0 KV Cache equivalence & memory-savings tests",
+      "file": "tests/silicon/test_silicon_080_paged_kv.py",
+      "deliverable": "Implement Paged KV Cache & Q8_0 KV Cache equivalence & memory-savings tests at tests/silicon/test_silicon_080_paged_kv.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-080 (test_silicon_080_paged_kv) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-081",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "MoE Router & Hybrid GPU/CPU Expert Dispatch tests",
+      "file": "tests/silicon/test_silicon_081_moe.py",
+      "deliverable": "Implement MoE Router & Hybrid GPU/CPU Expert Dispatch tests at tests/silicon/test_silicon_081_moe.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-081 (test_silicon_081_moe) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-082",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 355,
+      "title": "DeltaNet / Gated-Linear-Attention CUDA verification tests",
+      "file": "tests/silicon/test_silicon_082_deltanet.py",
+      "deliverable": "Implement DeltaNet / Gated-Linear-Attention CUDA verification tests at tests/silicon/test_silicon_082_deltanet.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-082 (test_silicon_082_deltanet) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-083",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 350,
+      "title": "Live Activation Steering & MoE Pruner tests",
+      "file": "tests/silicon/test_silicon_083_frontier.py",
+      "deliverable": "Implement Live Activation Steering & MoE Pruner tests at tests/silicon/test_silicon_083_frontier.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-083 (test_silicon_083_frontier) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-084",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "M",
+      "points": 350,
+      "title": "Sampler (Top-K/Top-P/Min-P/Temp) & JSON Grammar Mask tests",
+      "file": "tests/silicon/test_silicon_084_sampler.py",
+      "deliverable": "Implement Sampler (Top-K/Top-P/Min-P/Temp) & JSON Grammar Mask tests at tests/silicon/test_silicon_084_sampler.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-084 (test_silicon_084_sampler) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-085",
+      "epic": "Track 3 \u2014 Native Transformer, FlashAttention, Paged KV & MoE CUDA Kernels",
+      "tier": "L",
+      "points": 375,
+      "title": "Track 3 Transformer, Attention & MoE Gate QA",
+      "file": "tests/silicon/test_silicon_085_track3_gate.py",
+      "deliverable": "Implement Track 3 Transformer, Attention & MoE Gate QA at tests/silicon/test_silicon_085_track3_gate.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-085 (test_silicon_085_track3_gate) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-086",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "L",
+      "points": 360,
+      "title": "Zero-copy `mmap` GGUF v2/v3 metadata & tensor-offset parser v2",
+      "file": "atlas/silicon/gguf_reader_v2.py",
+      "deliverable": "Implement Zero-copy `mmap` GGUF v2/v3 metadata & tensor-offset parser v2 at atlas/silicon/gguf_reader_v2.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-086 (gguf_reader_v2) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-087",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "L",
+      "points": 370,
+      "title": "Native GGUF BPE / SentencePiece / WordPiece Tokenizer (from GGUF metadata!)",
+      "file": "atlas/silicon/gguf_tokenizer.py",
+      "deliverable": "Implement Native GGUF BPE / SentencePiece / WordPiece Tokenizer (from GGUF metadata!) at atlas/silicon/gguf_tokenizer.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-087 (gguf_tokenizer) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-088",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 355,
+      "title": "Jinja-lite Chat Template Engine (ChatML, Qwen3/4, Gemma-4, Llama-3, Mistral)",
+      "file": "atlas/silicon/chat_templates.py",
+      "deliverable": "Implement Jinja-lite Chat Template Engine (ChatML, Qwen3/4, Gemma-4, Llama-3, Mistral) at atlas/silicon/chat_templates.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-088 (chat_templates) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-089",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 350,
+      "title": "Reasoning `<think>...</think>` & tool-call `<tool_call>` stream parser",
+      "file": "atlas/silicon/stream_parser.py",
+      "deliverable": "Implement Reasoning `<think>...</think>` & tool-call `<tool_call>` stream parser at atlas/silicon/stream_parser.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-089 (stream_parser) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-090",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "L",
+      "points": 370,
+      "title": "Pure-Silicon Llama / Mistral / Devstral GGUF Model Runner",
+      "file": "atlas/silicon/models/llama_runner.py",
+      "deliverable": "Implement Pure-Silicon Llama / Mistral / Devstral GGUF Model Runner at atlas/silicon/models/llama_runner.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-090 (llama_runner) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-091",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "L",
+      "points": 375,
+      "title": "Pure-Silicon Qwen2 / Qwen2.5 / Qwen3 / Qwen3.5 Dense GGUF Runner",
+      "file": "atlas/silicon/models/qwen_dense_runner.py",
+      "deliverable": "Implement Pure-Silicon Qwen2 / Qwen2.5 / Qwen3 / Qwen3.5 Dense GGUF Runner at atlas/silicon/models/qwen_dense_runner.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-091 (qwen_dense_runner) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-092",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "L",
+      "points": 385,
+      "title": "Pure-Silicon Qwen3.5/3.6/Qwen4 MoE GGUF Runner (with RAM expert offload)",
+      "file": "atlas/silicon/models/qwen_moe_runner.py",
+      "deliverable": "Implement Pure-Silicon Qwen3.5/3.6/Qwen4 MoE GGUF Runner (with RAM expert offload) at atlas/silicon/models/qwen_moe_runner.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-092 (qwen_moe_runner) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-093",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "L",
+      "points": 385,
+      "title": "Pure-Silicon Gemma-2 / Gemma-3 / Gemma-4 MoE GGUF Runner (per-layer embd)",
+      "file": "atlas/silicon/models/gemma4_runner.py",
+      "deliverable": "Implement Pure-Silicon Gemma-2 / Gemma-3 / Gemma-4 MoE GGUF Runner (per-layer embd) at atlas/silicon/models/gemma4_runner.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-093 (gemma4_runner) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-094",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 365,
+      "title": "Pure-Silicon DeepSeek-V2/V3 & Phi-3/4 GGUF Runner",
+      "file": "atlas/silicon/models/deepseek_phi_runner.py",
+      "deliverable": "Implement Pure-Silicon DeepSeek-V2/V3 & Phi-3/4 GGUF Runner at atlas/silicon/models/deepseek_phi_runner.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-094 (deepseek_phi_runner) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-095",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 355,
+      "title": "Universal Architecture Auto-Detector & Weight Name Mapper",
+      "file": "atlas/silicon/arch_mapper.py",
+      "deliverable": "Implement Universal Architecture Auto-Detector & Weight Name Mapper at atlas/silicon/arch_mapper.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-095 (arch_mapper) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-096",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "L",
+      "points": 380,
+      "title": "Continuous Batching Scheduler (5+ concurrent swarm slots with Paged KV!)",
+      "file": "atlas/silicon/continuous_batch.py",
+      "deliverable": "Implement Continuous Batching Scheduler (5+ concurrent swarm slots with Paged KV!) at atlas/silicon/continuous_batch.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-096 (continuous_batch) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-097",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 365,
+      "title": "Prefix KV Cache Reuse (instant TTFT on shared system prompts for swarm!)",
+      "file": "atlas/silicon/prefix_cache.py",
+      "deliverable": "Implement Prefix KV Cache Reuse (instant TTFT on shared system prompts for swarm!) at atlas/silicon/prefix_cache.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-097 (prefix_cache) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-098",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "L",
+      "points": 380,
+      "title": "Automatic Speculative Decoding Engine (`0.5B` draft + `35B` target, Frontier #3!)",
+      "file": "atlas/silicon/speculative.py",
+      "deliverable": "Implement Automatic Speculative Decoding Engine (`0.5B` draft + `35B` target, Frontier #3!) at atlas/silicon/speculative.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-098 (speculative) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-099",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 355,
+      "title": "Multi-GPU Dynamic Layer-Offload Optimizer & 4-Step OOM Backoff v2",
+      "file": "atlas/silicon/oom_backoff_v2.py",
+      "deliverable": "Implement Multi-GPU Dynamic Layer-Offload Optimizer & 4-Step OOM Backoff v2 at atlas/silicon/oom_backoff_v2.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-099 (oom_backoff_v2) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-100",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 370,
+      "title": "Pure-Silicon Unified Engine Facade (`AtlasPureSiliconEngine`)",
+      "file": "atlas/silicon/engine.py",
+      "deliverable": "Implement Pure-Silicon Unified Engine Facade (`AtlasPureSiliconEngine`) at atlas/silicon/engine.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-100 (engine) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-101",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 345,
+      "title": "Streaming token generator with exact TTFT, tok/s & VRAM telemetry",
+      "file": "atlas/silicon/telemetry.py",
+      "deliverable": "Implement Streaming token generator with exact TTFT, tok/s & VRAM telemetry at atlas/silicon/telemetry.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-101 (telemetry) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-102",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 365,
+      "title": "LoRA Adapter live runtime loader (`Base GGUF + LoRA` \u2014 Frontier #1!)",
+      "file": "atlas/silicon/lora_runtime.py",
+      "deliverable": "Implement LoRA Adapter live runtime loader (`Base GGUF + LoRA` \u2014 Frontier #1!) at atlas/silicon/lora_runtime.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-102 (lora_runtime) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-103",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 365,
+      "title": "Lossless BF16/FP16 Exponent-Aware Streaming Compressor (WhisperCodec!)",
+      "file": "atlas/silicon/bf16_codec.py",
+      "deliverable": "Implement Lossless BF16/FP16 Exponent-Aware Streaming Compressor (WhisperCodec!) at atlas/silicon/bf16_codec.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-103 (bf16_codec) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-104",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 350,
+      "title": "Model warm-swapper (zero-leak VRAM release & instant switch)",
+      "file": "atlas/silicon/hot_swap.py",
+      "deliverable": "Implement Model warm-swapper (zero-leak VRAM release & instant switch) at atlas/silicon/hot_swap.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-104 (hot_swap) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-105",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 345,
+      "title": "Request cancellation & abort-mid-generation handler",
+      "file": "atlas/silicon/cancellation.py",
+      "deliverable": "Implement Request cancellation & abort-mid-generation handler at atlas/silicon/cancellation.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-105 (cancellation) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-106",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 355,
+      "title": "GGUF Tokenizer exact-token match test vs HuggingFace tokenizers",
+      "file": "tests/silicon/test_silicon_106_tokenizer.py",
+      "deliverable": "Implement GGUF Tokenizer exact-token match test vs HuggingFace tokenizers at tests/silicon/test_silicon_106_tokenizer.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-106 (test_silicon_106_tokenizer) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-107",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 345,
+      "title": "Chat template & `<think>`/`<tool_call>` parsing tests",
+      "file": "tests/silicon/test_silicon_107_templates.py",
+      "deliverable": "Implement Chat template & `<think>`/`<tool_call>` parsing tests at tests/silicon/test_silicon_107_templates.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-107 (test_silicon_107_templates) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-108",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 360,
+      "title": "Qwen & Llama Pure-Silicon synthetic-GGUF end-to-end forward tests",
+      "file": "tests/silicon/test_silicon_108_dense_e2e.py",
+      "deliverable": "Implement Qwen & Llama Pure-Silicon synthetic-GGUF end-to-end forward tests at tests/silicon/test_silicon_108_dense_e2e.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-108 (test_silicon_108_dense_e2e) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-109",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 360,
+      "title": "Gemma-4 & Qwen4 MoE Pure-Silicon synthetic-GGUF forward tests",
+      "file": "tests/silicon/test_silicon_109_moe_e2e.py",
+      "deliverable": "Implement Gemma-4 & Qwen4 MoE Pure-Silicon synthetic-GGUF forward tests at tests/silicon/test_silicon_109_moe_e2e.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-109 (test_silicon_109_moe_e2e) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-110",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 360,
+      "title": "5-Slot Continuous Batching concurrent stress test",
+      "file": "tests/silicon/test_silicon_110_batch5.py",
+      "deliverable": "Implement 5-Slot Continuous Batching concurrent stress test at tests/silicon/test_silicon_110_batch5.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-110 (test_silicon_110_batch5) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-111",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 350,
+      "title": "Prefix KV Cache hit-rate & TTFT speedup test",
+      "file": "tests/silicon/test_silicon_111_prefix_cache.py",
+      "deliverable": "Implement Prefix KV Cache hit-rate & TTFT speedup test at tests/silicon/test_silicon_111_prefix_cache.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-111 (test_silicon_111_prefix_cache) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-112",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 360,
+      "title": "Speculative Decoding exact-distribution & speedup test",
+      "file": "tests/silicon/test_silicon_112_speculative.py",
+      "deliverable": "Implement Speculative Decoding exact-distribution & speedup test at tests/silicon/test_silicon_112_speculative.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-112 (test_silicon_112_speculative) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-113",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 355,
+      "title": "Live LoRA Adapter & BF16 Lossless Codec round-trip tests",
+      "file": "tests/silicon/test_silicon_113_lora_codec.py",
+      "deliverable": "Implement Live LoRA Adapter & BF16 Lossless Codec round-trip tests at tests/silicon/test_silicon_113_lora_codec.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-113 (test_silicon_113_lora_codec) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-114",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "M",
+      "points": 350,
+      "title": "VRAM zero-leak hot-swap stress test (10 consecutive load/unloads)",
+      "file": "tests/silicon/test_silicon_114_hotswap.py",
+      "deliverable": "Implement VRAM zero-leak hot-swap stress test (10 consecutive load/unloads) at tests/silicon/test_silicon_114_hotswap.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-114 (test_silicon_114_hotswap) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-115",
+      "epic": "Track 4 \u2014 Zero-Copy GGUF Architecture Runners, Tokenizer & 5-Slot Swarm Batching",
+      "tier": "L",
+      "points": 375,
+      "title": "Track 4 Zero-Copy GGUF Engine & Batching Gate QA",
+      "file": "tests/silicon/test_silicon_115_track4_gate.py",
+      "deliverable": "Implement Track 4 Zero-Copy GGUF Engine & Batching Gate QA at tests/silicon/test_silicon_115_track4_gate.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-115 (test_silicon_115_track4_gate) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-116",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "L",
+      "points": 370,
+      "title": "Switch `atlas/api/app.py` default GGUF backend to `AtlasPureSiliconEngine`",
+      "file": "atlas/silicon/app_integration.py",
+      "deliverable": "Implement Switch `atlas/api/app.py` default GGUF backend to `AtlasPureSiliconEngine` at atlas/silicon/app_integration.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-116 (app_integration) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-117",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 350,
+      "title": "Remove `bin/llama-server.exe` requirement & add `--backend silicon|auto` flag",
+      "file": "atlas/silicon/backend_selector.py",
+      "deliverable": "Implement Remove `bin/llama-server.exe` requirement & add `--backend silicon|auto` flag at atlas/silicon/backend_selector.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-117 (backend_selector) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-118",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 350,
+      "title": "Expose Live Activation Steering Sliders API (`/v1/atlas/steering`)",
+      "file": "atlas/silicon/api_steering.py",
+      "deliverable": "Implement Expose Live Activation Steering Sliders API (`/v1/atlas/steering`) at atlas/silicon/api_steering.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-118 (api_steering) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-119",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 345,
+      "title": "Expose Speculative Decoding & Q8 KV Cache toggles in API & CLI",
+      "file": "atlas/silicon/api_perf_toggles.py",
+      "deliverable": "Implement Expose Speculative Decoding & Q8 KV Cache toggles in API & CLI at atlas/silicon/api_perf_toggles.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-119 (api_perf_toggles) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-120",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 350,
+      "title": "Expose MoE Expert Activity & Pruner API (`/v1/atlas/moe/profile`)",
+      "file": "atlas/silicon/api_moe_profile.py",
+      "deliverable": "Implement Expose MoE Expert Activity & Pruner API (`/v1/atlas/moe/profile`) at atlas/silicon/api_moe_profile.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-120 (api_moe_profile) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-121",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 355,
+      "title": "Dashboard UI: Pure-Silicon Engine badge, Steering Sliders & Speculative toggle",
+      "file": "dashboard/silicon_controls.js",
+      "deliverable": "Implement Dashboard UI: Pure-Silicon Engine badge, Steering Sliders & Speculative toggle at dashboard/silicon_controls.js using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-121 (silicon_controls) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-122",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 350,
+      "title": "Dashboard UI: Live PTX Cache, Per-GPU Bandwidth & Slot Utilization Monitor",
+      "file": "dashboard/silicon_telemetry.js",
+      "deliverable": "Implement Dashboard UI: Live PTX Cache, Per-GPU Bandwidth & Slot Utilization Monitor at dashboard/silicon_telemetry.js using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-122 (silicon_telemetry) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-123",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 345,
+      "title": "CLI: `atlas silicon doctor` (NVRTC, GPU sm_XX, PTX cache, bandwidth check)",
+      "file": "atlas/silicon/cli_doctor.py",
+      "deliverable": "Implement CLI: `atlas silicon doctor` (NVRTC, GPU sm_XX, PTX cache, bandwidth check) at atlas/silicon/cli_doctor.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-123 (cli_doctor) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-124",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 345,
+      "title": "CLI: `atlas silicon bench <alias>` (native Pure-Silicon TTFT & tok/s)",
+      "file": "atlas/silicon/cli_bench.py",
+      "deliverable": "Implement CLI: `atlas silicon bench <alias>` (native Pure-Silicon TTFT & tok/s) at atlas/silicon/cli_bench.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-124 (cli_bench) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-125",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 350,
+      "title": "CLI: `atlas compress <safetensors>` (lossless BF16 WhisperCodec tool)",
+      "file": "atlas/silicon/cli_compress.py",
+      "deliverable": "Implement CLI: `atlas compress <safetensors>` (lossless BF16 WhisperCodec tool) at atlas/silicon/cli_compress.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-125 (cli_compress) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-126",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 355,
+      "title": "CLI: `atlas prune-moe <gguf>` (profile & prune dead MoE experts)",
+      "file": "atlas/silicon/cli_prune.py",
+      "deliverable": "Implement CLI: `atlas prune-moe <gguf>` (profile & prune dead MoE experts) at atlas/silicon/cli_prune.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-126 (cli_prune) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-127",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 350,
+      "title": "OpenAI `/v1/embeddings` endpoint powered by Pure-Silicon engine",
+      "file": "atlas/silicon/api_embeddings.py",
+      "deliverable": "Implement OpenAI `/v1/embeddings` endpoint powered by Pure-Silicon engine at atlas/silicon/api_embeddings.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-127 (api_embeddings) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-128",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 350,
+      "title": "OpenAI structured JSON `response_format` via Pure-Silicon grammar mask",
+      "file": "atlas/silicon/api_json_mode.py",
+      "deliverable": "Implement OpenAI structured JSON `response_format` via Pure-Silicon grammar mask at atlas/silicon/api_json_mode.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-128 (api_json_mode) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-129",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 355,
+      "title": "OpenAI parallel tool-calling support in Pure-Silicon engine",
+      "file": "atlas/silicon/api_tools.py",
+      "deliverable": "Implement OpenAI parallel tool-calling support in Pure-Silicon engine at atlas/silicon/api_tools.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-129 (api_tools) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-130",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 350,
+      "title": "Ollama `/api/chat` & `/api/generate` Pure-Silicon streaming compatibility",
+      "file": "atlas/silicon/ollama_compat_v2.py",
+      "deliverable": "Implement Ollama `/api/chat` & `/api/generate` Pure-Silicon streaming compatibility at atlas/silicon/ollama_compat_v2.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-130 (ollama_compat_v2) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-131",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 360,
+      "title": "Swarm `:18950` 5-slot `--profile swarm` Pure-Silicon verification test",
+      "file": "tests/silicon/test_silicon_131_swarm_18950.py",
+      "deliverable": "Implement Swarm `:18950` 5-slot `--profile swarm` Pure-Silicon verification test at tests/silicon/test_silicon_131_swarm_18950.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-131 (test_silicon_131_swarm_18950) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-132",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 370,
+      "title": "Real-model Pure-Silicon smoke test on `qwen3.5-9b-ud-q4-k-xl.gguf`",
+      "file": "tests/silicon/test_silicon_132_live_qwen35.py",
+      "deliverable": "Implement Real-model Pure-Silicon smoke test on `qwen3.5-9b-ud-q4-k-xl.gguf` at tests/silicon/test_silicon_132_live_qwen35.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-132 (test_silicon_132_live_qwen35) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-133",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 370,
+      "title": "Real-model Pure-Silicon smoke test on `gemma-4-26B` (IQ4_XS MoE)",
+      "file": "tests/silicon/test_silicon_133_live_gemma4.py",
+      "deliverable": "Implement Real-model Pure-Silicon smoke test on `gemma-4-26B` (IQ4_XS MoE) at tests/silicon/test_silicon_133_live_gemma4.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-133 (test_silicon_133_live_gemma4) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-134",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 375,
+      "title": "Real-model Pure-Silicon smoke test on `Qwen4-35B-A3B` (33.58 GB MoE)",
+      "file": "tests/silicon/test_silicon_134_live_qwen4.py",
+      "deliverable": "Implement Real-model Pure-Silicon smoke test on `Qwen4-35B-A3B` (33.58 GB MoE) at tests/silicon/test_silicon_134_live_qwen4.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-134 (test_silicon_134_live_qwen4) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-135",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 375,
+      "title": "Zero-`llama.cpp` Independence Audit (all Pure-Silicon tests pass with `bin/` absent!)",
+      "file": "tests/silicon/test_silicon_135_zero_llamacpp.py",
+      "deliverable": "Implement Zero-`llama.cpp` Independence Audit (all Pure-Silicon tests pass with `bin/` absent!) at tests/silicon/test_silicon_135_zero_llamacpp.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-135 (test_silicon_135_zero_llamacpp) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-136",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 360,
+      "title": "Logit-parity & coherence verification vs reference outputs",
+      "file": "tests/silicon/test_silicon_136_coherence.py",
+      "deliverable": "Implement Logit-parity & coherence verification vs reference outputs at tests/silicon/test_silicon_136_coherence.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-136 (test_silicon_136_coherence) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-137",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 355,
+      "title": "Long-context (8K/32K) Q8_0 KV Cache VRAM & stability test",
+      "file": "tests/silicon/test_silicon_137_long_ctx.py",
+      "deliverable": "Implement Long-context (8K/32K) Q8_0 KV Cache VRAM & stability test at tests/silicon/test_silicon_137_long_ctx.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-137 (test_silicon_137_long_ctx) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-138",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 365,
+      "title": "Head-to-head live benchmark: Pure-Silicon ATLAS vs Ollama vs Raw llama.cpp",
+      "file": "benchmarks/pure_silicon_vs_all.py",
+      "deliverable": "Implement Head-to-head live benchmark: Pure-Silicon ATLAS vs Ollama vs Raw llama.cpp at benchmarks/pure_silicon_vs_all.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-138 (pure_silicon_vs_all) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-139",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 350,
+      "title": "Zero-stub & CUDA-kernel authenticity audit across `atlas/silicon/`",
+      "file": "tests/silicon/test_silicon_139_stub_audit.py",
+      "deliverable": "Implement Zero-stub & CUDA-kernel authenticity audit across `atlas/silicon/` at tests/silicon/test_silicon_139_stub_audit.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-139 (test_silicon_139_stub_audit) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-140",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 340,
+      "title": "PTX cache cold vs warm startup latency benchmark",
+      "file": "benchmarks/ptx_cache_bench.py",
+      "deliverable": "Implement PTX cache cold vs warm startup latency benchmark at benchmarks/ptx_cache_bench.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-140 (ptx_cache_bench) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-141",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 345,
+      "title": "Whisper ATLAS `v2.0` Pure-Silicon Architecture Guide (`docs/PURE_SILICON.md`)",
+      "file": "docs/PURE_SILICON.md",
+      "deliverable": "Implement Whisper ATLAS `v2.0` Pure-Silicon Architecture Guide (`docs/PURE_SILICON.md`) at docs/PURE_SILICON.md using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-141 (PURE_SILICON) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-142",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 345,
+      "title": "CUDA Kernel Developer & Quantization Reference (`docs/CUDA_KERNELS.md`)",
+      "file": "docs/CUDA_KERNELS.md",
+      "deliverable": "Implement CUDA Kernel Developer & Quantization Reference (`docs/CUDA_KERNELS.md`) at docs/CUDA_KERNELS.md using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-142 (CUDA_KERNELS) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-143",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 345,
+      "title": "Updated `README.md` with Pure-Silicon 0%-`llama.cpp` architecture & benchmarks",
+      "file": "docs/README_V2_DRAFT.md",
+      "deliverable": "Implement Updated `README.md` with Pure-Silicon 0%-`llama.cpp` architecture & benchmarks at docs/README_V2_DRAFT.md using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-143 (README_V2_DRAFT) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-144",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 355,
+      "title": "Whisper ATLAS `v2.0` Pure-Silicon Release Packager (0 `llama-server.exe`!)",
+      "file": "scripts/package_atlas_v2_silicon.py",
+      "deliverable": "Implement Whisper ATLAS `v2.0` Pure-Silicon Release Packager (0 `llama-server.exe`!) at scripts/package_atlas_v2_silicon.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-144 (package_atlas_v2_silicon) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-145",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 355,
+      "title": "Clean-room `v2.0` Pure-Silicon installation test",
+      "file": "tests/silicon/test_silicon_145_clean_install.py",
+      "deliverable": "Implement Clean-room `v2.0` Pure-Silicon installation test at tests/silicon/test_silicon_145_clean_install.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-145 (test_silicon_145_clean_install) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-146",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 355,
+      "title": "Cross-engine regression suite (v1.0 Safetensors + v2.0 Pure-Silicon GGUF)",
+      "file": "tests/silicon/test_silicon_146_regressions.py",
+      "deliverable": "Implement Cross-engine regression suite (v1.0 Safetensors + v2.0 Pure-Silicon GGUF) at tests/silicon/test_silicon_146_regressions.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-146 (test_silicon_146_regressions) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-147",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 355,
+      "title": "Multi-GPU thermal & sustained 60-second decode stability test",
+      "file": "tests/silicon/test_silicon_147_sustained.py",
+      "deliverable": "Implement Multi-GPU thermal & sustained 60-second decode stability test at tests/silicon/test_silicon_147_sustained.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-147 (test_silicon_147_sustained) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-148",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 355,
+      "title": "Security & malformed-GGUF crash-resistance fuzz test",
+      "file": "tests/silicon/test_silicon_148_gguf_fuzz.py",
+      "deliverable": "Implement Security & malformed-GGUF crash-resistance fuzz test at tests/silicon/test_silicon_148_gguf_fuzz.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-148 (test_silicon_148_gguf_fuzz) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-149",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "M",
+      "points": 340,
+      "title": "Final `v2.0` Release Notes & SHA-256 manifest generator",
+      "file": "scripts/generate_v2_release_notes.py",
+      "deliverable": "Implement Final `v2.0` Release Notes & SHA-256 manifest generator at scripts/generate_v2_release_notes.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-149 (generate_v2_release_notes) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    },
+    {
+      "id": "SILICON-150",
+      "epic": "Track 5 \u2014 Evict llama.cpp, Dashboard Controls & Pure-Silicon Benchmark Proof",
+      "tier": "L",
+      "points": 400,
+      "title": "WHISPER ATLAS `v2.0` PURE SILICON FINAL RELEASE SIGN-OFF (0% llama.cpp!)",
+      "file": "tests/silicon/test_silicon_150_v2_signoff.py",
+      "deliverable": "Implement WHISPER ATLAS `v2.0` PURE SILICON FINAL RELEASE SIGN-OFF (0% llama.cpp!) at tests/silicon/test_silicon_150_v2_signoff.py using our NVRTC runtime CUDA bridge (`atlas.silicon.nvrtc_driver.get_driver()`) with ZERO llama.cpp dependency and zero stubs.",
+      "acceptance": "Real executable pytest/cargo test passes on live CUDA/CPU hardware for SILICON-150 (test_silicon_150_v2_signoff) with sealed Ed25519 TEST RECEIPT via runner_cli.py."
+    }
+  ]
+}

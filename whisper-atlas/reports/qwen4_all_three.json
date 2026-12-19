@@ -1,0 +1,81 @@
+{
+  "model": "Qwen4-35B-A3B-Heretic-IQ4_XS.gguf",
+  "size_gb": 33.58,
+  "prompt": "Explain how memory-mapped file loading avoids duplicating model weights in 3 concise bullet points.",
+  "max_tokens": 96,
+  "temperature": 0.0,
+  "atlas": {
+    "supported": true,
+    "import_s": 0.0,
+    "extra_disk_bytes": 0,
+    "extra_disk_gb": 0.0,
+    "load_s": 6.74,
+    "load_info": {
+      "loaded": "Qwen4-35B-A3B-Heretic-IQ4_XS",
+      "device": "gpu-fit(2x)",
+      "dtype": "gguf-native",
+      "load_seconds": 6.73,
+      "vram_mb": 0.0
+    },
+    "run1": {
+      "total_s": 6.93,
+      "ttft_ms": 1415.3,
+      "tokens": 96,
+      "chars": 447,
+      "tok_per_sec": 17.41,
+      "gpu_used_mb": [
+        977.5,
+        977.5
+      ]
+    },
+    "run2": {
+      "total_s": 3.55,
+      "ttft_ms": 130.1,
+      "tokens": 96,
+      "chars": 447,
+      "tok_per_sec": 28.09,
+      "gpu_used_mb": [
+        977.5,
+        977.5
+      ]
+    }
+  },
+  "llamacpp": {
+    "supported": true,
+    "import_s": 0.0,
+    "extra_disk_bytes": 0,
+    "extra_disk_gb": 0.0,
+    "load_s": 3.29,
+    "run1": {
+      "total_s": 5.4,
+      "ttft_ms": 1058.3,
+      "tokens": 94,
+      "chars": 429,
+      "tok_per_sec": 21.63,
+      "gpu_used_mb": [
+        977.5,
+        977.5
+      ]
+    },
+    "run2": {
+      "total_s": 4.97,
+      "ttft_ms": 154.6,
+      "tokens": 94,
+      "chars": 429,
+      "tok_per_sec": 19.51,
+      "gpu_used_mb": [
+        977.5,
+        977.5
+      ]
+    }
+  },
+  "ollama": {
+    "ollama_version": "0.40.16",
+    "supported": false,
+    "import_s": 96.97,
+    "extra_disk_bytes": 33578447981,
+    "extra_disk_gb": 33.58,
+    "error": "preload failed: HTTP Error 500: Internal Server Error"
+  },
+  "final_ollama_models_bytes": 633
+}

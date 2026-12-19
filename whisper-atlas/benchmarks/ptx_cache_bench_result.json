@@ -1,0 +1,128 @@
+{
+  "schema": "atlas.ptx-startup/v1",
+  "device": 0,
+  "arch": "compute_86",
+  "gpu": "NVIDIA GeForce RTX 3050",
+  "samples": [
+    {
+      "cold": {
+        "pid": 304656,
+        "device": 0,
+        "arch": "compute_86",
+        "cache_present_before": false,
+        "ptx_sha256": "9f126f617f11c06f30b29f3e7a1805d6db1753b6067e6e2aeb6a16e827801859",
+        "ptx_bytes": 968,
+        "bridge_setup_ms": 58.4487,
+        "compile_or_disk_read_ms": 20.2192,
+        "module_and_buffers_ms": 18.4485,
+        "first_launch_ms": 0.1175,
+        "startup_ms": 97.2339,
+        "verified_elements": 513,
+        "process_wall_ms": 2080.7772
+      },
+      "warm": {
+        "pid": 420728,
+        "device": 0,
+        "arch": "compute_86",
+        "cache_present_before": true,
+        "ptx_sha256": "9f126f617f11c06f30b29f3e7a1805d6db1753b6067e6e2aeb6a16e827801859",
+        "ptx_bytes": 968,
+        "bridge_setup_ms": 58.7097,
+        "compile_or_disk_read_ms": 0.486,
+        "module_and_buffers_ms": 19.4035,
+        "first_launch_ms": 0.5483,
+        "startup_ms": 79.1475,
+        "verified_elements": 513,
+        "process_wall_ms": 2350.1184
+      },
+      "cache_file": "C:\\Users\\Kelly\\.atlas\\ptx_cache\\437cf87fc438392ad489f6d4.ptx"
+    },
+    {
+      "cold": {
+        "pid": 430284,
+        "device": 0,
+        "arch": "compute_86",
+        "cache_present_before": false,
+        "ptx_sha256": "9f126f617f11c06f30b29f3e7a1805d6db1753b6067e6e2aeb6a16e827801859",
+        "ptx_bytes": 968,
+        "bridge_setup_ms": 53.8284,
+        "compile_or_disk_read_ms": 20.7777,
+        "module_and_buffers_ms": 18.0704,
+        "first_launch_ms": 0.6634,
+        "startup_ms": 93.3399,
+        "verified_elements": 513,
+        "process_wall_ms": 1893.6951
+      },
+      "warm": {
+        "pid": 151728,
+        "device": 0,
+        "arch": "compute_86",
+        "cache_present_before": true,
+        "ptx_sha256": "9f126f617f11c06f30b29f3e7a1805d6db1753b6067e6e2aeb6a16e827801859",
+        "ptx_bytes": 968,
+        "bridge_setup_ms": 52.4572,
+        "compile_or_disk_read_ms": 0.3375,
+        "module_and_buffers_ms": 15.5407,
+        "first_launch_ms": 0.2975,
+        "startup_ms": 68.6329,
+        "verified_elements": 513,
+        "process_wall_ms": 1861.6697
+      },
+      "cache_file": "C:\\Users\\Kelly\\.atlas\\ptx_cache\\dc982c7dee1d77de190fc3d5.ptx"
+    },
+    {
+      "cold": {
+        "pid": 66008,
+        "device": 0,
+        "arch": "compute_86",
+        "cache_present_before": false,
+        "ptx_sha256": "9f126f617f11c06f30b29f3e7a1805d6db1753b6067e6e2aeb6a16e827801859",
+        "ptx_bytes": 968,
+        "bridge_setup_ms": 46.571,
+        "compile_or_disk_read_ms": 17.3477,
+        "module_and_buffers_ms": 20.3005,
+        "first_launch_ms": 0.116,
+        "startup_ms": 84.3352,
+        "verified_elements": 513,
+        "process_wall_ms": 1888.9706
+      },
+      "warm": {
+        "pid": 403788,
+        "device": 0,
+        "arch": "compute_86",
+        "cache_present_before": true,
+        "ptx_sha256": "9f126f617f11c06f30b29f3e7a1805d6db1753b6067e6e2aeb6a16e827801859",
+        "ptx_bytes": 968,
+        "bridge_setup_ms": 51.8144,
+        "compile_or_disk_read_ms": 0.3618,
+        "module_and_buffers_ms": 16.3093,
+        "first_launch_ms": 0.7421,
+        "startup_ms": 69.2276,
+        "verified_elements": 513,
+        "process_wall_ms": 1881.9271
+      },
+      "cache_file": "C:\\Users\\Kelly\\.atlas\\ptx_cache\\b8056600bbc938fbc744c535.ptx"
+    }
+  ],
+  "median": {
+    "cold": {
+      "bridge_setup_ms": 53.8284,
+      "compile_or_disk_read_ms": 20.2192,
+      "module_and_buffers_ms": 18.4485,
+      "first_launch_ms": 0.1175,
+      "startup_ms": 93.3399,
+      "process_wall_ms": 1893.6951
+    },
+    "warm": {
+      "bridge_setup_ms": 52.4572,
+      "compile_or_disk_read_ms": 0.3618,
+      "module_and_buffers_ms": 16.3093,
+      "first_launch_ms": 0.5483,
+      "startup_ms": 69.2276,
+      "process_wall_ms": 1881.9271
+    }
+  },
+  "startup_speedup": 1.3483047223939586,
+  "scope": "fresh-process NVRTC bridge construction, PTX compile/read, module load and first launch after CUDA architecture discovery; process_wall includes Python imports/verification; no cold OS cache guarantee",
+  "private_cache_entries_removed": true
+}

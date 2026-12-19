@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ATLAS Live Runtime</title>
+  <link rel="stylesheet" href="/css/atlas_live_ui.css">
+  <script src="/js/atlas_live_ui.js" defer></script>
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">WHISPER ATLAS · LOCAL INFERENCE</p><h1>Runtime pulse</h1></div>
+    <div class="status"><span id="pulse" class="pulse"></span><span id="connection">Connecting</span></div>
+  </header>
+  <main>
+    <section class="cards" aria-label="Runtime metrics">
+      <article class="card"><p>Generation speed</p><strong id="tok-s">—</strong><small>tokens per second · last request</small></article>
+      <article class="card"><p>Requests in flight</p><strong id="requests">—</strong><small id="request-total">total requests —</small></article>
+      <article class="card"><p>KV cache</p><strong id="kv-state">—</strong><small id="kv-detail">Waiting for telemetry</small></article>
+      <article class="card"><p>Backend</p><strong id="backend">—</strong><small id="uptime">Uptime —</small></article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">DEVICE MEMORY</p><h2>GPU telemetry</h2></div><span id="gpu-count" class="badge">—</span></div>
+      <div id="gpu-list" class="gpu-list"><p class="muted">Waiting for hardware telemetry…</p></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">CACHE ALLOCATION</p><h2>Per-model KV state</h2></div><span id="sample-time" class="muted">—</span></div>
+      <div id="kv-models" class="kv-models"><p class="muted">Waiting for model telemetry…</p></div>
+      <p class="footnote">KV bytes are counted from live key/value tensors. Inactive or unsupported caches are reported as such.</p>
+    </section>
+    <section class="panel chart-panel">
+      <div class="panel-head"><div><p class="eyebrow">RECENT SAMPLES</p><h2>Tokens per second</h2></div><span class="muted">Rolling 60 seconds</span></div>
+      <canvas id="rate-chart" width="900" height="180" aria-label="Generation speed history"></canvas>
+    </section>
+    <footer>Refreshes every second · <a href="/">Full ATLAS console</a></footer>
+  </main>
+</body>
+</html>

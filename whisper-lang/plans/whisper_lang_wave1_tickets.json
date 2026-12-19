@@ -1,0 +1,1158 @@
+{
+  "project": "Whisper Lang Wave 1 (Standalone Compiler, VM, Native .exe Build, pyimport, Stdlib, CLI, Pkg & LSP)",
+  "ticket_count": 115,
+  "total_points": 38535,
+  "id_range": "WHISP-001..WHISP-115",
+  "tickets": [
+    {
+      "id": "WHISP-001",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 330,
+      "title": "Formal Whisper (.wh) language specification",
+      "file": "docs/SPEC.md",
+      "deliverable": "Versioned grammar & semantics covering lexical rules, indentation, expressions, types, ownership, pyimport, and execution.",
+      "acceptance": "pytest tests/test_whisp_001_spec.py validates grammar coverage and positive/negative syntax corpus."
+    },
+    {
+      "id": "WHISP-002",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 330,
+      "title": "Syntax conventions & operator precedence table",
+      "file": "whisper_lang/spec_rules.py",
+      "deliverable": "Machine-readable keyword list, precedence levels, indentation rules, and string interpolation grammar.",
+      "acceptance": "pytest tests/test_whisp_002_syntax_rules.py verifies unambiguous precedence and keyword uniqueness."
+    },
+    {
+      "id": "WHISP-003",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 330,
+      "title": "Feature compatibility matrix (implemented vs deferred)",
+      "file": "whisper_lang/compat_matrix.py",
+      "deliverable": "Honest machine-readable matrix tracking implemented, experimental, and deferred Whisper features.",
+      "acceptance": "pytest tests/test_whisp_003_compat.py ensures no unimplemented feature is marked supported."
+    },
+    {
+      "id": "WHISP-004",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 330,
+      "title": "Language version & feature flag policy",
+      "file": "whisper_lang/version_policy.py",
+      "deliverable": "Edition/version parser and experimental feature-flag checker with clear diagnostics.",
+      "acceptance": "pytest tests/test_whisp_004_version.py rejects unknown flags and unsupported editions cleanly."
+    },
+    {
+      "id": "WHISP-005",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 330,
+      "title": "Machine-readable conformance fixture harness",
+      "file": "tests/conformance_harness.py",
+      "deliverable": "Load .wh conformance cases (source, expected stdout/exit/error code) for both VM and native compiler.",
+      "acceptance": "pytest tests/test_whisp_005_harness.py runs fixture loader and verifies pass/fail reporting."
+    },
+    {
+      "id": "WHISP-006",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "UTF-8 source manager & span table",
+      "file": "whisper_lang/frontend/source_mgr.py",
+      "deliverable": "Load .wh files, validate UTF-8, map byte offsets to exact (file_id, line, col) spans.",
+      "acceptance": "pytest tests/test_whisp_006_source_mgr.py verifies multi-line Unicode span accuracy."
+    },
+    {
+      "id": "WHISP-007",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Lexer: identifiers, keywords & Unicode rules",
+      "file": "whisper_lang/frontend/tokens.py",
+      "deliverable": "Token definitions for all Whisper keywords (let, var, fun, type, enum, trait, match, async, await, pyimport, etc.).",
+      "acceptance": "pytest tests/test_whisp_007_tokens.py validates every keyword and identifier boundary."
+    },
+    {
+      "id": "WHISP-008",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Lexer: numeric, bool, string & interpolation literals",
+      "file": "whisper_lang/frontend/literals.py",
+      "deliverable": "Tokenize int/hex/bin/float, bool, null, escaped strings, and '{expr}' string interpolation segments.",
+      "acceptance": "pytest tests/test_whisp_008_literals.py decodes valid literals and rejects malformed escapes safely."
+    },
+    {
+      "id": "WHISP-009",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Indentation-aware Whisper lexer (INDENT/DEDENT)",
+      "file": "whisper_lang/frontend/lexer.py",
+      "deliverable": "Full indentation-sensitive tokenizer emitting INDENT/DEDENT/NEWLINE tokens with exact source spans.",
+      "acceptance": "pytest tests/test_whisp_009_lexer.py handles nested blocks and reports inconsistent indentation."
+    },
+    {
+      "id": "WHISP-010",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Lexer error recovery & regression suite",
+      "file": "tests/test_whisp_010_lexer_recovery.py",
+      "deliverable": "Ensure one invalid token does not stop lexing subsequent independent errors in the same file.",
+      "acceptance": "pytest tests/test_whisp_010_lexer_recovery.py collects multiple distinct lexical diagnostics per file."
+    },
+    {
+      "id": "WHISP-011",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "AST node definitions & debug printer",
+      "file": "whisper_lang/frontend/ast_nodes.py",
+      "deliverable": "Typed AST dataclasses for all expressions, statements, declarations, types, patterns, and source spans.",
+      "acceptance": "pytest tests/test_whisp_011_ast.py verifies AST traversal and deterministic pretty-print."
+    },
+    {
+      "id": "WHISP-012",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Pratt expression parser (arithmetic, logic, pipe |>)",
+      "file": "whisper_lang/frontend/expr_parser.py",
+      "deliverable": "Parse binary, unary, comparison, logical, null-coalescing (??), and pipe (|>) expressions with exact precedence.",
+      "acceptance": "pytest tests/test_whisp_012_expr_parser.py matches precedence AST fixtures."
+    },
+    {
+      "id": "WHISP-013",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Calls, named args, member access & optional chaining (?.)",
+      "file": "whisper_lang/frontend/call_parser.py",
+      "deliverable": "Parse function calls, keyword args, member access, indexing, and safe ?. optional chaining.",
+      "acceptance": "pytest tests/test_whisp_013_call_parser.py parses deeply nested call/member chains."
+    },
+    {
+      "id": "WHISP-014",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Collection literals, ranges & comprehensions parser",
+      "file": "whisper_lang/frontend/collection_parser.py",
+      "deliverable": "Parse lists, tuples, maps, ranges (1..10), and list comprehensions.",
+      "acceptance": "pytest tests/test_whisp_014_collections.py validates collection AST shapes."
+    },
+    {
+      "id": "WHISP-015",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Expression parser error recovery & diagnostics",
+      "file": "tests/test_whisp_015_expr_diag.py",
+      "deliverable": "Report missing operands, unclosed delimiters, and expected-token hints with exact spans.",
+      "acceptance": "pytest tests/test_whisp_015_expr_diag.py passes positive & malformed expression fixtures."
+    },
+    {
+      "id": "WHISP-016",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Statement parser: let/var declarations & assignments",
+      "file": "whisper_lang/frontend/stmt_parser.py",
+      "deliverable": "Parse immutable bindings (x = 1 / let x = 1), mutable var bindings, and compound assignments (+=, -=).",
+      "acceptance": "pytest tests/test_whisp_016_stmt_parser.py preserves mutability and optional type annotations."
+    },
+    {
+      "id": "WHISP-017",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Control-flow parser: if/elif/else, for, while, break, continue",
+      "file": "whisper_lang/frontend/control_parser.py",
+      "deliverable": "Parse nested conditionals, for-in loops, while loops, and control-flow statements.",
+      "acceptance": "pytest tests/test_whisp_017_control_parser.py validates nested block parsing."
+    },
+    {
+      "id": "WHISP-018",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Function & lambda declaration parser",
+      "file": "whisper_lang/frontend/fn_parser.py",
+      "deliverable": "Parse fun declarations, typed/untyped params, defaults, return types, bodies, and arrow lambdas (x => x*2).",
+      "acceptance": "pytest tests/test_whisp_018_fn_parser.py validates signatures, defaults, and lambdas."
+    },
+    {
+      "id": "WHISP-019",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Modules, imports & pyimport syntax parser",
+      "file": "whisper_lang/frontend/module_parser.py",
+      "deliverable": "Parse import, from..import, pub visibility, and Day-1 `pyimport module [as alias]` declarations.",
+      "acceptance": "pytest tests/test_whisp_019_module_parser.py parses local and pyimport statements cleanly."
+    },
+    {
+      "id": "WHISP-020",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Structs (type) & methods parser",
+      "file": "whisper_lang/frontend/struct_parser.py",
+      "deliverable": "Parse type Person: fields and impl/method blocks.",
+      "acceptance": "pytest tests/test_whisp_020_struct_parser.py produces complete struct & method ASTs."
+    },
+    {
+      "id": "WHISP-021",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Enums & pattern matching (match) parser",
+      "file": "whisper_lang/frontend/match_parser.py",
+      "deliverable": "Parse algebraic enum variants and match arms with bindings, literals, wildcards, and guards.",
+      "acceptance": "pytest tests/test_whisp_021_match_parser.py validates nested match patterns."
+    },
+    {
+      "id": "WHISP-022",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Traits, impls & generic type parameters parser",
+      "file": "whisper_lang/frontend/trait_parser.py",
+      "deliverable": "Parse trait declarations, impl blocks, and <T: Bound> generic parameter lists.",
+      "acceptance": "pytest tests/test_whisp_022_trait_parser.py parses nested generics unambiguously."
+    },
+    {
+      "id": "WHISP-023",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Async/await & spawn concurrency syntax parser",
+      "file": "whisper_lang/frontend/async_parser.py",
+      "deliverable": "Parse async fun, await expr, and spawn expr distinctly from sync calls.",
+      "acceptance": "pytest tests/test_whisp_023_async_parser.py verifies async AST representation."
+    },
+    {
+      "id": "WHISP-024",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Unified Whisper recursive-descent + Pratt parser",
+      "file": "whisper_lang/frontend/parser.py",
+      "deliverable": "Assemble complete .wh file parser combining all expression, statement, and declaration parsers.",
+      "acceptance": "pytest tests/test_whisp_024_full_parser.py parses complete multi-function .wh programs."
+    },
+    {
+      "id": "WHISP-025",
+      "epic": "Group A \u2014 Spec & Frontend",
+      "tier": "M",
+      "points": 335,
+      "title": "Rust whisper_core lexer & token FFI mirror",
+      "file": "whisper_core/src/lexer.rs",
+      "deliverable": "Implement high-speed Rust UTF-8 indentation lexer in whisper_core matching Python frontend tokens.",
+      "acceptance": "cargo test lexer passes all token & indentation tests in whisper_core."
+    },
+    {
+      "id": "WHISP-026",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Hierarchical symbol tables & lexical scopes",
+      "file": "whisper_lang/sema/symbols.py",
+      "deliverable": "Implement nested lexical scopes for variables, functions, structs, enums, traits, and modules.",
+      "acceptance": "pytest tests/test_whisp_026_symbols.py resolves shadowed and nested symbols accurately."
+    },
+    {
+      "id": "WHISP-027",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Identifier resolution & duplicate/undefined diagnostics",
+      "file": "whisper_lang/sema/resolver.py",
+      "deliverable": "Resolve every identifier to its declaration and report undefined/duplicate names with spans.",
+      "acceptance": "pytest tests/test_whisp_027_resolver.py rejects undefined and duplicate declarations."
+    },
+    {
+      "id": "WHISP-028",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Cross-file module & package import resolver",
+      "file": "whisper_lang/sema/module_resolver.py",
+      "deliverable": "Resolve cross-file .wh imports from source roots & package manifests without IDE assistance.",
+      "acceptance": "pytest tests/test_whisp_028_module_resolver.py resolves multi-file imports and detects cycles."
+    },
+    {
+      "id": "WHISP-029",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Public/private visibility enforcement",
+      "file": "whisper_lang/sema/visibility.py",
+      "deliverable": "Enforce pub vs private symbol access across module boundaries.",
+      "acceptance": "pytest tests/test_whisp_029_visibility.py rejects private cross-module references."
+    },
+    {
+      "id": "WHISP-030",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Primitive & compound type representations",
+      "file": "whisper_lang/sema/types.py",
+      "deliverable": "Define Int, Float, Bool, String, Unit, List<T>, Map<K,V>, Tuple, Option<T>, Result<T,E>, Struct, Enum, Fn, PyObject.",
+      "acceptance": "pytest tests/test_whisp_030_types.py verifies structural equality and formatting."
+    },
+    {
+      "id": "WHISP-031",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Local type inference engine (Hindley-Milner-lite)",
+      "file": "whisper_lang/sema/infer.py",
+      "deliverable": "Infer local variable, collection, and lambda types from initializers and usage constraints.",
+      "acceptance": "pytest tests/test_whisp_031_infer.py infers types without redundant annotations."
+    },
+    {
+      "id": "WHISP-032",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Static type checker & expected-vs-actual diagnostics",
+      "file": "whisper_lang/sema/typecheck.py",
+      "deliverable": "Validate arithmetic, boolean conditions, assignments, calls, returns, and member access.",
+      "acceptance": "pytest tests/test_whisp_032_typecheck.py rejects type mismatches with exact expected/actual spans."
+    },
+    {
+      "id": "WHISP-033",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Null-safety & Optional (T?, ?., ??) checker",
+      "file": "whisper_lang/sema/null_safety.py",
+      "deliverable": "Reject unchecked access on Option<T> and allow safe narrowing after null checks or ?./??.",
+      "acceptance": "pytest tests/test_whisp_033_null_safety.py blocks unsafe optional dereference and allows narrowed access."
+    },
+    {
+      "id": "WHISP-034",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Immutability-by-default & var mutability checker",
+      "file": "whisper_lang/sema/mutability.py",
+      "deliverable": "Reject reassignment to immutable bindings and validate mutable var updates.",
+      "acceptance": "pytest tests/test_whisp_034_mutability.py rejects immutable reassignment cleanly."
+    },
+    {
+      "id": "WHISP-035",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Generic function & struct instantiation",
+      "file": "whisper_lang/sema/generics.py",
+      "deliverable": "Monomorphize/substitute generic type parameters with bound checking.",
+      "acceptance": "pytest tests/test_whisp_035_generics.py instantiates generic functions over Int and String."
+    },
+    {
+      "id": "WHISP-036",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Trait definition & implementation checker",
+      "file": "whisper_lang/sema/traits.py",
+      "deliverable": "Validate that impl blocks implement every required trait method with matching signatures.",
+      "acceptance": "pytest tests/test_whisp_036_traits.py rejects missing or mismatched trait methods."
+    },
+    {
+      "id": "WHISP-037",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Result<T, E> & ? error propagation checker",
+      "file": "whisper_lang/sema/results.py",
+      "deliverable": "Validate Ok/Error constructors and ? propagation inside Result-returning functions.",
+      "acceptance": "pytest tests/test_whisp_037_results.py rejects ? inside non-Result functions."
+    },
+    {
+      "id": "WHISP-038",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Tagged union narrowing checker",
+      "file": "whisper_lang/sema/unions.py",
+      "deliverable": "Support finite tagged unions with type narrowing inside match branches.",
+      "acceptance": "pytest tests/test_whisp_038_unions.py rejects operations on un-narrowed unions."
+    },
+    {
+      "id": "WHISP-039",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Pattern-match exhaustiveness & unreachable-arm checker",
+      "file": "whisper_lang/sema/exhaustiveness.py",
+      "deliverable": "Verify match expressions cover every enum/union variant and flag unreachable arms.",
+      "acceptance": "pytest tests/test_whisp_039_exhaustiveness.py catches missing enum variants."
+    },
+    {
+      "id": "WHISP-040",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Scoped ownership & use-after-move checker",
+      "file": "whisper_lang/sema/ownership.py",
+      "deliverable": "Track move/copy semantics for resource-owning types and reject use-after-move.",
+      "acceptance": "pytest tests/test_whisp_040_ownership.py rejects use-after-move on owned resources."
+    },
+    {
+      "id": "WHISP-041",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Immutable & exclusive mutable borrow checker subset",
+      "file": "whisper_lang/sema/borrows.py",
+      "deliverable": "Enforce multiple &T or single exclusive &mut T within local scopes.",
+      "acceptance": "pytest tests/test_whisp_041_borrows.py rejects simultaneous mutable and immutable borrows."
+    },
+    {
+      "id": "WHISP-042",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Deterministic resource cleanup (drop scope) insertion",
+      "file": "whisper_lang/sema/drop_scopes.py",
+      "deliverable": "Insert deterministic scope-exit cleanup points for owned handles on normal and error returns.",
+      "acceptance": "pytest tests/test_whisp_042_drop_scopes.py guarantees destructors run exactly once."
+    },
+    {
+      "id": "WHISP-043",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Ownership & borrow diagnostic renderer",
+      "file": "whisper_lang/sema/ownership_diag.py",
+      "deliverable": "Emit clear multi-span diagnostics showing original move/borrow site and conflicting use.",
+      "acceptance": "pytest tests/test_whisp_043_ownership_diag.py verifies dual-span error messages."
+    },
+    {
+      "id": "WHISP-044",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Control-flow & definite-return validator",
+      "file": "whisper_lang/sema/flow_check.py",
+      "deliverable": "Detect missing return paths, unreachable statements, and break/continue outside loops.",
+      "acceptance": "pytest tests/test_whisp_044_flow_check.py rejects invalid break and missing returns."
+    },
+    {
+      "id": "WHISP-045",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Compile-time constant evaluator",
+      "file": "whisper_lang/sema/const_eval.py",
+      "deliverable": "Evaluate pure constant arithmetic/boolean/string expressions at compile time safely.",
+      "acceptance": "pytest tests/test_whisp_045_const_eval.py folds constants and rejects side-effectful consts."
+    },
+    {
+      "id": "WHISP-046",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Typed Semantic AST (HIR) annotator",
+      "file": "whisper_lang/sema/hir.py",
+      "deliverable": "Attach resolved symbols, inferred types, and drop plans onto AST nodes for downstream IR.",
+      "acceptance": "pytest tests/test_whisp_046_hir.py produces fully typed HIR ready for lowering."
+    },
+    {
+      "id": "WHISP-047",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Rich Rust-style source diagnostic renderer",
+      "file": "whisper_lang/sema/diagnostics.py",
+      "deliverable": "Render color/plain error messages with line numbers, carets (^^^), error codes, and fix hints.",
+      "acceptance": "pytest tests/test_whisp_047_diagnostics.py verifies exact caret alignment on multi-line code."
+    },
+    {
+      "id": "WHISP-048",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Semantic analysis pipeline driver (`whisper check`)",
+      "file": "whisper_lang/sema/pipeline.py",
+      "deliverable": "Connect source_mgr -> lexer -> parser -> resolver -> typecheck -> ownership -> flow_check.",
+      "acceptance": "pytest tests/test_whisp_048_pipeline.py checks valid and invalid multi-file projects."
+    },
+    {
+      "id": "WHISP-049",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Rust whisper_core AST & type checker mirror",
+      "file": "whisper_core/src/typecheck.rs",
+      "deliverable": "Implement core primitive type checking and span diagnostics in Rust whisper_core.",
+      "acceptance": "cargo test typecheck passes positive & negative type fixtures."
+    },
+    {
+      "id": "WHISP-050",
+      "epic": "Group B \u2014 Types, Ownership & Semantics",
+      "tier": "M",
+      "points": 335,
+      "title": "Positive & negative semantic regression suite",
+      "file": "tests/test_whisp_050_sema_regression.py",
+      "deliverable": "Comprehensive 40+ case regression suite covering types, nulls, mutability, ownership, and match.",
+      "acceptance": "pytest tests/test_whisp_050_sema_regression.py passes all positive and negative cases."
+    },
+    {
+      "id": "WHISP-051",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Typed SSA Intermediate Representation (WIR) spec",
+      "file": "whisper_lang/ir/wir.py",
+      "deliverable": "Define typed WIR instructions, basic blocks, terminators, functions, and module container.",
+      "acceptance": "pytest tests/test_whisp_051_wir.py constructs and pretty-prints valid WIR modules."
+    },
+    {
+      "id": "WHISP-052",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "HIR-to-WIR expression & call lowering",
+      "file": "whisper_lang/ir/lower_expr.py",
+      "deliverable": "Lower literals, arithmetic, comparisons, calls, structs, collections, and pipes into WIR.",
+      "acceptance": "pytest tests/test_whisp_052_lower_expr.py verifies lowered WIR instruction sequences."
+    },
+    {
+      "id": "WHISP-053",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "HIR-to-WIR control-flow & match lowering",
+      "file": "whisper_lang/ir/lower_cfg.py",
+      "deliverable": "Lower if/elif/else, while, for, break, continue, and match into clean basic-block CFGs.",
+      "acceptance": "pytest tests/test_whisp_053_lower_cfg.py produces valid terminating CFGs."
+    },
+    {
+      "id": "WHISP-054",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "HIR-to-WIR function & module lowering",
+      "file": "whisper_lang/ir/lower_module.py",
+      "deliverable": "Lower complete multi-function .wh modules into verified WIR.",
+      "acceptance": "pytest tests/test_whisp_054_lower_module.py lowers multi-function fixtures cleanly."
+    },
+    {
+      "id": "WHISP-055",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "WIR verifier (types, SSA defs & block terminators)",
+      "file": "whisper_lang/ir/verifier.py",
+      "deliverable": "Validate instruction operand types, dominated SSA uses, and block termination before codegen.",
+      "acceptance": "pytest tests/test_whisp_055_verifier.py rejects deliberately malformed WIR."
+    },
+    {
+      "id": "WHISP-056",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "WIR optimizer: constant folding & algebraic simplify",
+      "file": "whisper_lang/ir/opt_const.py",
+      "deliverable": "Fold constant WIR operations while preserving observable semantics.",
+      "acceptance": "pytest tests/test_whisp_056_opt_const.py proves identical outputs pre- and post-fold."
+    },
+    {
+      "id": "WHISP-057",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "WIR optimizer: dead-code elimination & basic inlining",
+      "file": "whisper_lang/ir/opt_dce.py",
+      "deliverable": "Eliminate unreachable blocks and unused pure ops; inline small pure functions safely.",
+      "acceptance": "pytest tests/test_whisp_057_opt_dce.py preserves side effects and shrinks IR size."
+    },
+    {
+      "id": "WHISP-058",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Runtime value model & call frame stack",
+      "file": "whisper_lang/vm/values.py",
+      "deliverable": "Represent Whisper runtime values (Int, Float, Bool, Str, List, Map, Struct, Enum, Option, Result, PyObject).",
+      "acceptance": "pytest tests/test_whisp_058_values.py verifies equality, hashing, and formatting."
+    },
+    {
+      "id": "WHISP-059",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Whisper Tree/IR Interpreter & expression evaluator",
+      "file": "whisper_lang/vm/interpreter.py",
+      "deliverable": "Execute expressions, functions, recursion, closures, structs, enums, match, and Result/? propagation.",
+      "acceptance": "pytest tests/test_whisp_059_interpreter.py runs multi-function programs with exact outputs."
+    },
+    {
+      "id": "WHISP-060",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Console I/O & string interpolation runtime",
+      "file": "whisper_lang/vm/console_io.py",
+      "deliverable": "Implement print(), input(), format(), and runtime string interpolation with clean error handling.",
+      "acceptance": "pytest tests/test_whisp_060_console_io.py runs Hello World and formatted output."
+    },
+    {
+      "id": "WHISP-061",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Interactive Whisper REPL (`whisper repl`)",
+      "file": "whisper_lang/vm/repl.py",
+      "deliverable": "Persistent interactive terminal REPL preserving variables, functions, and :type/:ast/:quit commands.",
+      "acceptance": "pytest tests/test_whisp_061_repl.py evaluates multi-line sessions cleanly."
+    },
+    {
+      "id": "WHISP-062",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Backend target abstraction & target triples",
+      "file": "whisper_lang/codegen/target.py",
+      "deliverable": "Target-independent codegen contract supporting native Windows/Linux/macOS and WASM targets.",
+      "acceptance": "pytest tests/test_whisp_062_target.py reports target capabilities and rejects unsupported targets."
+    },
+    {
+      "id": "WHISP-063",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Native C11/Rust AOT code generator (expressions & fns)",
+      "file": "whisper_lang/codegen/native_gen.py",
+      "deliverable": "Translate typed WIR functions, arithmetic, calls, strings, and structs into clean native C/Rust source.",
+      "acceptance": "pytest tests/test_whisp_063_native_gen.py generates valid compilable native code."
+    },
+    {
+      "id": "WHISP-064",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Native control-flow, collections & Result codegen",
+      "file": "whisper_lang/codegen/native_cfg.py",
+      "deliverable": "Emit native loops, branches, dynamic arrays, and Result/Option handling.",
+      "acceptance": "pytest tests/test_whisp_064_native_cfg.py compiles branching & looping programs."
+    },
+    {
+      "id": "WHISP-065",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Native executable builder & linker (`whisper build`)",
+      "file": "whisper_lang/codegen/linker.py",
+      "deliverable": "Compile generated native code via local rustc/cc into a real standalone runnable .exe binary (debug & release).",
+      "acceptance": "pytest tests/test_whisp_065_linker.py compiles a .wh program to a standalone .exe and executes it."
+    },
+    {
+      "id": "WHISP-066",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Debug info & source-line mapping for native builds",
+      "file": "whisper_lang/codegen/debug_info.py",
+      "deliverable": "Emit #line / debug symbol mappings and debug vs release optimization flags.",
+      "acceptance": "pytest tests/test_whisp_066_debug_info.py verifies both debug and release builds match semantics."
+    },
+    {
+      "id": "WHISP-067",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "WebAssembly (WAT/WASM) backend alpha subset",
+      "file": "whisper_lang/codegen/wasm_gen.py",
+      "deliverable": "Compile numeric & control-flow Whisper functions into valid WebAssembly Text (WAT) / binary .wasm.",
+      "acceptance": "pytest tests/test_whisp_067_wasm_gen.py validates generated WASM module header & sections."
+    },
+    {
+      "id": "WHISP-068",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Rust whisper_core bytecode VM engine",
+      "file": "whisper_core/src/vm.rs",
+      "deliverable": "Implement stack/register bytecode VM in Rust whisper_core for high-speed execution.",
+      "acceptance": "cargo test vm executes arithmetic, loops, and function calls in whisper_core."
+    },
+    {
+      "id": "WHISP-069",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Interpreter vs Native Executable equivalence suite",
+      "file": "tests/test_whisp_069_equivalence.py",
+      "deliverable": "Run 15 shared .wh programs under BOTH `whisper run` and compiled `whisper build` .exe and assert identical stdout/exit.",
+      "acceptance": "pytest tests/test_whisp_069_equivalence.py proves 100% output equivalence."
+    },
+    {
+      "id": "WHISP-070",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Compiler & native runtime benchmark suite",
+      "file": "benchmarks/bench_whisper_lang.py",
+      "deliverable": "Measure lex/parse/typecheck/compile time, binary size, and Fibonacci/loop runtime vs Python.",
+      "acceptance": "pytest tests/test_whisp_070_bench.py runs benchmark and validates JSON metrics."
+    },
+    {
+      "id": "WHISP-071",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Runtime error reporting with stack traces",
+      "file": "whisper_lang/vm/errors.py",
+      "deliverable": "Format runtime panics, division-by-zero, and index-out-of-bounds with .wh file:line stack frames.",
+      "acceptance": "pytest tests/test_whisp_071_runtime_errors.py verifies accurate stack trace frames."
+    },
+    {
+      "id": "WHISP-072",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Incremental compilation cache & fingerprint invalidator",
+      "file": "whisper_lang/codegen/cache.py",
+      "deliverable": "Hash source + dependency graph to skip redundant recompilation of unchanged modules.",
+      "acceptance": "pytest tests/test_whisp_072_cache.py proves cache hit on clean rebuild and invalidation on edit."
+    },
+    {
+      "id": "WHISP-073",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "WIR-to-LLVM-IR text emitter (optional backend)",
+      "file": "whisper_lang/codegen/llvm_ir.py",
+      "deliverable": "Emit well-formed LLVM IR (.ll) text for supported WIR functions as a portable backend target.",
+      "acceptance": "pytest tests/test_whisp_073_llvm_ir.py validates SSA syntax & function signatures."
+    },
+    {
+      "id": "WHISP-074",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Cross-target conformance runner (VM + Native + WAT)",
+      "file": "tests/test_whisp_074_cross_target.py",
+      "deliverable": "Verify shared numeric/control-flow subset across interpreter, native binary, and WAT emitter.",
+      "acceptance": "pytest tests/test_whisp_074_cross_target.py passes all target checks."
+    },
+    {
+      "id": "WHISP-075",
+      "epic": "Group C \u2014 IR, VM & Native Compiler",
+      "tier": "M",
+      "points": 340,
+      "title": "Compile-time recursion & resource guardrails",
+      "file": "whisper_lang/vm/limits.py",
+      "deliverable": "Enforce bounded stack depth and execution step limits to prevent runaway crashes.",
+      "acceptance": "pytest tests/test_whisp_075_limits.py catches infinite recursion cleanly with typed error."
+    },
+    {
+      "id": "WHISP-076",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Day-1 seamless Python interop (`pyimport` bridge)",
+      "file": "whisper_lang/runtime/pyimport.py",
+      "deliverable": "Allow Whisper code to execute `pyimport math`, `pyimport json`, `pyimport torch`, `pyimport atlas` with automatic value marshaling.",
+      "acceptance": "pytest tests/test_whisp_076_pyimport.py calls real Python stdlib & numpy/torch functions from .wh code."
+    },
+    {
+      "id": "WHISP-077",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Python <-> Whisper bidirectional value marshaler",
+      "file": "whisper_lang/runtime/py_marshal.py",
+      "deliverable": "Convert Whisper lists, maps, structs, Option/Result, and callables cleanly across Python boundary.",
+      "acceptance": "pytest tests/test_whisp_077_py_marshal.py round-trips nested dicts, lists, and callbacks."
+    },
+    {
+      "id": "WHISP-078",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Runtime initialization, argv & env API",
+      "file": "whisper_lang/runtime/env.py",
+      "deliverable": "Expose command-line arguments, environment variables, and clean process exit codes.",
+      "acceptance": "pytest tests/test_whisp_078_env.py forwards CLI args into a .wh program."
+    },
+    {
+      "id": "WHISP-079",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Automatic memory & reference-counted heap tracker",
+      "file": "whisper_lang/runtime/memory.py",
+      "deliverable": "Implement deterministic ARC/region resource tracking with allocation stats and leak detection.",
+      "acceptance": "pytest tests/test_whisp_079_memory.py verifies zero retained objects after scope exit."
+    },
+    {
+      "id": "WHISP-080",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Scoped resource cleanup (with/defer handles)",
+      "file": "whisper_lang/runtime/resources.py",
+      "deliverable": "Guarantee file/socket handles close on both normal return and Result Error propagation.",
+      "acceptance": "pytest tests/test_whisp_080_resources.py verifies cleanup on error paths."
+    },
+    {
+      "id": "WHISP-081",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: Collections (List, Map, Set, Iterator)",
+      "file": "whisper_lang/stdlib/collections.py",
+      "deliverable": "Implement map/filter/reduce, push/pop, keys/values, set union/intersect, and bounds-safe indexing.",
+      "acceptance": "pytest tests/test_whisp_081_collections.py passes full collection & pipe-operator tests."
+    },
+    {
+      "id": "WHISP-082",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: UTF-8 Strings & text utilities",
+      "file": "whisper_lang/stdlib/strings.py",
+      "deliverable": "Implement split, join, trim, replace, contains, starts_with, regex match, and Unicode codepoint safety.",
+      "acceptance": "pytest tests/test_whisp_082_strings.py passes Unicode & boundary cases."
+    },
+    {
+      "id": "WHISP-083",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: Math & numeric utilities",
+      "file": "whisper_lang/stdlib/math_lib.py",
+      "deliverable": "Implement trig, exp/log, pow, clamp, min/max, stats, and checked numeric conversions.",
+      "acceptance": "pytest tests/test_whisp_083_math.py matches reference floating-point values."
+    },
+    {
+      "id": "WHISP-084",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: Filesystem & Path API (Result-based)",
+      "file": "whisper_lang/stdlib/fs.py",
+      "deliverable": "Implement read_text, write_text, read_bytes, list_dir, mkdir, exists, path join returning Result<T, FsError>.",
+      "acceptance": "pytest tests/test_whisp_084_fs.py reads/writes real temp files and returns Error on missing paths."
+    },
+    {
+      "id": "WHISP-085",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: JSON parser, serializer & struct codec",
+      "file": "whisper_lang/stdlib/json_lib.py",
+      "deliverable": "Parse/serialize JSON and convert typed Whisper structs to/from JSON returning Result.",
+      "acceptance": "pytest tests/test_whisp_085_json.py round-trips typed structs and rejects bad JSON."
+    },
+    {
+      "id": "WHISP-086",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: Time, Duration & monotonic clock",
+      "file": "whisper_lang/stdlib/time_lib.py",
+      "deliverable": "Implement now_utc, monotonic_ms, Duration arithmetic, and sleep.",
+      "acceptance": "pytest tests/test_whisp_086_time.py validates duration math and monotonic ordering."
+    },
+    {
+      "id": "WHISP-087",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: Networking & HTTP client foundation",
+      "file": "whisper_lang/stdlib/http_lib.py",
+      "deliverable": "Implement Result-returning http.get/post and TCP socket lifecycle with clean close.",
+      "acceptance": "pytest tests/test_whisp_087_http.py calls a real local ephemeral HTTP test server."
+    },
+    {
+      "id": "WHISP-088",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Async task scheduler & await runtime",
+      "file": "whisper_lang/runtime/async_rt.py",
+      "deliverable": "Execute async fun / await / spawn tasks concurrently without blocking the scheduler.",
+      "acceptance": "pytest tests/test_whisp_088_async_rt.py runs concurrent spawned tasks with isolated results."
+    },
+    {
+      "id": "WHISP-089",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Typed bounded Channels & structured TaskGroups",
+      "file": "whisper_lang/runtime/channels.py",
+      "deliverable": "Implement typed bounded send/recv channels and scoped TaskGroups with cancellation propagation.",
+      "acceptance": "pytest tests/test_whisp_089_channels.py passes producer/consumer and cancellation tests."
+    },
+    {
+      "id": "WHISP-090",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "C Foreign Function Interface (FFI) via ctypes",
+      "file": "whisper_lang/runtime/c_ffi.py",
+      "deliverable": "Declare and invoke external C shared-library functions with explicit unsafe/FFI boundaries.",
+      "acceptance": "pytest tests/test_whisp_090_c_ffi.py calls a real C stdlib/shared-lib symbol."
+    },
+    {
+      "id": "WHISP-091",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Native byte buffers & explicit struct layouts",
+      "file": "whisper_lang/runtime/buffers.py",
+      "deliverable": "Implement bounds-checked native ByteBuffer and aligned binary struct packing/unpacking.",
+      "acceptance": "pytest tests/test_whisp_091_buffers.py verifies alignment and out-of-bounds rejection."
+    },
+    {
+      "id": "WHISP-092",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "N-D Tensor & vectorized numeric array module",
+      "file": "whisper_lang/stdlib/tensor.py",
+      "deliverable": "Implement N-D numeric Tensor (shape, dot, matmul, map, sum, mean) with zero-copy NumPy/PyTorch interop.",
+      "acceptance": "pytest tests/test_whisp_092_tensor.py verifies matmul and reductions against reference."
+    },
+    {
+      "id": "WHISP-093",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Whisper ATLAS native client stdlib module",
+      "file": "whisper_lang/stdlib/atlas_client.py",
+      "deliverable": "Built-in `import atlas` module letting .wh scripts query local Whisper ATLAS (127.0.0.1:11435) in 2 lines.",
+      "acceptance": "pytest tests/test_whisp_093_atlas_client.py passes live/local-server contract tests."
+    },
+    {
+      "id": "WHISP-094",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: Core assertions & testing helpers",
+      "file": "whisper_lang/stdlib/assert_lib.py",
+      "deliverable": "Implement assert_eq, assert_ne, assert_true, assert_ok, assert_err with rich diff messages.",
+      "acceptance": "pytest tests/test_whisp_094_assert_lib.py verifies pass and diagnostic failure output."
+    },
+    {
+      "id": "WHISP-095",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: CLI argument parser & subprocess module",
+      "file": "whisper_lang/stdlib/os_lib.py",
+      "deliverable": "Provide safe subprocess capture and CLI flag parsing for writing real CLI apps in Whisper.",
+      "acceptance": "pytest tests/test_whisp_095_os_lib.py runs a real subprocess and parses flags."
+    },
+    {
+      "id": "WHISP-096",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: Crypto hashing & UUID utilities",
+      "file": "whisper_lang/stdlib/crypto_lib.py",
+      "deliverable": "Implement sha256, blake2b, hmac, and uuid4 helpers.",
+      "acceptance": "pytest tests/test_whisp_096_crypto.py matches NIST SHA-256 test vectors."
+    },
+    {
+      "id": "WHISP-097",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib: CSV & TOML parser/writer",
+      "file": "whisper_lang/stdlib/data_formats.py",
+      "deliverable": "Parse and emit CSV and TOML documents returning Result.",
+      "acceptance": "pytest tests/test_whisp_097_data_formats.py round-trips valid CSV & TOML files."
+    },
+    {
+      "id": "WHISP-098",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Stdlib registry & module loader integration",
+      "file": "whisper_lang/stdlib/registry.py",
+      "deliverable": "Wire every stdlib module cleanly into the interpreter and compiler module loader.",
+      "acceptance": "pytest tests/test_whisp_098_stdlib_reg.py imports and calls all stdlib modules from .wh."
+    },
+    {
+      "id": "WHISP-099",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Concurrency & channel safety stress suite",
+      "file": "tests/test_whisp_099_concurrency_stress.py",
+      "deliverable": "Stress test cancellation, closed channels, and 20 concurrent spawned tasks without deadlocks.",
+      "acceptance": "pytest tests/test_whisp_099_concurrency_stress.py completes cleanly with zero races."
+    },
+    {
+      "id": "WHISP-100",
+      "epic": "Group D \u2014 Runtime, Stdlib & pyimport",
+      "tier": "M",
+      "points": 330,
+      "title": "Executable Standard Library Reference docs",
+      "file": "docs/STDLIB.md",
+      "deliverable": "Complete API reference with real .wh examples verified by automated doc-test runner.",
+      "acceptance": "pytest tests/test_whisp_100_stdlib_docs.py executes every code block in docs/STDLIB.md."
+    },
+    {
+      "id": "WHISP-101",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "Unified standalone CLI (`whisper run/build/check/repl`)",
+      "file": "whisper_lang/cli/main.py",
+      "deliverable": "Full standalone CLI working without any IDE: run, build, check, repl, test, fmt, lint, pkg, new, lsp, --version.",
+      "acceptance": "pytest tests/test_whisp_101_cli.py executes every subcommand with clean exit codes."
+    },
+    {
+      "id": "WHISP-102",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "Project scaffolder (`whisper new <name>`)",
+      "file": "whisper_lang/cli/scaffold.py",
+      "deliverable": "Generate console and library Whisper projects with whisper.toml, src/main.wh, and tests/.",
+      "acceptance": "pytest tests/test_whisp_102_scaffold.py generates a project that immediately builds & runs."
+    },
+    {
+      "id": "WHISP-103",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "Package manifest (`whisper.toml`) & lockfile spec",
+      "file": "whisper_lang/pkg/manifest.py",
+      "deliverable": "Parse/validate package name, semver, dependencies, targets, and deterministic whisper.lock.",
+      "acceptance": "pytest tests/test_whisp_103_manifest.py rejects invalid manifests and round-trips lockfiles."
+    },
+    {
+      "id": "WHISP-104",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "Local & archive package resolver (`whisper pkg`)",
+      "file": "whisper_lang/pkg/resolver.py",
+      "deliverable": "Resolve local directory & archive dependencies, verify SHA-256 checksums, reject ZipSlip paths.",
+      "acceptance": "pytest tests/test_whisp_104_pkg_resolver.py installs a local package and rejects corrupted archives."
+    },
+    {
+      "id": "WHISP-105",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "Deterministic idempotent formatter (`whisper fmt`)",
+      "file": "whisper_lang/tools/formatter.py",
+      "deliverable": "Format .wh source files cleanly; guarantee fmt(fmt(x)) == fmt(x) while preserving semantics.",
+      "acceptance": "pytest tests/test_whisp_105_formatter.py proves idempotency and semantic equivalence."
+    },
+    {
+      "id": "WHISP-106",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "Standalone linter (`whisper lint`)",
+      "file": "whisper_lang/tools/linter.py",
+      "deliverable": "Detect unused variables, unreachable code, suspicious shadowing, and redundant expressions.",
+      "acceptance": "pytest tests/test_whisp_106_linter.py catches every rule on positive & negative fixtures."
+    },
+    {
+      "id": "WHISP-107",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in test runner (`whisper test`)",
+      "file": "whisper_lang/tools/test_runner.py",
+      "deliverable": "Discover `test_*` functions in .wh files, execute them, report pass/fail/skip with non-zero exit on failure.",
+      "acceptance": "pytest tests/test_whisp_107_test_runner.py verifies passing and deliberately failing .wh tests."
+    },
+    {
+      "id": "WHISP-108",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "Standalone CLI debugger (breakpoints, step, inspect)",
+      "file": "whisper_lang/tools/debugger.py",
+      "deliverable": "Provide launch, set_breakpoint, pause, step_over, continue, inspect_locals, and call_stack without IDE.",
+      "acceptance": "pytest tests/test_whisp_108_debugger.py hits a breakpoint and inspects local variables."
+    },
+    {
+      "id": "WHISP-109",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "LSP server foundation (`whisper lsp` JSON-RPC)",
+      "file": "whisper_lang/lsp/server.py",
+      "deliverable": "Implement LSP initialize, shutdown, didOpen/didChange/didClose over stdio JSON-RPC.",
+      "acceptance": "pytest tests/test_whisp_109_lsp_init.py completes an LSP handshake with a test client."
+    },
+    {
+      "id": "WHISP-110",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "LSP live syntax & semantic diagnostics",
+      "file": "whisper_lang/lsp/diagnostics.py",
+      "deliverable": "Publish real-time compiler diagnostics on document edit matching `whisper check`.",
+      "acceptance": "pytest tests/test_whisp_110_lsp_diag.py verifies live error updates on broken .wh code."
+    },
+    {
+      "id": "WHISP-111",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "LSP autocomplete & symbol hover",
+      "file": "whisper_lang/lsp/completion.py",
+      "deliverable": "Suggest in-scope symbols, keywords, struct fields, and hover inferred types from real sema.",
+      "acceptance": "pytest tests/test_whisp_111_lsp_complete.py returns accurate completions and hover types."
+    },
+    {
+      "id": "WHISP-112",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "LSP go-to-definition, references & formatting",
+      "file": "whisper_lang/lsp/navigation.py",
+      "deliverable": "Implement textDocument/definition, textDocument/references, and textDocument/formatting.",
+      "acceptance": "pytest tests/test_whisp_112_lsp_nav.py jumps to exact symbol definition line/col."
+    },
+    {
+      "id": "WHISP-113",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "Global `whisper` CLI installer script",
+      "file": "scripts/install_whisper_cli.py",
+      "deliverable": "Install `whisper` launcher cleanly onto user PATH with zero IDE dependency.",
+      "acceptance": "pytest tests/test_whisp_113_install_cli.py verifies launcher generation and --version output."
+    },
+    {
+      "id": "WHISP-114",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "M",
+      "points": 335,
+      "title": "Beginner guide & Language Reference docs",
+      "file": "docs/TUTORIAL.md",
+      "deliverable": "Write installation, Hello World, variables, functions, collections, pyimport, and native build tutorial.",
+      "acceptance": "pytest tests/test_whisp_114_tutorial.py executes every tutorial .wh snippet cleanly."
+    },
+    {
+      "id": "WHISP-115",
+      "epic": "Group E \u2014 Standalone CLI, Pkg & LSP",
+      "tier": "L",
+      "points": 370,
+      "title": "Wave 1 No-IDE Hard Release Gate (Standalone Inventory App)",
+      "file": "tests/test_whisp_115_wave1_gate.py",
+      "deliverable": "Standalone No-IDE Gate: create project -> multi-module typed JSON inventory app -> whisper fmt -> whisper test -> whisper build -> run standalone .exe outside repo.",
+      "acceptance": "pytest tests/test_whisp_115_wave1_gate.py passes all 10 standalone acceptance steps with zero IDE files."
+    }
+  ]
+}

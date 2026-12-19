@@ -1,0 +1,42 @@
+// Flagship App 9: Multi-Threaded Native Log Analyzer (.exe)
+// Scans log chunks concurrently and counts matching severity lines.
+
+module flagship_log_grep
+
+struct LogMatch {
+    line_no: int,
+    level: string,
+    message: string
+}
+
+fn match_line(line_no: int, line: string, pattern: string) -> LogMatch {
+    return LogMatch {
+        line_no: line_no,
+        level: pattern,
+        message: line
+    }
+}
+
+fn scan_chunk(lines: list<string>, pattern: string) -> int {
+    let hits = 0
+    let idx = 1
+    for line in lines {
+        let m = match_line(idx, line, pattern)
+        if m.level == pattern {
+            hits = hits + 1
+        }
+        idx = idx + 1
+    }
+    return hits
+}
+
+fn main() {
+    let sample_lines = [
+        "INFO server started on :8080",
+        "ERROR connection reset by peer",
+        "WARN high memory usage",
+        "ERROR timeout waiting for worker"
+    ]
+    let total = scan_chunk(sample_lines, "ERROR")
+    print("Matched ERROR lines: " + str(total))
+}

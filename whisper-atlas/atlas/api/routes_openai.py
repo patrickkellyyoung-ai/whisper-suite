@@ -309,15 +309,25 @@ def chat_completions(
             if message.get("content") is not None:
                 delta["content"] = message["content"]
             if message.get("tool_calls"):
-                delta["tool_calls"] = [{"index": i, **call}
-                                       for i, call in enumerate(message["tool_calls"])]
+                from atlas.native.text.tool_sse_delta import tool_call_deltas
+
+                for tool_delta in tool_call_deltas(message["tool_calls"]):
+                    delta["tool_calls"] = [tool_delta]
+                    chunk = {
+                        "id": req_id, "object": "chat.completion.chunk", "created": created,
+                        "model": model,
+                        "choices": [{"index": 0, "delta": delta, "finish_reason": None}],
+                    }
+                    yield f"data: {_json.dumps(chunk)}\n\n"
+                    delta = {}
                 finish_reason = "tool_calls"
-            chunk = {
-                "id": req_id, "object": "chat.completion.chunk", "created": created,
-                "model": model,
-                "choices": [{"index": 0, "delta": delta, "finish_reason": None}],
-            }
-            yield f"data: {_json.dumps(chunk)}\n\n"
+            else:
+                chunk = {
+                    "id": req_id, "object": "chat.completion.chunk", "created": created,
+                    "model": model,
+                    "choices": [{"index": 0, "delta": delta, "finish_reason": None}],
+                }
+                yield f"data: {_json.dumps(chunk)}\n\n"
         done_chunk = {
             "id": req_id,
             "object": "chat.completion.chunk",
@@ -494,40 +504,6 @@ def parse_completion_request(payload: _Any) -> CompletionRequest:
         return_token_ids=want_ids)
 
 
-class _StopMatcher:
-    """Streaming stop-sequence matcher: text that might still become a stop is held back.
-
-    ``feed`` returns ``(text_to_emit, stopped)``. A stop sequence is never
-    emitted; once one completes, everything before it is released and the
-    rest (held text included) is discarded. ``flush`` releases whatever was
-    held when generation ends without a stop.
-    """
-
-    def __init__(self, stops: tuple) -> None:
-        self._stops, self._held = stops, ""
-
-    def feed(self, text: str) -> tuple:
-        if not self._stops:
-            return text, False
-        buf = self._held + text
-        hits = [i for i in (buf.find(s) for s in self._stops) if i >= 0]
-        if hits:
-            self._held = ""
-            return buf[:min(hits)], True
-        keep = 0  # longest suffix of buf that is a proper prefix of some stop sequence
-        for s in self._stops:
-            for k in range(min(len(s) - 1, len(buf)), keep, -1):
-                if buf.endswith(s[:k]):
-                    keep = k
-                    break
-        self._held = buf[len(buf) - keep:] if keep else ""
-        return buf[:len(buf) - keep], False
-
-    def flush(self) -> str:
-        held, self._held = self._held, ""
-        return held
-
-
 class GeneratorCompletionEngine:
     """The real engine behind `/v1/completions`: tokenizer + `StreamingGenerator`.
 
@@ -588,8 +564,9 @@ def _completion_events(req: CompletionRequest, engine: _Any, prompt_ids: list, e
                        cancel_token: _Any) -> _Iterator:
     """Yield ``("text", text, ids)`` pieces, then one ``("done", finish_reason, completion_tokens)``."""
     from atlas.cancellation import CancelledError
+    from atlas.native.text.stop_matcher import TextStopMatcher
 
-    matcher = _StopMatcher(req.stop)
+    matcher = TextStopMatcher(req.stop)
     finish, produced, stopped = "length", 0, False
     if echo_text:
         yield "text", echo_text, []

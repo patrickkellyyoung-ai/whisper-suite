@@ -1,0 +1,16 @@
+// ==UserScript==
+// @name         Whisper Flagship Web Enhancer
+// @version      1.0.0
+// @match        *://*/*
+// ==/UserScript==
+
+import std.dom
+
+fn main() -> i64 {
+    dom.inject_css("a:hover { text-decoration: underline; }")
+    dom.on_appear("article", fn(el) {
+        let badge = dom.create("span", { "textContent": "Whisper Enhanced" })
+        dom.prepend(el, badge)
+    })
+    return 0
+}

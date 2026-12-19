@@ -1,0 +1,347 @@
+// Self-Hosted Source Map & Stack-Trace Symbolizer (WHISP2-081-R2)
+// Source Map v3 base64-VLQ codec, mappings encode/decode, location lookup,
+// stack-frame parsing, and trace symbolization — written in Whisper (.wh).
+
+B64_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+fn b64_index(ch: str) -> int:
+    let positions = B64_CHARS.find(ch)
+    if positions < 0:
+        raise ValueError("invalid base64 VLQ character: " + ch)
+    return positions
+
+fn decode_vlq(segment: str) -> list:
+    if not isinstance(segment, str) or len(segment) == 0:
+        raise ValueError("VLQ segment must be a non-empty string")
+    let values = []
+    let i = 0
+    while i < len(segment):
+        let continuation = true
+        let value = 0
+        let shift = 0
+        while continuation:
+            if i >= len(segment):
+                raise ValueError("truncated VLQ value")
+            let digit = b64_index(segment[i])
+            i = i + 1
+            continuation = (digit & 32) != 0
+            value = value + ((digit & 31) << shift)
+            shift = shift + 5
+        let negative = (value & 1) == 1
+        let magnitude = value >> 1
+        if negative:
+            values.append(-magnitude)
+        else:
+            values.append(magnitude)
+    return values
+
+fn encode_vlq_values(values: list) -> str:
+    let out = ""
+    for value in values:
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise ValueError("VLQ values must be integers")
+        let negative = value < 0
+        let magnitude = -value if negative else value
+        let vlq = (magnitude << 1) + (1 if negative else 0)
+        let done = false
+        while not done:
+            let digit = vlq & 31
+            vlq = vlq >> 5
+            if vlq != 0:
+                digit = digit | 32
+            out = out + B64_CHARS[digit]
+            if vlq == 0:
+                done = true
+    return out
+
+fn encode_vlq(value: int) -> str:
+    return encode_vlq_values([value])
+
+fn decode_mappings(mappings: str) -> list:
+    if not isinstance(mappings, str):
+        raise ValueError("mappings must be a string")
+    let result = []
+    if len(mappings) == 0:
+        return result
+    let source_index = 0
+    let source_line = 0
+    let source_col = 0
+    let name_index = 0
+    let lines = mappings.split(";")
+    for line_index in range(len(lines)):
+        let line = lines[line_index]
+        let generated_col = 0
+        if len(line) > 0:
+            let segments = line.split(",")
+            for seg in segments:
+                if len(seg) == 0:
+                    raise ValueError("empty segment in mappings line " + str(line_index))
+                let fields = decode_vlq(seg)
+                if len(fields) != 1 and len(fields) != 4 and len(fields) != 5:
+                    raise ValueError("mapping segment must have 1, 4, or 5 fields")
+                generated_col = generated_col + fields[0]
+                if generated_col < 0:
+                    raise ValueError("generated column became negative")
+                if len(fields) == 1:
+                    result.append({"generated_line": line_index, "generated_col": generated_col, "source_index": -1, "source_line": -1, "source_col": -1, "name_index": -1})
+                else:
+                    source_index = source_index + fields[1]
+                    source_line = source_line + fields[2]
+                    source_col = source_col + fields[3]
+                    if source_index < 0:
+                        raise ValueError("source index became negative")
+                    if source_line < 0:
+                        raise ValueError("source line became negative")
+                    if source_col < 0:
+                        raise ValueError("source column became negative")
+                    resolved_name = -1
+                    if len(fields) == 5:
+                        name_index = name_index + fields[4]
+                        if name_index < 0:
+                            raise ValueError("name index became negative")
+                        resolved_name = name_index
+                    result.append({"generated_line": line_index, "generated_col": generated_col, "source_index": source_index, "source_line": source_line, "source_col": source_col, "name_index": resolved_name})
+    return result
+
+fn encode_mappings(entries: list) -> str:
+    if not isinstance(entries, list):
+        raise ValueError("entries must be a list")
+    if len(entries) == 0:
+        return ""
+    let by_line = {}
+    let max_line = 0
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError("mapping entry must be a dict")
+        if "generated_line" not in entry or "generated_col" not in entry:
+            raise ValueError("mapping entry missing generated position")
+        let gl = entry["generated_line"]
+        let gc = entry["generated_col"]
+        if isinstance(gl, bool) or not isinstance(gl, int) or gl < 0:
+            raise ValueError("generated_line must be a non-negative integer")
+        if isinstance(gc, bool) or not isinstance(gc, int) or gc < 0:
+            raise ValueError("generated_col must be a non-negative integer")
+        if gl not in by_line:
+            by_line[gl] = []
+        by_line[gl].append(entry)
+        if gl > max_line:
+            max_line = gl
+
+    let prev_source = 0
+    let prev_source_line = 0
+    let prev_source_col = 0
+    let prev_name = 0
+    let lines_out = []
+    for line_index in range(max_line + 1):
+        if line_index not in by_line:
+            lines_out.append("")
+        else:
+            let line_entries = by_line[line_index]
+            line_entries.sort(key=lambda item: item["generated_col"])
+            let prev_gen_col = 0
+            let segments = []
+            for entry in line_entries:
+                let gc = entry["generated_col"]
+                let seg_fields = [gc - prev_gen_col]
+                prev_gen_col = gc
+                let source_index = entry.get("source_index", -1)
+                let has_source = source_index >= 0
+                if has_source:
+                    let src_line = entry["source_line"]
+                    let src_col = entry["source_col"]
+                    if src_line < 0 or src_col < 0:
+                        raise ValueError("source position must be non-negative")
+                    seg_fields.append(source_index - prev_source)
+                    seg_fields.append(src_line - prev_source_line)
+                    seg_fields.append(src_col - prev_source_col)
+                    prev_source = source_index
+                    prev_source_line = src_line
+                    prev_source_col = src_col
+                    let ni = entry.get("name_index", -1)
+                    if ni >= 0:
+                        seg_fields.append(ni - prev_name)
+                        prev_name = ni
+                segments.append(encode_vlq_values(seg_fields))
+            lines_out.append(",".join(segments))
+    return ";".join(lines_out)
+
+fn lookup_mapping(entries: list, generated_line: int, generated_col: int) -> dict:
+    if isinstance(generated_line, bool) or not isinstance(generated_line, int) or generated_line < 1:
+        raise ValueError("generated_line must be a positive 1-based integer")
+    if isinstance(generated_col, bool) or not isinstance(generated_col, int) or generated_col < 1:
+        raise ValueError("generated_col must be a positive 1-based integer")
+    let target_line = generated_line - 1
+    let target_col = generated_col - 1
+    let best = none
+    let best_col = -1
+    for entry in entries:
+        if entry["generated_line"] != target_line:
+            continue
+        if entry["generated_col"] > target_col:
+            continue
+        if entry.get("source_index", -1) < 0:
+            continue
+        if entry["generated_col"] >= best_col:
+            best_col = entry["generated_col"]
+            best = entry
+    return best
+
+fn join_source_root(root: str, source: str) -> str:
+    if root == "":
+        return source
+    if root.endswith("/") or root.endswith("\\"):
+        return root + source
+    return root + "/" + source
+
+fn symbolize_mapped(entries: list, sources: list, names: list, source_root: str, generated_line: int, generated_col: int) -> dict:
+    let entry = lookup_mapping(entries, generated_line, generated_col)
+    if entry is none:
+        return {"mapped": false, "generated_line": generated_line, "generated_col": generated_col}
+    let source_index = entry["source_index"]
+    if source_index >= len(sources):
+        raise ValueError("source index out of range")
+    let name = none
+    let name_index = entry.get("name_index", -1)
+    if name_index >= 0:
+        if name_index >= len(names):
+            raise ValueError("name index out of range")
+        name = names[name_index]
+    return {"mapped": true, "source_file": join_source_root(source_root, sources[source_index]), "source_line": entry["source_line"] + 1, "source_col": entry["source_col"] + 1, "name": name, "generated_line": generated_line, "generated_col": generated_col}
+
+fn symbolize_source_map(source_map: dict, generated_line: int, generated_col: int) -> dict:
+    if not isinstance(source_map, dict):
+        raise ValueError("source map must be a dict")
+    if "mappings" not in source_map or not isinstance(source_map["mappings"], str):
+        raise ValueError("source map missing string 'mappings'")
+    let entries = decode_mappings(source_map["mappings"])
+    let sources = source_map.get("sources", [])
+    let names = source_map.get("names", [])
+    let source_root = source_map.get("sourceRoot", "")
+    let result = symbolize_mapped(entries, sources, names, source_root, generated_line, generated_col)
+    result["generated_file"] = source_map.get("file", "")
+    return result
+
+fn parse_location(text: str) -> dict:
+    if not isinstance(text, str):
+        raise ValueError("location must be a string")
+    let s = text.strip()
+    if len(s) == 0:
+        raise ValueError("empty location")
+    let last = s.rfind(":")
+    if last <= 0:
+        raise ValueError("location must end with :line or :line:col: " + s)
+    let tail = s[last + 1:]
+    if not tail.isdigit():
+        raise ValueError("location line must be numeric: " + s)
+    let prefix = s[:last]
+    let second = prefix.rfind(":")
+    if second == 0:
+        raise ValueError("location missing file: " + s)
+    if second > 0:
+        let mid = prefix[second + 1:]
+        if mid.isdigit():
+            let file_part = prefix[:second]
+            if len(file_part) == 0:
+                raise ValueError("location missing file: " + s)
+            return {"file": file_part, "line": int(mid), "col": int(tail)}
+    return {"file": prefix, "line": int(tail), "col": 1}
+
+fn parse_stack_frame(line: str) -> dict:
+    if not isinstance(line, str):
+        raise ValueError("stack frame must be a string")
+    let raw = line.strip()
+    let s = raw
+    if s.startswith("at "):
+        s = s[3:].strip()
+    let function = ""
+    let location = s
+    if s.endswith(")"):
+        let open_index = s.rfind("(")
+        if open_index > 0:
+            function = s[:open_index].strip()
+            location = s[open_index + 1:-1].strip()
+    let loc = parse_location(location)
+    return {"function": function, "file": loc["file"], "line": loc["line"], "col": loc["col"], "raw": raw}
+
+fn looks_like_frame(line: str) -> bool:
+    let s = line.strip()
+    if len(s) == 0:
+        return false
+    if s.startswith("at "):
+        return true
+    let last = s.rfind(":")
+    if last <= 0:
+        return false
+    let tail = s[last + 1:]
+    return tail.isdigit()
+
+fn parse_stack_trace(trace: str) -> list:
+    if not isinstance(trace, str):
+        raise ValueError("stack trace must be a string")
+    let frames = []
+    for line in trace.splitlines():
+        if len(line.strip()) == 0:
+            continue
+        if looks_like_frame(line):
+            frames.append(parse_stack_frame(line))
+    return frames
+
+fn normalize_path(path: str) -> str:
+    return path.replace("\\", "/")
+
+fn path_matches(frame_file: str, generated_file: str) -> bool:
+    let a = normalize_path(frame_file)
+    let b = normalize_path(generated_file)
+    if a == b:
+        return true
+    if a.endswith("/" + b):
+        return true
+    if b.endswith("/" + a):
+        return true
+    return false
+
+fn symbolize_stack_trace(source_map: dict, trace: str, generated_file: str) -> list:
+    if not isinstance(source_map, dict):
+        raise ValueError("source map must be a dict")
+    if "mappings" not in source_map or not isinstance(source_map["mappings"], str):
+        raise ValueError("source map missing string 'mappings'")
+    let entries = decode_mappings(source_map["mappings"])
+    let sources = source_map.get("sources", [])
+    let names = source_map.get("names", [])
+    let source_root = source_map.get("sourceRoot", "")
+    let frames = parse_stack_trace(trace)
+    let out = []
+    for frame in frames:
+        let mapped = false
+        let file = frame["file"]
+        let line = frame["line"]
+        let col = frame["col"]
+        let name = none
+        if path_matches(frame["file"], generated_file):
+            let result = symbolize_mapped(entries, sources, names, source_root, frame["line"], frame["col"])
+            if result["mapped"]:
+                mapped = true
+                file = result["source_file"]
+                line = result["source_line"]
+                col = result["source_col"]
+                name = result["name"]
+        out.append({"mapped": mapped, "function": frame["function"], "file": file, "line": line, "col": col, "name": name, "raw": frame["raw"], "original_file": frame["file"], "original_line": frame["line"], "original_col": frame["col"]})
+    return out
+
+fn format_symbolized_frame(frame: dict) -> str:
+    let location = frame["file"] + ":" + str(frame["line"]) + ":" + str(frame["col"])
+    let function = frame.get("function", "")
+    let text = ""
+    if function != "":
+        text = "    at " + function + " (" + location + ")"
+    else:
+        text = "    at " + location
+    if not frame["mapped"]:
+        text = text + " [unmapped]"
+    return text
+
+fn format_stack_trace(frames: list) -> str:
+    let lines = []
+    for frame in frames:
+        lines.append(format_symbolized_frame(frame))
+    return "\n".join(lines)

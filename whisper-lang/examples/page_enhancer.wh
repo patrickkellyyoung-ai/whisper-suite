@@ -1,0 +1,16 @@
+// ==UserScript==
+// @name         Whisper Dark Mode + Floating Notes
+// @match        *://*/*
+// ==/UserScript==
+
+import std.dom
+
+fn main() -> i64 {
+    dom.inject_css("body { background: #0f111a !important; color: #e2e8f0 !important; }")
+    let panel = dom.create("div", {
+        "id": "wh-notes-panel",
+        "style": "position:fixed;bottom:16px;right:16px;width:260px;padding:12px;background:#161926;border:1px solid #262b3d;border-radius:8px;z-index:99999;"
+    })
+    dom.on_appear("body", fn(b) { dom.append(b, panel) })
+    return 0
+}

@@ -1,0 +1,103 @@
+# WHISP2-049-R2 generic monomorphization.
+# One specialized copy per distinct type argument list. Repeat calls share it.
+
+from __future__ import annotations
+
+import unittest
+
+TOKEN = "WHISP2-049-R2_OK"
+
+
+class MonoError(ValueError):
+    def __init__(self, code: str):
+        self.code = code
+        super().__init__(code)
+
+
+def mangle(name: str, types: list[str]) -> str:
+    if not name or not types or any(not isinstance(item, str) or not item for item in types):
+        raise MonoError("malformed")
+    return name + "_" + "_".join(types)
+
+
+def monomorphize(generics: list[dict], calls: list[dict]) -> dict:
+    if not generics:
+        raise MonoError("empty")
+    table = {}
+    for item in generics:
+        params = item.get("params") or []
+        if not item.get("name") or not params:
+            raise MonoError("malformed")
+        table[item["name"]] = {"params": list(params), "body": item.get("body") or ""}
+    if not calls:
+        raise MonoError("empty")
+    specs = {}
+    order = []
+    for call in calls:
+        generic = table.get(call.get("name"))
+        if generic is None:
+            raise MonoError("missing")
+        types = call.get("types") or []
+        if len(types) != len(generic["params"]):
+            raise MonoError("malformed")
+        key = mangle(call["name"], types)
+        if key not in specs:
+            binding = dict(zip(generic["params"], types))
+            specs[key] = {
+                "name": key,
+                "source": call["name"],
+                "types": list(types),
+                "binding": binding,
+                "body": generic["body"],
+            }
+            order.append(key)
+    return {"specialized": [specs[key] for key in order], "count": len(order)}
+
+
+GENERICS = [
+    {"name": "id", "params": ["T"], "body": "return x"},
+    {"name": "pair", "params": ["A", "B"], "body": "return (a, b)"},
+]
+CALLS = [
+    {"name": "id", "types": ["int"]},
+    {"name": "id", "types": ["int"]},
+    {"name": "id", "types": ["str"]},
+    {"name": "pair", "types": ["int", "str"]},
+]
+
+
+class MonoTests(unittest.TestCase):
+    def test_dedupes_identical_type_arguments(self):
+        report = monomorphize(GENERICS, CALLS)
+        names = [item["name"] for item in report["specialized"]]
+        self.assertEqual(names, ["id_int", "id_str", "pair_int_str"])
+        self.assertEqual(report["count"], 3)
+        self.assertEqual(report["specialized"][0]["binding"], {"T": "int"})
+
+    def test_edges(self):
+        with self.assertRaises(MonoError) as empty:
+            monomorphize([], CALLS)
+        self.assertEqual(empty.exception.code, "empty")
+        with self.assertRaises(MonoError) as missing:
+            monomorphize(GENERICS, [{"name": "nope", "types": ["int"]}])
+        self.assertEqual(missing.exception.code, "missing")
+        with self.assertRaises(MonoError) as bad:
+            monomorphize(GENERICS, [{"name": "pair", "types": ["int"]}])
+        self.assertEqual(bad.exception.code, "malformed")
+
+
+def main() -> None:
+    result = unittest.TextTestRunner(verbosity=1).run(
+        unittest.defaultTestLoader.loadTestsFromTestCase(MonoTests)
+    )
+    report = monomorphize(GENERICS, CALLS)
+    print(f"calls={len(CALLS)} specialized={report['count']} first={report['specialized'][0]['name']}")
+    if result.wasSuccessful() and report["count"] == 3:
+        print(TOKEN)
+        print("PASS")
+    else:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

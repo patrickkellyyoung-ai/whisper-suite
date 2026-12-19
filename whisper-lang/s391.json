@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke-d7c1ea6d134c",
+  "kind": "smoke",
+  "argv": [
+    "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\tools\\ai_create.py"
+  ],
+  "command": "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\tools\\ai_create.py",
+  "cwd": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\tools",
+  "returncode": 0,
+  "passed": true,
+  "timed_out": false,
+  "duration_s": 1.906,
+  "expect_token": "WHISP-391 PASS",
+  "token_present": true,
+  "output": "greeting     validated=True OK\ncountdown    validated=True OK\nfizzbuzz     validated=True OK\nfactorial    validated=True OK\nfibonacci    validated=True OK\nsum          validated=True OK\ntable        validated=True OK\nprimes       validated=True OK\ntemperature  validated=True OK\nscript       validated=True OK\ngenerated and validated 10 programs\nWHISP-391 PASS\n",
+  "output_sha256": "6b163fff927e13e1957676a1c77cd81bd81c31f75397c949d2c1e0676dce41c4",
+  "output_tail": "greeting     validated=True OK\ncountdown    validated=True OK\nfizzbuzz     validated=True OK\nfactorial    validated=True OK\nfibonacci    validated=True OK\nsum          validated=True OK\ntable        validated=True OK\nprimes       validated=True OK\ntemperature  validated=True OK\nscript       validated=True OK\ngenerated and validated 10 programs\nWHISP-391 PASS",
+  "deliverable": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\tools\\ai_create.py",
+  "deliverable_info": {
+    "path": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\tools\\ai_create.py",
+    "sha256": "c6a129b861dfb9aa1d6125f8a8284c34eb1e37f3918154ec018dfb0da3f2bddf",
+    "bytes": 15660
+  },
+  "created_at": "2026-12-12 18:38:45"
+}

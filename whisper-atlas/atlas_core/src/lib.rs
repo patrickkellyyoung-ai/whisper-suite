@@ -13,6 +13,7 @@ pub mod kv_cache;
 pub mod mmap_file;
 pub mod model;
 pub mod moe;
+pub mod moe_cpu_exec;
 pub mod quant;
 pub mod safetensors;
 pub mod tensor;

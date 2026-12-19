@@ -1,0 +1,179 @@
+"""WHISP2-074: content-addressed, atomic cache for Whisper module builds.
+
+This file intentionally remains dependency-light so ``whc`` can import it in
+the bootstrap path. Cache keys bind the module name, exact UTF-8 source, cache
+schema, and compiler implementation fingerprint. Invalid records are treated
+as misses and replaced atomically; compilation errors never poison the cache.
+"""
+from __future__ import annotations
+
+import hashlib
+import inspect
+import json
+import os
+import threading
+import uuid
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+from whisper_lang.selfhost.bootstrap_stage2 import compile_program
+
+CACHE_SCHEMA = "WHCACHE/1"
+_LOCKS_GUARD = threading.Lock()
+_KEY_LOCKS: dict[str, threading.RLock] = {}
+
+
+class CacheError(ValueError):
+    """Invalid module input or unsafe cache configuration."""
+
+
+@dataclass(frozen=True)
+class CompileResult:
+    module: str
+    output: str
+    cache_key: str
+    hit: bool
+    source_sha256: str
+    compiler_sha256: str
+
+
+def _digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _compiler_fingerprint(compiler: Callable[[str], str]) -> str:
+    try:
+        body = inspect.getsource(compiler).encode("utf-8")
+    except (OSError, TypeError):
+        identity = f"{getattr(compiler, '__module__', type(compiler).__module__)}:{getattr(compiler, '__qualname__', type(compiler).__qualname__)}"
+        body = identity.encode("utf-8")
+    return _digest(body)
+
+
+def _key_lock(key: str) -> threading.RLock:
+    with _LOCKS_GUARD:
+        lock = _KEY_LOCKS.get(key)
+        if lock is None:
+            lock = threading.RLock()
+            _KEY_LOCKS[key] = lock
+        return lock
+
+
+class IncrementalCompileCache:
+    """Compile modules once per source/compiler identity and persist results."""
+
+    def __init__(self, cache_dir: str | Path,
+                 compiler: Callable[[str], str] = compile_program) -> None:
+        self.cache_dir = Path(cache_dir).expanduser().resolve()
+        if not callable(compiler):
+            raise CacheError("compiler must be callable")
+        self.compiler = compiler
+        self.compiler_sha256 = _compiler_fingerprint(compiler)
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.hits = 0
+        self.misses = 0
+        self._stats_lock = threading.Lock()
+
+    @staticmethod
+    def _validate(module: str, source: str) -> None:
+        if not isinstance(module, str) or not module or not module.isidentifier():
+            raise CacheError("module must be a non-empty identifier")
+        if not isinstance(source, str) or not source.strip():
+            raise CacheError("source must contain at least one statement")
+
+    def _key(self, module: str, source_sha256: str) -> str:
+        identity = json.dumps({"schema": CACHE_SCHEMA, "module": module,
+                               "source_sha256": source_sha256,
+                               "compiler_sha256": self.compiler_sha256},
+                              sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return _digest(identity)
+
+    def _read(self, path: Path, *, key: str, module: str,
+              source_sha256: str) -> str | None:
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if (not isinstance(payload, dict) or payload.get("schema") != CACHE_SCHEMA
+                    or payload.get("key") != key or payload.get("module") != module
+                    or payload.get("source_sha256") != source_sha256
+                    or payload.get("compiler_sha256") != self.compiler_sha256
+                    or not isinstance(payload.get("output"), str)
+                    or payload.get("output_sha256") != _digest(payload["output"].encode("utf-8"))):
+                return None
+            return payload["output"]
+        except (OSError, UnicodeError, json.JSONDecodeError, TypeError, KeyError):
+            return None
+
+    def _write_atomic(self, path: Path, payload: dict) -> None:
+        temp = self.cache_dir / f".{path.stem}.{uuid.uuid4().hex}.tmp"
+        try:
+            raw = json.dumps(payload, sort_keys=True, ensure_ascii=False,
+                             separators=(",", ":"))
+            with temp.open("x", encoding="utf-8", newline="\n") as stream:
+                stream.write(raw)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+
+    def compile(self, module: str, source: str) -> CompileResult:
+        self._validate(module, source)
+        source_sha = _digest(source.encode("utf-8"))
+        key = self._key(module, source_sha)
+        entry = self.cache_dir / f"{key}.json"
+        with _key_lock(str(entry)):
+            cached = self._read(entry, key=key, module=module, source_sha256=source_sha)
+            if cached is not None:
+                with self._stats_lock:
+                    self.hits += 1
+                return CompileResult(module, cached, key, True, source_sha, self.compiler_sha256)
+            output = self.compiler(source)
+            if not isinstance(output, str) or not output:
+                raise CacheError("compiler must return non-empty text")
+            payload = {"schema": CACHE_SCHEMA, "key": key, "module": module,
+                       "source_sha256": source_sha, "compiler_sha256": self.compiler_sha256,
+                       "output_sha256": _digest(output.encode("utf-8")), "output": output}
+            self._write_atomic(entry, payload)
+            with self._stats_lock:
+                self.misses += 1
+            return CompileResult(module, output, key, False, source_sha, self.compiler_sha256)
+
+    def stats(self) -> dict[str, int | str]:
+        entries = list(self.cache_dir.glob("*.json"))
+        return {"schema": CACHE_SCHEMA, "entries": len(entries),
+                "cache_bytes": sum(path.stat().st_size for path in entries if path.is_file()),
+                "hits": self.hits, "misses": self.misses}
+
+    def clear(self) -> int:
+        removed = 0
+        for entry in self.cache_dir.glob("*.json"):
+            if entry.is_file():
+                entry.unlink()
+                removed += 1
+        return removed
+
+
+def main() -> int:
+    import shutil
+
+    root = Path(__file__).resolve().parents[2] / "state" / "qa"
+    cache_dir = root / f"inc-cache-smoke-{uuid.uuid4().hex}"
+    source = "let left = 6\nlet right = 7\nlet product = left * right\nprint(product)\n"
+    try:
+        cache = IncrementalCompileCache(cache_dir)
+        first = cache.compile("sample", source)
+        second = cache.compile("sample", source)
+        assert first.output == second.output and not first.hit and second.hit
+        assert cache.stats()["entries"] == 1 and cache.stats()["hits"] == 1
+        print(json.dumps({"schema": CACHE_SCHEMA, "module": first.module,
+                          "cache_key": first.cache_key, "first_compile_hit": first.hit,
+                          "second_compile_hit": second.hit, "stats": cache.stats()}, sort_keys=True))
+        print("WHISP2_074_R2_OK")
+        return 0
+    finally:
+        shutil.rmtree(cache_dir, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

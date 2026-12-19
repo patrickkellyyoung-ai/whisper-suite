@@ -1,0 +1,100 @@
+// WHISP-656: WASM browser demo app (`examples/wasm_math_tool.wh`)
+//
+// A standalone Whisper demo that runs in the browser via WASM,
+// demonstrating math operations, DOM interaction, and canvas rendering.
+
+let pi = 3.141592653589793
+
+fun add(a, b) {
+    return a + b
+}
+
+fun subtract(a, b) {
+    return a - b
+}
+
+fun multiply(a, b) {
+    return a * b
+}
+
+fun divide(a, b) {
+    if b == 0 {
+        return "Error: division by zero"
+    }
+    return a / b
+}
+
+fun circle_area(radius) {
+    return pi * radius * radius
+}
+
+fun circle_circumference(radius) {
+    return 2 * pi * radius
+}
+
+fun factorial(n) {
+    if n <= 1 {
+        return 1
+    }
+    return n * factorial(n - 1)
+}
+
+fun fibonacci(n) {
+    if n <= 1 {
+        return n
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2)
+}
+
+fun is_prime(n) {
+    if n < 2 {
+        return false
+    }
+    let i = 2
+    while i * i <= n {
+        if n % i == 0 {
+            return false
+        }
+        i = i + 1
+    }
+    return true
+}
+
+fun gcd(a, b) {
+    while b != 0 {
+        let temp = b
+        b = a % b
+        a = temp
+    }
+    return a
+}
+
+fun lcm(a, b) {
+    return a * b / gcd(a, b)
+}
+
+// Main demo entry point
+fun main() {
+    print("=== Whisper WASM Math Tool ===")
+    print("")
+    print("Basic Operations:")
+    print("  10 + 5 = " + add(10, 5))
+    print("  10 - 5 = " + subtract(10, 5))
+    print("  10 * 5 = " + multiply(10, 5))
+    print("  10 / 5 = " + divide(10, 5))
+    print("")
+    print("Geometry:")
+    print("  Circle area (r=5): " + circle_area(5))
+    print("  Circle circumference (r=5): " + circle_circumference(5))
+    print("")
+    print("Number Theory:")
+    print("  Factorial(5): " + factorial(5))
+    print("  Fibonacci(10): " + fibonacci(10))
+    print("  Is 17 prime? " + is_prime(17))
+    print("  GCD(48, 18): " + gcd(48, 18))
+    print("  LCM(12, 18): " + lcm(12, 18))
+    print("")
+    print("=== Demo Complete ===")
+}
+
+main()

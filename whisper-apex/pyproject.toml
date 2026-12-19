@@ -13,7 +13,9 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "reportlab>=4", "playwright>=1.45"]
+vision = ["Pillow>=11.3"]
+documents = ["pdfplumber>=0.11", "python-docx>=1.2"]
 
 [project.scripts]
 apex = "apex.__main__:main"

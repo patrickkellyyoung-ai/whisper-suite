@@ -1,0 +1,307 @@
+# WHISP2-045-R2: self-hosted declaration and statement parser.
+# Input tokens are maps with kind/value keys (the self-host lexer contract).
+# AST nodes are tagged maps so the stage-1 compiler can consume them directly.
+
+fn token_kind(state) -> str:
+    let tokens = state["tokens"]
+    let pos = state["pos"]
+    if pos >= len(tokens):
+        return "EOF"
+    return tokens[pos]["kind"]
+
+fn token_value(state) -> str:
+    let tokens = state["tokens"]
+    let pos = state["pos"]
+    if pos >= len(tokens):
+        return ""
+    return tokens[pos]["value"]
+
+fn advance(state) -> map:
+    let token = {"kind": token_kind(state), "value": token_value(state)}
+    if token["kind"] != "EOF":
+        state["pos"] = state["pos"] + 1
+    return token
+
+fn expect(state, kind, value) -> map:
+    let token = advance(state)
+    if token["kind"] != kind or (value != "" and token["value"] != value):
+        raise ValueError("expected " + kind + " " + value + ", got " + token["kind"] + " " + token["value"])
+    return token
+
+fn accept(state, kind, value) -> bool:
+    if token_kind(state) == kind and (value == "" or token_value(state) == value):
+        advance(state)
+        return true
+    return false
+
+fn parse_type(state, stops) -> str:
+    let pieces = []
+    let angle_depth = 0
+    while token_kind(state) != "EOF":
+        let value = token_value(state)
+        if angle_depth == 0 and (value in stops or token_kind(state) == "NEWLINE"):
+            break
+        if value == "<":
+            angle_depth = angle_depth + 1
+        if value == ">":
+            angle_depth = angle_depth - 1
+            if angle_depth < 0:
+                raise ValueError("unmatched > in type expression")
+        pieces.append(advance(state)["value"])
+    if angle_depth != 0:
+        raise ValueError("unclosed generic type argument")
+    if len(pieces) == 0:
+        raise ValueError("expected a type")
+    let result = ""
+    for piece in pieces:
+        if piece == "<" or piece == ">" or piece == "," or piece == "?":
+            result = result + piece
+        else:
+            if len(result) > 0 and not result.endswith("<") and not result.endswith(","):
+                result = result + " "
+            result = result + piece
+    return result
+
+fn parse_expression(state, stop_values) -> str:
+    let pieces = []
+    let paren_depth = 0
+    let bracket_depth = 0
+    while token_kind(state) != "EOF":
+        let value = token_value(state)
+        if paren_depth == 0 and bracket_depth == 0:
+            if value in stop_values or token_kind(state) == "NEWLINE":
+                break
+        if value == "(":
+            paren_depth = paren_depth + 1
+        if value == ")":
+            paren_depth = paren_depth - 1
+            if paren_depth < 0:
+                raise ValueError("unmatched ) in expression")
+        if value == "[":
+            bracket_depth = bracket_depth + 1
+        if value == "]":
+            bracket_depth = bracket_depth - 1
+            if bracket_depth < 0:
+                raise ValueError("unmatched ] in expression")
+        pieces.append(advance(state)["value"])
+    if paren_depth != 0 or bracket_depth != 0:
+        raise ValueError("unclosed delimiter in expression")
+    if len(pieces) == 0:
+        raise ValueError("expected an expression")
+    let result = ""
+    for piece in pieces:
+        if piece in (",", ".", ")", "]", "(", "["):
+            result = result + piece
+        else:
+            if len(result) > 0 and not result.endswith(("(", "[", ".")):
+                result = result + " "
+            result = result + piece
+    return result
+
+fn parse_field(state, terminator) -> map:
+    let name = expect(state, "IDENT", "")["value"]
+    expect(state, "SYMBOL", ":")
+    let field_type = parse_type(state, [",", terminator])
+    accept(state, "SYMBOL", ",")
+    accept(state, "NEWLINE", "")
+    return {"name": name, "type": field_type}
+
+fn parse_struct(state) -> map:
+    expect(state, "KEYWORD", "struct")
+    let name = expect(state, "IDENT", "")["value"]
+    expect(state, "SYMBOL", "{")
+    let fields = []
+    while token_kind(state) != "EOF" and not (token_kind(state) == "SYMBOL" and token_value(state) == "}"):
+        accept(state, "NEWLINE", "")
+        if token_value(state) != "}":
+            fields.append(parse_field(state, "}"))
+    expect(state, "SYMBOL", "}")
+    return {"kind": "struct", "name": name, "fields": fields}
+
+fn parse_variant(state) -> map:
+    let name = expect(state, "IDENT", "")["value"]
+    let payload = []
+    if accept(state, "SYMBOL", "("):
+        while token_kind(state) != "EOF" and not (token_kind(state) == "SYMBOL" and token_value(state) == ")"):
+            payload.append(parse_type(state, [",", ")"]))
+            if not accept(state, "SYMBOL", ","):
+                break
+        expect(state, "SYMBOL", ")")
+    else:
+        if accept(state, "SYMBOL", "{"):
+            while token_kind(state) != "EOF" and not (token_kind(state) == "SYMBOL" and token_value(state) == "}"):
+                accept(state, "NEWLINE", "")
+                if token_value(state) != "}":
+                    let field = parse_field(state, "}")
+                    payload.append(field["name"] + ":" + field["type"])
+            expect(state, "SYMBOL", "}")
+    return {"name": name, "payload": payload}
+
+fn parse_enum(state) -> map:
+    expect(state, "KEYWORD", "enum")
+    let name = expect(state, "IDENT", "")["value"]
+    expect(state, "SYMBOL", "{")
+    let variants = []
+    while token_kind(state) != "EOF" and not (token_kind(state) == "SYMBOL" and token_value(state) == "}"):
+        accept(state, "NEWLINE", "")
+        if token_value(state) != "}":
+            variants.append(parse_variant(state))
+            accept(state, "SYMBOL", ",")
+    expect(state, "SYMBOL", "}")
+    return {"kind": "enum", "name": name, "variants": variants}
+
+fn parse_parameter(state) -> map:
+    let name = expect(state, "IDENT", "")["value"]
+    let parameter_type = ""
+    if accept(state, "SYMBOL", ":"):
+        parameter_type = parse_type(state, [",", ")", "="])
+    let default = ""
+    if accept(state, "SYMBOL", "="):
+        default = parse_expression(state, [",", ")"])
+    return {"name": name, "type": parameter_type, "default": default}
+
+fn parse_statement(state) -> map:
+    if token_kind(state) == "KEYWORD" and token_value(state) in ("let", "var"):
+        let mutable = advance(state)["value"] == "var"
+        let name = expect(state, "IDENT", "")["value"]
+        let type_name = ""
+        if accept(state, "SYMBOL", ":"):
+            type_name = parse_type(state, ["="])
+        expect(state, "SYMBOL", "=")
+        let value = parse_expression(state, [";", "}"])
+        accept(state, "SYMBOL", ";")
+        accept(state, "NEWLINE", "")
+        return {"kind": "var_decl", "name": name, "mutable": mutable, "type": type_name, "value": value}
+    if accept(state, "KEYWORD", "return"):
+        let value = ""
+        if token_value(state) not in (";", "}") and token_kind(state) != "NEWLINE":
+            value = parse_expression(state, [";", "}"])
+        accept(state, "SYMBOL", ";")
+        accept(state, "NEWLINE", "")
+        return {"kind": "return", "value": value}
+    if token_kind(state) == "KEYWORD" and token_value(state) in ("if", "while"):
+        let keyword = advance(state)["value"]
+        let condition = parse_expression(state, ["{"])
+        let body = parse_block(state)
+        let alternate = []
+        if keyword == "if" and accept(state, "KEYWORD", "else"):
+            alternate = parse_block(state)
+        return {"kind": keyword, "condition": condition, "body": body, "else_body": alternate}
+    if accept(state, "SYMBOL", "{"):
+        let body = parse_statement_list(state)
+        expect(state, "SYMBOL", "}")
+        return {"kind": "block", "body": body}
+    let expression = parse_expression(state, [";", "}"])
+    accept(state, "SYMBOL", ";")
+    accept(state, "NEWLINE", "")
+    return {"kind": "expression", "value": expression}
+
+fn parse_statement_list(state) -> list:
+    let statements = []
+    while token_kind(state) != "EOF" and not (token_kind(state) == "SYMBOL" and token_value(state) == "}"):
+        accept(state, "NEWLINE", "")
+        if token_value(state) != "}":
+            statements.append(parse_statement(state))
+    return statements
+
+fn parse_block(state) -> list:
+    expect(state, "SYMBOL", "{")
+    let body = parse_statement_list(state)
+    expect(state, "SYMBOL", "}")
+    return body
+
+fn parse_function(state) -> map:
+    expect(state, "KEYWORD", "fn")
+    let name = expect(state, "IDENT", "")["value"]
+    expect(state, "SYMBOL", "(")
+    let parameters = []
+    while token_kind(state) != "EOF" and not (token_kind(state) == "SYMBOL" and token_value(state) == ")"):
+        parameters.append(parse_parameter(state))
+        if not accept(state, "SYMBOL", ","):
+            break
+    expect(state, "SYMBOL", ")")
+    let return_type = ""
+    if accept(state, "SYMBOL", "->"):
+        return_type = parse_type(state, ["{"])
+    let body = parse_block(state)
+    return {"kind": "function", "name": name, "parameters": parameters,
+            "return_type": return_type, "body": body}
+
+fn parse_program(tokens) -> list:
+    let state = {"tokens": tokens, "pos": 0}
+    let declarations = []
+    while token_kind(state) != "EOF":
+        if token_kind(state) == "NEWLINE":
+            advance(state)
+        elif token_value(state) == "struct":
+            declarations.append(parse_struct(state))
+        elif token_value(state) == "enum":
+            declarations.append(parse_enum(state))
+        elif token_value(state) == "fn":
+            declarations.append(parse_function(state))
+        else:
+            raise ValueError("expected fn, struct, or enum declaration at token " + str(state["pos"]))
+    return declarations
+
+fn sample_tokens() -> list:
+    let raw = [
+        ("KEYWORD", "struct"), ("IDENT", "Hero"), ("SYMBOL", "{"),
+        ("IDENT", "hp"), ("SYMBOL", ":"), ("IDENT", "i32"), ("SYMBOL", ","),
+        ("IDENT", "inventory"), ("SYMBOL", ":"), ("IDENT", "List"), ("SYMBOL", "<"),
+        ("IDENT", "i32"), ("SYMBOL", ">"), ("SYMBOL", "}"),
+        ("KEYWORD", "enum"), ("IDENT", "Action"), ("SYMBOL", "{"),
+        ("IDENT", "Rest"), ("SYMBOL", ","), ("IDENT", "Strike"), ("SYMBOL", "("),
+        ("IDENT", "i32"), ("SYMBOL", ")"), ("SYMBOL", "}"),
+        ("KEYWORD", "fn"), ("IDENT", "heal"), ("SYMBOL", "("),
+        ("IDENT", "hero"), ("SYMBOL", ":"), ("IDENT", "Hero"), ("SYMBOL", ","),
+        ("IDENT", "amount"), ("SYMBOL", ":"), ("IDENT", "i32"), ("SYMBOL", ")"),
+        ("SYMBOL", "->"), ("IDENT", "Hero"), ("SYMBOL", "{"),
+        ("KEYWORD", "let"), ("IDENT", "next_hp"), ("SYMBOL", "="),
+        ("IDENT", "hero"), ("SYMBOL", "."), ("IDENT", "hp"), ("SYMBOL", "+"),
+        ("IDENT", "amount"), ("SYMBOL", ";"),
+        ("KEYWORD", "if"), ("IDENT", "amount"), ("SYMBOL", ">"), ("NUMBER", "0"),
+        ("SYMBOL", "{"), ("KEYWORD", "return"), ("IDENT", "hero"),
+        ("SYMBOL", ";"), ("SYMBOL", "}"), ("KEYWORD", "else"),
+        ("SYMBOL", "{"), ("KEYWORD", "return"), ("IDENT", "hero"),
+        ("SYMBOL", ";"), ("SYMBOL", "}"),
+        ("KEYWORD", "return"), ("IDENT", "hero"), ("SYMBOL", ";"), ("SYMBOL", "}"),
+    ]
+    let tokens = []
+    for item in raw:
+        tokens.append({"kind": item[0], "value": item[1]})
+    return tokens
+
+fn malformed_tokens() -> list:
+    return [
+        {"kind": "KEYWORD", "value": "fn"},
+        {"kind": "IDENT", "value": "broken"},
+        {"kind": "SYMBOL", "value": "("},
+        {"kind": "SYMBOL", "value": ")"},
+        {"kind": "SYMBOL", "value": "{"},
+        {"kind": "KEYWORD", "value": "let"},
+        {"kind": "IDENT", "value": "x"},
+        {"kind": "SYMBOL", "value": "="},
+        {"kind": "SYMBOL", "value": ";"},
+        {"kind": "SYMBOL", "value": "}"},
+    ]
+
+fn rejects_missing_initializer() -> bool:
+    let rejected = false
+    try:
+        parse_program(malformed_tokens())
+    except ValueError:
+        rejected = true
+    return rejected
+
+fn main() -> i32:
+    let ast = parse_program(sample_tokens())
+    assert len(ast) == 3
+    assert ast[0]["kind"] == "struct" and ast[0]["fields"][0]["type"] == "i32"
+    assert ast[0]["fields"][1]["type"] == "List<i32>"
+    assert ast[1]["kind"] == "enum" and ast[1]["variants"][1]["payload"][0] == "i32"
+    assert ast[2]["kind"] == "function" and ast[2]["return_type"] == "Hero"
+    assert len(ast[2]["parameters"]) == 2 and len(ast[2]["body"]) == 3
+    assert ast[2]["body"][1]["kind"] == "if"
+    assert rejects_missing_initializer()
+    print("WHISP2_045_R2_OK")
+    return 0

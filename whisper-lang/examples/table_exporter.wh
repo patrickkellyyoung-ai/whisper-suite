@@ -1,0 +1,25 @@
+// ==UserScript==
+// @name         Whisper Table-to-CSV Exporter
+// @match        *://*/*
+// ==/UserScript==
+
+import std.dom
+
+fn export_table(table) -> str {
+    let rows = dom.query_all(table, "tr")
+    let out = []
+    for row in rows {
+        let cells = dom.query_all(row, "th, td")
+        out.push(cells.map(fn(c) { return c.textContent.trim() }).join(","))
+    }
+    return out.join("\n")
+}
+
+fn main() -> i64 {
+    dom.on_appear("table", fn(tbl) {
+        let btn = dom.create("button", { "textContent": "Export CSV" })
+        dom.on(btn, "click", fn() { dom.download("table.csv", export_table(tbl)) })
+        dom.insert_before(tbl, btn)
+    })
+    return 0
+}

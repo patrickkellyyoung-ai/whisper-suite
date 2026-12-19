@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "whisper-atlas"
-version = "1.0.0"
-description = "Universal zero-copy local AI inference engine — run GGUF and Safetensors models directly from their existing disk locations without copying or converting weights."
+version = "2.0.0"
+description = "Whisper ATLAS v2.0 Pure Silicon — Universal zero-copy local AI inference engine (NVRTC CUDA, wgpu Vulkan/DX12/Metal, AMD HIP, Apple Metal, and Rust AVX2/NEON)."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Patrick Kelly Young", email = "patrickkellyyoung-ai@users.noreply.github.com" }]
@@ -14,6 +14,8 @@ dependencies = []
 
 [project.optional-dependencies]
 cuda = ["torch>=2.1", "transformers>=4.40", "safetensors>=0.4"]
+wgpu = ["wgpu>=0.20", "numpy>=1.24"]
+silicon = ["torch>=2.1", "wgpu>=0.20", "numpy>=1.24", "safetensors>=0.4"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]

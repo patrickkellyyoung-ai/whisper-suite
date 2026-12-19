@@ -1,0 +1,31 @@
+# Synthetic dashboard; run with: python -m whisper_lang.cli.main run sales_report.wh
+# Writes CSV, SVG and a standalone HTML dashboard to the working directory.
+import std.df as df
+import std.df_ops as ops
+import std.df_export as tables
+import std.plot_lib as plot
+import std.fs as fs
+
+fn build_report(sales):
+    let active = sales.filter(active=True).select("region", "revenue")
+    let grouped = ops.group_by(active, "region")
+    let totals = grouped.aggregate({"revenue": ["revenue", "sum"], "orders": "count"})
+    let ranked = ops.sort_values(totals, "revenue", ascending=False)
+    let labels = [row["region"] for row in ranked.rows]
+    let amounts = [row["revenue"] for row in ranked.rows]
+    let total = sum(amounts)
+    let svg = plot.bar_chart(labels, amounts, title="Active sales by region", xlabel="Region", ylabel="Revenue")
+    let table = tables.render_html(ranked, table_class="sales")
+    let heading = "<p>Active revenue: " + str(total) + "</p>"
+    let dashboard = plot.to_html(heading + table + svg, title="Sales dashboard")
+    fs.write_text("sales_report.csv", ranked.to_csv()).unwrap()
+    fs.write_text("sales_report.svg", svg).unwrap()
+    fs.write_text("sales_report.html", dashboard).unwrap()
+    print(tables.render_terminal(ranked, title="Active sales by region", style="ascii"))
+    print("Active revenue: " + str(total))
+    print("WHISP468_SALES_REPORT_OK")
+    return {"rows": len(sales.rows), "active_rows": len(active.rows), "regions": len(ranked.rows), "revenue": total}
+
+fn main():
+    let rows = [{"region": "North", "revenue": 120, "active": True}, {"region": "South", "revenue": 80, "active": True}, {"region": "North", "revenue": 30, "active": True}, {"region": "West", "revenue": 100, "active": True}, {"region": "South", "revenue": 25, "active": False}, {"region": "West", "revenue": 40, "active": True}]
+    return build_report(df.from_rows(rows))

@@ -1,0 +1,119 @@
+# WHISP2-046-R2: self-hosted module/import resolver.
+# The module index is supplied by the compiler's filesystem walk; keeping the
+# resolver pure makes dependency order and cycle behavior deterministic.
+
+struct ResolvedModule:
+    name: str
+    is_package: bool
+
+struct ModuleResolver:
+    modules: array[str]
+    packages: array[str]
+    loading: array[str]
+    loaded: array[str]
+
+fn canonical_name(name):
+    if name == "":
+        raise ValueError("module name cannot be empty")
+    let result = name.replace("/", ".").replace("\\", ".")
+    if result.endswith(".wh"):
+        result = result[:-3]
+    if result.endswith(".__init__"):
+        result = result[:-9]
+    while result.startswith("."):
+        result = result[1:]
+    while result.endswith("."):
+        result = result[:-1]
+    if result == "":
+        raise ValueError("module name cannot be empty")
+    for part in result.split("."):
+        if part == "" or not part.isidentifier():
+            raise ValueError("invalid module path: " + name)
+    return result
+
+fn parent_name(name):
+    let parts = name.split(".")
+    if len(parts) <= 1:
+        return ""
+    return ".".join(parts[:-1])
+
+fn resolve_import(resolver, importer, spec, level):
+    if level < 0:
+        raise ValueError("relative import level cannot be negative")
+    let target = canonical_name(spec) if spec != "" else ""
+    if level > 0:
+        let base = canonical_name(importer)
+        if base not in resolver.packages:
+            base = parent_name(base)
+        for _ in range(level - 1):
+            base = parent_name(base)
+        if base == "":
+            raise ValueError("relative import escapes the package root")
+        if target == "":
+            target = base
+        else:
+            target = base + "." + target
+    if target == "":
+        raise ValueError("import target cannot be empty")
+    let name = canonical_name(target)
+    if name in resolver.modules:
+        return ResolvedModule(name, name in resolver.packages)
+    # A package can appear in the index either as the package name itself or
+    # as its explicit __init__ module.
+    let init_name = name + ".__init__"
+    if init_name in resolver.modules:
+        return ResolvedModule(name, true)
+    raise ValueError("module not found: " + name)
+
+fn begin_load(resolver, module):
+    let name = canonical_name(module)
+    if name in resolver.loaded:
+        return "already_loaded"
+    if name in resolver.loading:
+        let chain = " -> ".join(resolver.loading) + " -> " + name
+        raise ValueError("import cycle: " + chain)
+    if name not in resolver.modules and name not in resolver.packages:
+        raise ValueError("module not indexed: " + name)
+    resolver.loading.append(name)
+    return "load"
+
+fn finish_load(resolver, module):
+    let name = canonical_name(module)
+    if name not in resolver.loading:
+        raise ValueError("module was not being loaded: " + name)
+    resolver.loading.remove(name)
+    if name not in resolver.loaded:
+        resolver.loaded.append(name)
+
+fn main():
+    let resolver = ModuleResolver(
+        ["app", "app.main", "app.util", "app.pkg", "app.pkg.worker", "app.shared"],
+        ["app", "app.pkg"], [], [])
+    assert canonical_name("app/pkg/worker.wh") == "app.pkg.worker"
+    assert canonical_name("app/pkg/__init__.wh") == "app.pkg"
+    assert resolve_import(resolver, "app.main", "util", 1).name == "app.util"
+    assert resolve_import(resolver, "app.pkg.worker", "shared", 2).name == "app.shared"
+    assert resolve_import(resolver, "app.main", "app.pkg", 0).is_package
+    assert begin_load(resolver, "app.main") == "load"
+    let cycle_resolver = ModuleResolver(["app.main"], ["app"], ["app.main"], [])
+    let cycle_failed = false
+    try:
+        begin_load(cycle_resolver, "app.main")
+    except ValueError:
+        cycle_failed = true
+    assert cycle_failed
+    let missing_failed = false
+    try:
+        resolve_import(resolver, "app.main", "missing", 0)
+    except ValueError:
+        missing_failed = true
+    assert missing_failed
+    let escape_failed = false
+    try:
+        resolve_import(resolver, "app", "secret", 2)
+    except ValueError:
+        escape_failed = true
+    assert escape_failed
+    finish_load(resolver, "app.main")
+    assert "app.main" in resolver.loaded and len(resolver.loading) == 0
+    print("WHISP2_046_MODULE_RESOLVER_PASS")

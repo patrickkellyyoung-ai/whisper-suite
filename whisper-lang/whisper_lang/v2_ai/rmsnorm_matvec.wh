@@ -1,0 +1,35 @@
+shader wgsl {
+    @group(0) @binding(0) var<storage, read> input: array<f32>;
+    @group(0) @binding(1) var<storage, read> gain: array<f32>;
+    @group(0) @binding(2) var<storage, read> weights: array<f32>;
+    @group(0) @binding(3) var<storage, read_write> output: array<f32>;
+    @group(0) @binding(4) var<uniform> epsilon: f32;
+    var<workgroup> inverse_rms: f32;
+
+    @compute @workgroup_size(64)
+    fn rmsnorm_matvec(
+        @builtin(global_invocation_id) global_id: vec3u,
+        @builtin(local_invocation_index) lane: u32,
+    ) {
+        let columns = arrayLength(&input);
+        if (lane == 0u) {
+            var squares = 0.0;
+            for (var col = 0u; col < columns; col++) {
+                squares += input[col] * input[col];
+            }
+            inverse_rms = inverseSqrt(squares / f32(columns) + epsilon);
+        }
+        workgroupBarrier();
+
+        let row = global_id.x;
+        if (row >= arrayLength(&output)) {
+            return;
+        }
+        var value = 0.0;
+        for (var col = 0u; col < columns; col++) {
+            let normalized = input[col] * inverse_rms * gain[col];
+            value += weights[row * columns + col] * normalized;
+        }
+        output[row] = value;
+    }
+}

@@ -1,0 +1,15 @@
+import std.docs
+import std.ai
+import std.ui
+
+fn main() -> i64 {
+    let corpus = docs.load_directory("docs")
+    let query = "How does Whisper enforce local privacy?"
+    let res = ai.rag_answer(query, corpus, 3)
+
+    ui.window("Private Local Document RAG Engine", fn() {
+        ui.badge("privacy=local", "ok")
+        ui.markdown(res.answer)
+    })
+    return 0
+}

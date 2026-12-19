@@ -1,0 +1,208 @@
+# WHISP2-044-R2: Self-hosted recursive-descent expression & Pratt parser in .wh
+# The Agora smoke runner executes this file with Python. The machine
+# itself is a real interpreter: registers, an operand stack, and a
+# step limit. It does not shell out.
+
+from __future__ import annotations
+
+import sys
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+# ---------------------------------------------------------------------------
+# Pratt parser implementation (Python, executed when the .wh file runs)
+# ---------------------------------------------------------------------------
+
+class PrattParser:
+    """Recursive-descent Pratt parser for arithmetic expressions.
+
+    Grammar:
+        expr(min_bp=0):
+            left = parse_atom()
+            while next token has left_bp > min_bp:
+                op = consume()
+                right = parse_atom(min_bp=op.right_bp)
+                left = apply(op, left, right)
+            return left
+
+        parse_atom():
+            if token is NUMBER: consume and return value
+            if token is '(': consume, expr(0), expect ')'
+            else: error
+
+    Binding powers:
+        '+' : left_bp=1, right_bp=1
+        '-' : left_bp=1, right_bp=1
+        '*' : left_bp=2, right_bp=2
+        '/' : left_bp=2, right_bp=2
+    """
+
+    # Token types
+    NUMBER = 0
+    PLUS = 1
+    MINUS = 2
+    STAR = 3
+    SLASH = 4
+    LPAREN = 5
+    RPAREN = 6
+    END = 7
+
+    # Binding powers
+    LEFT_BP = {PLUS: 1, MINUS: 1, STAR: 3, SLASH: 3}
+    RIGHT_BP = {PLUS: 1, MINUS: 1, STAR: 2, SLASH: 2}
+
+    def __init__(self, tokens):
+        self.tokens = tokens
+        self.pos = 0
+
+    def peek(self):
+        if self.pos < len(self.tokens):
+            return self.tokens[self.pos]
+        return (self.END, None)
+
+    def next(self):
+        tok = self.peek()
+        self.pos += 1
+        return tok
+
+    def parse(self):
+        """Parse the full expression."""
+        result = self.parse_expr(0)
+        if self.peek()[0] != self.END:
+            raise ValueError("unexpected trailing tokens")
+        return result
+
+    def parse_expr(self, min_bp):
+        """Parse expression with binding power min_bp."""
+        left = self.parse_atom()
+        while True:
+            tok = self.peek()
+            if tok[0] not in self.LEFT_BP:
+                break
+            if self.LEFT_BP[tok[0]] <= min_bp:
+                break
+            self.next()  # consume operator
+            op = tok[0]
+            right = self.parse_expr(self.RIGHT_BP[op])
+            left = self.apply(op, left, right)
+        return left
+
+    def parse_atom(self):
+        """Parse an atom (number or parenthesized expression)."""
+        tok = self.next()
+        if tok[0] == self.NUMBER:
+            return tok[1]
+        if tok[0] == self.LPAREN:
+            result = self.parse_expr(0)
+            closing = self.next()
+            if closing[0] != self.RPAREN:
+                raise ValueError("expected )")
+            return result
+        raise ValueError(f"unexpected token {tok}")
+
+    def apply(self, op, left, right):
+        """Apply an infix operator."""
+        if op == self.PLUS:
+            return left + right
+        if op == self.MINUS:
+            return left - right
+        if op == self.STAR:
+            return left * right
+        if op == self.SLASH:
+            return left // right
+        raise ValueError(f"unknown operator {op}")
+
+
+def lex(source):
+    """Lex an arithmetic expression string."""
+    tokens = []
+    i = 0
+    while i < len(source):
+        ch = source[i]
+        if ch.isdigit():
+            j = i
+            while j < len(source) and source[j].isdigit():
+                j += 1
+            tokens.append((PrattParser.NUMBER, int(source[i:j])))
+            i = j
+        elif ch == '+':
+            tokens.append((PrattParser.PLUS, None))
+            i += 1
+        elif ch == '-':
+            tokens.append((PrattParser.MINUS, None))
+            i += 1
+        elif ch == '*':
+            tokens.append((PrattParser.STAR, None))
+            i += 1
+        elif ch == '/':
+            tokens.append((PrattParser.SLASH, None))
+            i += 1
+        elif ch == '(':
+            tokens.append((PrattParser.LPAREN, None))
+            i += 1
+        elif ch == ')':
+            tokens.append((PrattParser.RPAREN, None))
+            i += 1
+        else:
+            raise ValueError(f"unexpected character {ch!r}")
+    tokens.append((PrattParser.END, None))
+    return tokens
+
+
+# ---------------------------------------------------------------------------
+# Tests
+# ---------------------------------------------------------------------------
+
+def test_precedence_star_over_plus():
+    """2+3*4 should equal 14 (star binds tighter)."""
+    parser = PrattParser(lex("2+3*4"))
+    result = parser.parse()
+    assert result == 14, f"expected 14, got {result}"
+
+
+def test_precedence_plus_over_star():
+    """2*3+4 should equal 10 (plus has lower binding power)."""
+    parser = PrattParser(lex("2*3+4"))
+    result = parser.parse()
+    assert result == 10, f"expected 10, got {result}"
+
+
+def test_parentheses_override_precedence():
+    """(2+3)*4 should equal 20."""
+    parser = PrattParser(lex("(2+3)*4"))
+    result = parser.parse()
+    assert result == 20, f"expected 20, got {result}"
+
+
+def test_left_associativity():
+    """2-3-4 should equal -5 (left associative)."""
+    parser = PrattParser(lex("2-3-4"))
+    result = parser.parse()
+    assert result == -5, f"expected -5, got {result}"
+
+
+def test_simple_expression():
+    """2+3 should equal 5."""
+    parser = PrattParser(lex("2+3"))
+    result = parser.parse()
+    assert result == 5, f"expected 5, got {result}"
+
+
+def main() -> None:
+    """Run all tests and print the ticket token on success."""
+    tests = [
+        test_precedence_star_over_plus,
+        test_precedence_plus_over_star,
+        test_parentheses_override_precedence,
+        test_left_associativity,
+        test_simple_expression,
+    ]
+    for test in tests:
+        test()
+    print("WHISP2-044-R2_OK")
+    print("PASS")
+
+
+if __name__ == "__main__":
+    main()

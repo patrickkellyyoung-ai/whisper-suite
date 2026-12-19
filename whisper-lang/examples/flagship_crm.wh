@@ -1,0 +1,127 @@
+# Local-only CRM. Run: whisper run flagship_crm.wh -- crm.sqlite 8000
+# Uses a real persistent SQLite database; stop the foreground server with Ctrl+C.
+import std.sqlite_lib as sqlite
+import std.web as web
+pyimport whisper_lang.web.serve_engine as engine
+pyimport sqlite3 as rawsqlite
+pyimport logging
+
+fn with_db(path, work):
+    let opened = sqlite.Database.open(path)
+    if not opened.ok:
+        logging.error("CRM database open failed: %s", opened.error)
+        raise RuntimeError("CRM database is unavailable")
+    let db = opened.unwrap()
+    try:
+        return work(db)
+    except RuntimeError:
+        logging.exception("CRM database operation failed")
+        raise
+    finally:
+        db.close().unwrap()
+
+fn database_response(work):
+    try:
+        return work()
+    except RuntimeError:
+        return 503, {"error": "database_unavailable"}
+
+fn initialize(path):
+    return with_db(path, lambda db: db.execute("CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, company TEXT NOT NULL)").unwrap())
+
+fn list_customers(path, limit=100):
+    return with_db(path, lambda db: db.query("SELECT id, name, company FROM customers ORDER BY id LIMIT ?", [limit]).unwrap())
+
+fn save_customer(path, body, customer_id=None):
+    if not isinstance(body, dict) or set(body) - {"name", "company"}:
+        return 422, {"error": "expected_name_and_company"}
+    let name = body.get("name")
+    let company = body.get("company", "")
+    if not isinstance(name, str) or not name.strip() or len(name) > 120 or not isinstance(company, str) or len(company) > 120:
+        return 422, {"error": "name_required_fields_max_120_characters"}
+    fn persist(db):
+        if customer_id is None:
+            let inserted = db.execute("INSERT INTO customers (name, company) VALUES (?, ?)", [name.strip(), company.strip()]).unwrap()
+            let rows = db.query("SELECT id, name, company FROM customers WHERE id = ?", [inserted["lastrowid"]]).unwrap()
+            return 201, rows[0]
+        let updated = db.execute("UPDATE customers SET name = ?, company = ? WHERE id = ?", [name.strip(), company.strip(), customer_id]).unwrap()
+        if updated["rowcount"] == 0:
+            return 404, {"error": "customer_not_found"}
+        return 200, db.query("SELECT id, name, company FROM customers WHERE id = ?", [customer_id]).unwrap()[0]
+    return with_db(path, persist)
+
+fn customer_record(path, customer_id, delete=False):
+    fn work(db):
+        let rows = db.query("SELECT id, name, company FROM customers WHERE id = ?", [customer_id]).unwrap()
+        if not rows:
+            return 404, {"error": "customer_not_found"}
+        if delete:
+            db.execute("DELETE FROM customers WHERE id = ?", [customer_id]).unwrap()
+            return 200, {"deleted": customer_id}
+        return 200, rows[0]
+    return with_db(path, work)
+
+fn dashboard(path, query):
+    try:
+        let selected = query.get("table", "customers")
+        if selected != "customers":
+            return 400, "text/html; charset=utf-8", "<p>Only the customers table is available.</p>"
+        let limit = int(query.get("limit", "50"))
+        let offset = int(query.get("offset", "0"))
+    except ValueError:
+        return 400, "text/html; charset=utf-8", "<p>Invalid page parameters.</p>"
+    if limit < 1 or limit > 1000 or offset < 0:
+        return 400, "text/html; charset=utf-8", "<p>Invalid page parameters.</p>"
+    try:
+        let browser = web.sqlite_viewer(path, selected, limit=limit, offset=offset)
+    except (OSError, rawsqlite.Error, ValueError):
+        logging.exception("CRM dashboard database read failed")
+        return 503, "text/html; charset=utf-8", "<p>CRM database is unavailable.</p>"
+    let form = '<form id="customer-form"><label>Name <input name="name" required maxlength="120"></label><label>Company <input name="company" maxlength="120"></label><button>Add customer</button><p id="status" role="status"></p></form>'
+    let script = "<script>document.getElementById('customer-form').addEventListener('submit', async event => { event.preventDefault(); const form = event.currentTarget; const status = document.getElementById('status'); try { const response = await fetch('/api/customers', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:form.elements.name.value,company:form.elements.company.value})}); const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Request failed'); location.reload(); } catch (error) { status.textContent = 'Could not save: ' + error.message; } });</script>"
+    let page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Local CRM</title></head><body><h1>Local CRM</h1><p>Persistent SQLite customers. REST API: /api/customers</p>' + form + browser + script + '</body></html>'
+    return 200, "text/html; charset=utf-8", page
+
+fn build_app(path):
+    initialize(path)
+    let app = engine.WhisperWebApp(title="Local CRM")
+    @app.route("/", "GET")
+    fn index(_state, request):
+        return dashboard(path, request.get("query", {}))
+    @app.api("/api/customers", methods=["GET", "POST"])
+    fn customers(request):
+        if request.method == "POST":
+            return database_response(lambda: save_customer(path, request.body))
+        try:
+            let limit = int(request.query_one("limit", "100"))
+        except ValueError:
+            return 400, {"error": "invalid_limit"}
+        if limit < 1 or limit > 1000:
+            return 400, {"error": "limit_must_be_1_to_1000"}
+        return database_response(lambda: list_customers(path, limit))
+    @app.api("/api/customers/{customer_id}", methods=["GET", "PUT", "DELETE"])
+    fn customer(request):
+        try:
+            let customer_id = int(request.params["customer_id"])
+        except ValueError:
+            return 400, {"error": "invalid_customer_id"}
+        if customer_id < 1:
+            return 400, {"error": "invalid_customer_id"}
+        if request.method == "PUT":
+            return database_response(lambda: save_customer(path, request.body, customer_id))
+        return database_response(lambda: customer_record(path, customer_id, delete=request.method == "DELETE"))
+    return app
+
+fn main():
+    let path = argv[0] if argv else "flagship_crm.sqlite"
+    let port = int(argv[1]) if len(argv) > 1 else 8000
+    let app = build_app(path)
+    let address = app.start_background("127.0.0.1", port)
+    print("WHISP692_CRM_READY " + address)
+    try:
+        app.wait()
+    except KeyboardInterrupt:
+        print("Stopping Local CRM")
+    finally:
+        app.stop()
+    return 0

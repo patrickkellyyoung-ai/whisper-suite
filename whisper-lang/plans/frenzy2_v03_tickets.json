@@ -1,0 +1,1308 @@
+{
+  "project": "Whisper Lang Frenzy 2 (v0.3) \u2014 AI-Native, Self-Healing, PyImport v2 & Vector/Data",
+  "ticket_count": 130,
+  "total_points": 44865,
+  "id_range": "WHISP-341..WHISP-470",
+  "tickets": [
+    {
+      "id": "WHISP-341",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "L",
+      "points": 365,
+      "title": "First-class `ask \"prompt\"` expression in Whisper runtime",
+      "file": "whisper_lang/ai/ask_runtime.py",
+      "deliverable": "Implement First-class `ask \"prompt\"` expression in Whisper runtime at whisper_lang/ai/ask_runtime.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-341 (ask_runtime) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-342",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "L",
+      "points": 370,
+      "title": "Typed structured AI `ask \"...\" -> Type` with auto-JSON validation & retry",
+      "file": "whisper_lang/ai/structured_ask.py",
+      "deliverable": "Implement Typed structured AI `ask \"...\" -> Type` with auto-JSON validation & retry at whisper_lang/ai/structured_ask.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-342 (structured_ask) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-343",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 350,
+      "title": "First-class `stream \"prompt\"` live token iterator",
+      "file": "whisper_lang/ai/stream_ask.py",
+      "deliverable": "Implement First-class `stream \"prompt\"` live token iterator at whisper_lang/ai/stream_ask.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-343 (stream_ask) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-344",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 355,
+      "title": "Unified AI provider router (ATLAS default, Ollama, llama.cpp, OpenAI-compat)",
+      "file": "whisper_lang/ai/provider_router.py",
+      "deliverable": "Implement Unified AI provider router (ATLAS default, Ollama, llama.cpp, OpenAI-compat) at whisper_lang/ai/provider_router.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-344 (provider_router) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-345",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "First-class `embed(text)` local/API embedding vector primitive",
+      "file": "whisper_lang/ai/embed_runtime.py",
+      "deliverable": "Implement First-class `embed(text)` local/API embedding vector primitive at whisper_lang/ai/embed_runtime.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-345 (embed_runtime) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-346",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 365,
+      "title": "First-class `agent Name:` block syntax & tool-calling loop",
+      "file": "whisper_lang/ai/agent_dsl.py",
+      "deliverable": "Implement First-class `agent Name:` block syntax & tool-calling loop at whisper_lang/ai/agent_dsl.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-346 (agent_dsl) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-347",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 355,
+      "title": "First-class `@tool` decorator exposing `.wh` functions to AI agents",
+      "file": "whisper_lang/ai/tool_decorator.py",
+      "deliverable": "Implement First-class `@tool` decorator exposing `.wh` functions to AI agents at whisper_lang/ai/tool_decorator.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-347 (tool_decorator) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-348",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "Conversational `ChatSession` with history, system persona & token window",
+      "file": "whisper_lang/ai/chat_session.py",
+      "deliverable": "Implement Conversational `ChatSession` with history, system persona & token window at whisper_lang/ai/chat_session.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-348 (chat_session) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-349",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 340,
+      "title": "AI response disk/memory cache (`@ai_cache`) for deterministic dev runs",
+      "file": "whisper_lang/ai/ai_cache.py",
+      "deliverable": "Implement AI response disk/memory cache (`@ai_cache`) for deterministic dev runs at whisper_lang/ai/ai_cache.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-349 (ai_cache) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-350",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 340,
+      "title": "AI token, latency & cost budget guardrails (`ai.budget(...)`)",
+      "file": "whisper_lang/ai/budget.py",
+      "deliverable": "Implement AI token, latency & cost budget guardrails (`ai.budget(...)`) at whisper_lang/ai/budget.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-350 (budget) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-351",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "Multi-model fallback & local-only privacy policy (`privacy=\"local\"`)",
+      "file": "whisper_lang/ai/privacy_policy.py",
+      "deliverable": "Implement Multi-model fallback & local-only privacy policy (`privacy=\"local\"`) at whisper_lang/ai/privacy_policy.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-351 (privacy_policy) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-352",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 340,
+      "title": "Prompt template DSL with typed variables & few-shot blocks",
+      "file": "whisper_lang/ai/prompt_dsl.py",
+      "deliverable": "Implement Prompt template DSL with typed variables & few-shot blocks at whisper_lang/ai/prompt_dsl.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-352 (prompt_dsl) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-353",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 350,
+      "title": "Parallel batch AI inference (`ask_batch(prompts, concurrency=4)`)",
+      "file": "whisper_lang/ai/batch_ask.py",
+      "deliverable": "Implement Parallel batch AI inference (`ask_batch(prompts, concurrency=4)`) at whisper_lang/ai/batch_ask.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-353 (batch_ask) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-354",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 340,
+      "title": "AI classification & sentiment helper (`ai.classify(text, labels)`)",
+      "file": "whisper_lang/ai/classify.py",
+      "deliverable": "Implement AI classification & sentiment helper (`ai.classify(text, labels)`) at whisper_lang/ai/classify.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-354 (classify) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-355",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "AI summarization & map-reduce long-document helper (`ai.summarize`)",
+      "file": "whisper_lang/ai/summarize.py",
+      "deliverable": "Implement AI summarization & map-reduce long-document helper (`ai.summarize`) at whisper_lang/ai/summarize.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-355 (summarize) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-356",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 340,
+      "title": "AI semantic equality & ranking (`ai.rank(query, items)`)",
+      "file": "whisper_lang/ai/ranker.py",
+      "deliverable": "Implement AI semantic equality & ranking (`ai.rank(query, items)`) at whisper_lang/ai/ranker.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-356 (ranker) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-357",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "Multimodal image input helper (`ai.vision(image_path, prompt)`)",
+      "file": "whisper_lang/ai/vision.py",
+      "deliverable": "Implement Multimodal image input helper (`ai.vision(image_path, prompt)`) at whisper_lang/ai/vision.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-357 (vision) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-358",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 350,
+      "title": "First-class `std.atlas` v2 (discover, load, unload, stream, hardware)",
+      "file": "whisper_lang/stdlib/atlas_v2.py",
+      "deliverable": "Implement First-class `std.atlas` v2 (discover, load, unload, stream, hardware) at whisper_lang/stdlib/atlas_v2.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-358 (atlas_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-359",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "First-class `std.apex` agent studio bridge",
+      "file": "whisper_lang/stdlib/apex_bridge.py",
+      "deliverable": "Implement First-class `std.apex` agent studio bridge at whisper_lang/stdlib/apex_bridge.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-359 (apex_bridge) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-360",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "AI output safety & schema-repair middleware",
+      "file": "whisper_lang/ai/schema_repair.py",
+      "deliverable": "Implement AI output safety & schema-repair middleware at whisper_lang/ai/schema_repair.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-360 (schema_repair) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-361",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 335,
+      "title": "Deterministic offline Mock AI provider for CI & unit tests",
+      "file": "whisper_lang/ai/mock_provider.py",
+      "deliverable": "Implement Deterministic offline Mock AI provider for CI & unit tests at whisper_lang/ai/mock_provider.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-361 (mock_provider) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-362",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "AI function-call schema generator from Whisper `fun` signatures",
+      "file": "whisper_lang/ai/tool_schema.py",
+      "deliverable": "Implement AI function-call schema generator from Whisper `fun` signatures at whisper_lang/ai/tool_schema.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-362 (tool_schema) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-363",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 335,
+      "title": "Streaming reasoning `<think>` tag parser & display filter",
+      "file": "whisper_lang/ai/think_parser.py",
+      "deliverable": "Implement Streaming reasoning `<think>` tag parser & display filter at whisper_lang/ai/think_parser.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-363 (think_parser) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-364",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "AI evaluation harness (`ai.eval(dataset, scorer)`)",
+      "file": "whisper_lang/ai/eval_harness.py",
+      "deliverable": "Implement AI evaluation harness (`ai.eval(dataset, scorer)`) at whisper_lang/ai/eval_harness.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-364 (eval_harness) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-365",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 340,
+      "title": "Prompt version registry & A/B comparison helper",
+      "file": "whisper_lang/ai/prompt_registry.py",
+      "deliverable": "Implement Prompt version registry & A/B comparison helper at whisper_lang/ai/prompt_registry.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-365 (prompt_registry) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-366",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "Structured extraction from tables, CSVs & Markdown via `ai.extract_list`",
+      "file": "whisper_lang/ai/extract_list.py",
+      "deliverable": "Implement Structured extraction from tables, CSVs & Markdown via `ai.extract_list` at whisper_lang/ai/extract_list.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-366 (extract_list) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-367",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 340,
+      "title": "Local PDF/TXT/MD document loader for AI pipelines (`std.docs`)",
+      "file": "whisper_lang/stdlib/docs_loader.py",
+      "deliverable": "Implement Local PDF/TXT/MD document loader for AI pipelines (`std.docs`) at whisper_lang/stdlib/docs_loader.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-367 (docs_loader) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-368",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 335,
+      "title": "Chunking & overlap splitter (`std.text_ai`)",
+      "file": "whisper_lang/stdlib/text_ai.py",
+      "deliverable": "Implement Chunking & overlap splitter (`std.text_ai`) at whisper_lang/stdlib/text_ai.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-368 (text_ai) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-369",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 350,
+      "title": "Citation-grounded RAG pipeline helper (`ai.rag_answer(query, index)`)",
+      "file": "whisper_lang/ai/rag_helper.py",
+      "deliverable": "Implement Citation-grounded RAG pipeline helper (`ai.rag_answer(query, index)`) at whisper_lang/ai/rag_helper.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-369 (rag_helper) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-370",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "AI tool-call permission & human-approval hook (`on_tool_call`)",
+      "file": "whisper_lang/ai/approval_hook.py",
+      "deliverable": "Implement AI tool-call permission & human-approval hook (`on_tool_call`) at whisper_lang/ai/approval_hook.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-370 (approval_hook) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-371",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 340,
+      "title": "AI execution trace recorder (prompts, tool calls, timings -> JSONL)",
+      "file": "whisper_lang/ai/trace_log.py",
+      "deliverable": "Implement AI execution trace recorder (prompts, tool calls, timings -> JSONL) at whisper_lang/ai/trace_log.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-371 (trace_log) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-372",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 360,
+      "title": "Native `.exe` `ask` runtime via local HTTP to Whisper ATLAS",
+      "file": "whisper_lang/codegen/native_ask.py",
+      "deliverable": "Implement Native `.exe` `ask` runtime via local HTTP to Whisper ATLAS at whisper_lang/codegen/native_ask.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-372 (native_ask) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-373",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 335,
+      "title": "AI config section (`[ai]`) in `whisper.toml`",
+      "file": "whisper_lang/ai/config.py",
+      "deliverable": "Implement AI config section (`[ai]`) in `whisper.toml` at whisper_lang/ai/config.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-373 (config) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-374",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 345,
+      "title": "Live ATLAS integration test suite (mock + optional live server)",
+      "file": "tests/v03/test_whisp_374_atlas_live.py",
+      "deliverable": "Implement Live ATLAS integration test suite (mock + optional live server) at tests/v03/test_whisp_374_atlas_live.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-374 (test_whisp_374_atlas_live) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-375",
+      "epic": "F2-A: AI-Native Language Primitives",
+      "tier": "M",
+      "points": 350,
+      "title": "AI-native syntax & structured extraction conformance suite",
+      "file": "tests/v03/test_whisp_375_ai_conf.py",
+      "deliverable": "Implement AI-native syntax & structured extraction conformance suite at tests/v03/test_whisp_375_ai_conf.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-375 (test_whisp_375_ai_conf) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-376",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 345,
+      "title": "`whisper explain <file.wh>` plain-English code explainer via ATLAS",
+      "file": "whisper_lang/tools/ai_explain.py",
+      "deliverable": "Implement `whisper explain <file.wh>` plain-English code explainer via ATLAS at whisper_lang/tools/ai_explain.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-376 (ai_explain) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-377",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 355,
+      "title": "`whisper fix <file.wh>` auto-diagnose & propose verified patch",
+      "file": "whisper_lang/tools/ai_fix.py",
+      "deliverable": "Implement `whisper fix <file.wh>` auto-diagnose & propose verified patch at whisper_lang/tools/ai_fix.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-377 (ai_fix) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-378",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 345,
+      "title": "`whisper review <file.wh>` automated bug & safety reviewer",
+      "file": "whisper_lang/tools/ai_review.py",
+      "deliverable": "Implement `whisper review <file.wh>` automated bug & safety reviewer at whisper_lang/tools/ai_review.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-378 (ai_review) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-379",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 350,
+      "title": "`whisper gen-tests <file.wh>` generate executable `.wh` unit tests",
+      "file": "whisper_lang/tools/ai_gentests.py",
+      "deliverable": "Implement `whisper gen-tests <file.wh>` generate executable `.wh` unit tests at whisper_lang/tools/ai_gentests.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-379 (ai_gentests) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-380",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 360,
+      "title": "`whisper translate <file.py>` Python-to-Whisper `.wh` transpiler",
+      "file": "whisper_lang/tools/py_to_wh.py",
+      "deliverable": "Implement `whisper translate <file.py>` Python-to-Whisper `.wh` transpiler at whisper_lang/tools/py_to_wh.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-380 (py_to_wh) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-381",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 350,
+      "title": "`whisper translate <file.js>` JS-to-Whisper `.wh` helper",
+      "file": "whisper_lang/tools/js_to_wh.py",
+      "deliverable": "Implement `whisper translate <file.js>` JS-to-Whisper `.wh` helper at whisper_lang/tools/js_to_wh.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-381 (js_to_wh) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-382",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 340,
+      "title": "`whisper ask \"how do I...\"` offline Whisper docs Q&A helper",
+      "file": "whisper_lang/tools/ai_docs_qa.py",
+      "deliverable": "Implement `whisper ask \"how do I...\"` offline Whisper docs Q&A helper at whisper_lang/tools/ai_docs_qa.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-382 (ai_docs_qa) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-383",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 350,
+      "title": "Auto-fix verification sandbox (never applies patch unless tests pass)",
+      "file": "whisper_lang/tools/fix_verifier.py",
+      "deliverable": "Implement Auto-fix verification sandbox (never applies patch unless tests pass) at whisper_lang/tools/fix_verifier.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-383 (fix_verifier) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-384",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 345,
+      "title": "Plain-English error translator for non-programmers (`--friendly`)",
+      "file": "whisper_lang/diagnostics/friendly.py",
+      "deliverable": "Implement Plain-English error translator for non-programmers (`--friendly`) at whisper_lang/diagnostics/friendly.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-384 (friendly) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-385",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 340,
+      "title": "Interactive diff approval prompt for `whisper fix --apply`",
+      "file": "whisper_lang/tools/diff_apply.py",
+      "deliverable": "Implement Interactive diff approval prompt for `whisper fix --apply` at whisper_lang/tools/diff_apply.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-385 (diff_apply) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-386",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 340,
+      "title": "AI docstring writer (`whisper doc --ai <file.wh>`)",
+      "file": "whisper_lang/tools/ai_docgen.py",
+      "deliverable": "Implement AI docstring writer (`whisper doc --ai <file.wh>`) at whisper_lang/tools/ai_docgen.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-386 (ai_docgen) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-387",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 345,
+      "title": "AI refactor assistant (`whisper refactor <file.wh> \"...\"`)",
+      "file": "whisper_lang/tools/ai_refactor.py",
+      "deliverable": "Implement AI refactor assistant (`whisper refactor <file.wh> \"...\"`) at whisper_lang/tools/ai_refactor.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-387 (ai_refactor) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-388",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 335,
+      "title": "AI commit-message & changelog generator (`whisper changelog`)",
+      "file": "whisper_lang/tools/ai_changelog.py",
+      "deliverable": "Implement AI commit-message & changelog generator (`whisper changelog`) at whisper_lang/tools/ai_changelog.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-388 (ai_changelog) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-389",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 340,
+      "title": "AI benchmark advisor (`whisper bench --advise`)",
+      "file": "whisper_lang/tools/ai_bench_advise.py",
+      "deliverable": "Implement AI benchmark advisor (`whisper bench --advise`) at whisper_lang/tools/ai_bench_advise.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-389 (ai_bench_advise) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-390",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 345,
+      "title": "AI security scanner for `.wh` scripts (`whisper audit`)",
+      "file": "whisper_lang/tools/ai_audit.py",
+      "deliverable": "Implement AI security scanner for `.wh` scripts (`whisper audit`) at whisper_lang/tools/ai_audit.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-390 (ai_audit) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-391",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 355,
+      "title": "Natural-language script builder (`whisper create \"...\" -o app.wh`)",
+      "file": "whisper_lang/tools/ai_create.py",
+      "deliverable": "Implement Natural-language script builder (`whisper create \"...\" -o app.wh`) at whisper_lang/tools/ai_create.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-391 (ai_create) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-392",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 335,
+      "title": "Offline fallback templates when no AI server is running",
+      "file": "whisper_lang/tools/ai_offline_fallback.py",
+      "deliverable": "Implement Offline fallback templates when no AI server is running at whisper_lang/tools/ai_offline_fallback.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-392 (ai_offline_fallback) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-393",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 335,
+      "title": "AI helper rate/budget config & opt-out flag (`--no-ai`)",
+      "file": "whisper_lang/tools/ai_policy.py",
+      "deliverable": "Implement AI helper rate/budget config & opt-out flag (`--no-ai`) at whisper_lang/tools/ai_policy.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-393 (ai_policy) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-394",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 350,
+      "title": "Self-healing fix loop regression tests (10 broken `.wh` fixtures)",
+      "file": "tests/v03/test_whisp_394_fix_loop.py",
+      "deliverable": "Implement Self-healing fix loop regression tests (10 broken `.wh` fixtures) at tests/v03/test_whisp_394_fix_loop.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-394 (test_whisp_394_fix_loop) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-395",
+      "epic": "F2-B: Self-Healing Developer AI CLI",
+      "tier": "M",
+      "points": 350,
+      "title": "Python-to-Whisper translator round-trip test suite",
+      "file": "tests/v03/test_whisp_395_py_to_wh.py",
+      "deliverable": "Implement Python-to-Whisper translator round-trip test suite at tests/v03/test_whisp_395_py_to_wh.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-395 (test_whisp_395_py_to_wh) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-396",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 345,
+      "title": "`from py:pkg import a, b` & dotted submodule `pyimport` syntax",
+      "file": "whisper_lang/runtime/pyimport_v2.py",
+      "deliverable": "Implement `from py:pkg import a, b` & dotted submodule `pyimport` syntax at whisper_lang/runtime/pyimport_v2.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-396 (pyimport_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-397",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 340,
+      "title": "`py_try(fn, *args)` converting Python exceptions to Whisper `Result`",
+      "file": "whisper_lang/runtime/py_bridge_safe.py",
+      "deliverable": "Implement `py_try(fn, *args)` converting Python exceptions to Whisper `Result` at whisper_lang/runtime/py_bridge_safe.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-397 (py_bridge_safe) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-398",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 345,
+      "title": "`await py_async(fn, *args)` coroutine & threadpool bridge",
+      "file": "whisper_lang/runtime/py_async_bridge.py",
+      "deliverable": "Implement `await py_async(fn, *args)` coroutine & threadpool bridge at whisper_lang/runtime/py_async_bridge.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-398 (py_async_bridge) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-399",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 350,
+      "title": "`whisper pkg py-add <pkg>` & `[python-dependencies]` in `whisper.toml`",
+      "file": "whisper_lang/pkg/py_deps.py",
+      "deliverable": "Implement `whisper pkg py-add <pkg>` & `[python-dependencies]` in `whisper.toml` at whisper_lang/pkg/py_deps.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-399 (py_deps) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-400",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 345,
+      "title": "Auto-detect project `.venv` / conda / uv Python environments",
+      "file": "whisper_lang/runtime/py_venv.py",
+      "deliverable": "Implement Auto-detect project `.venv` / conda / uv Python environments at whisper_lang/runtime/py_venv.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-400 (py_venv) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-401",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 345,
+      "title": "Zero-copy Whisper `Struct` <-> Python `dataclass`/dict marshaler v2",
+      "file": "whisper_lang/runtime/py_struct_marshal.py",
+      "deliverable": "Implement Zero-copy Whisper `Struct` <-> Python `dataclass`/dict marshaler v2 at whisper_lang/runtime/py_struct_marshal.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-401 (py_struct_marshal) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-402",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 340,
+      "title": "Python iterator/generator <-> Whisper lazy iterator bridge",
+      "file": "whisper_lang/runtime/py_iter_bridge.py",
+      "deliverable": "Implement Python iterator/generator <-> Whisper lazy iterator bridge at whisper_lang/runtime/py_iter_bridge.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-402 (py_iter_bridge) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-403",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 340,
+      "title": "Python context manager (`with py_obj:`) bridge in Whisper",
+      "file": "whisper_lang/runtime/py_with_bridge.py",
+      "deliverable": "Implement Python context manager (`with py_obj:`) bridge in Whisper at whisper_lang/runtime/py_with_bridge.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-403 (py_with_bridge) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-404",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 350,
+      "title": "NumPy array <-> `std.tensor` zero-copy buffer interop",
+      "file": "whisper_lang/runtime/numpy_bridge.py",
+      "deliverable": "Implement NumPy array <-> `std.tensor` zero-copy buffer interop at whisper_lang/runtime/numpy_bridge.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-404 (numpy_bridge) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-405",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 350,
+      "title": "PyTorch tensor & CUDA device helper via `pyimport torch`",
+      "file": "whisper_lang/runtime/torch_bridge.py",
+      "deliverable": "Implement PyTorch tensor & CUDA device helper via `pyimport torch` at whisper_lang/runtime/torch_bridge.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-405 (torch_bridge) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-406",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 345,
+      "title": "Pandas DataFrame <-> `std.df` conversion bridge",
+      "file": "whisper_lang/runtime/pandas_bridge.py",
+      "deliverable": "Implement Pandas DataFrame <-> `std.df` conversion bridge at whisper_lang/runtime/pandas_bridge.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-406 (pandas_bridge) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-407",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 340,
+      "title": "Pillow/image helper bridge for quick image resize/crop scripts",
+      "file": "whisper_lang/runtime/image_bridge.py",
+      "deliverable": "Implement Pillow/image helper bridge for quick image resize/crop scripts at whisper_lang/runtime/image_bridge.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-407 (image_bridge) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-408",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 335,
+      "title": "Actionable missing-package diagnostics (`Run: whisper pkg py-add ...`)",
+      "file": "whisper_lang/runtime/py_missing_diag.py",
+      "deliverable": "Implement Actionable missing-package diagnostics (`Run: whisper pkg py-add ...`) at whisper_lang/runtime/py_missing_diag.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-408 (py_missing_diag) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-409",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 355,
+      "title": "Export Whisper `.wh` modules to be imported FROM Python (`import whisper_hook`)",
+      "file": "whisper_lang/runtime/wh_from_py.py",
+      "deliverable": "Implement Export Whisper `.wh` modules to be imported FROM Python (`import whisper_hook`) at whisper_lang/runtime/wh_from_py.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-409 (wh_from_py) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-410",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 350,
+      "title": "Type-stub generator for `pyimport` modules (LSP autocomplete!)",
+      "file": "whisper_lang/lsp/py_stubs.py",
+      "deliverable": "Implement Type-stub generator for `pyimport` modules (LSP autocomplete!) at whisper_lang/lsp/py_stubs.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-410 (py_stubs) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-411",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 340,
+      "title": "Python callback -> Whisper closure marshaling",
+      "file": "whisper_lang/runtime/py_callback.py",
+      "deliverable": "Implement Python callback -> Whisper closure marshaling at whisper_lang/runtime/py_callback.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-411 (py_callback) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-412",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 335,
+      "title": "Whisper `Bytes` <-> Python `bytes`/`bytearray`/`memoryview` bridge",
+      "file": "whisper_lang/runtime/py_bytes.py",
+      "deliverable": "Implement Whisper `Bytes` <-> Python `bytes`/`bytearray`/`memoryview` bridge at whisper_lang/runtime/py_bytes.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-412 (py_bytes) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-413",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 335,
+      "title": "Whisper `Decimal`/`DateTime` <-> Python stdlib conversion",
+      "file": "whisper_lang/runtime/py_datetime.py",
+      "deliverable": "Implement Whisper `Decimal`/`DateTime` <-> Python stdlib conversion at whisper_lang/runtime/py_datetime.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-413 (py_datetime) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-414",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 340,
+      "title": "Allowlist/blocklist security policy for `pyimport` (`--no-pyimport`)",
+      "file": "whisper_lang/runtime/py_policy.py",
+      "deliverable": "Implement Allowlist/blocklist security policy for `pyimport` (`--no-pyimport`) at whisper_lang/runtime/py_policy.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-414 (py_policy) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-415",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 340,
+      "title": "Lazy on-demand `pyimport` to keep script startup <15ms",
+      "file": "whisper_lang/runtime/py_lazy.py",
+      "deliverable": "Implement Lazy on-demand `pyimport` to keep script startup <15ms at whisper_lang/runtime/py_lazy.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-415 (py_lazy) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-416",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 335,
+      "title": "Python traceback cleaner hiding bridge internals",
+      "file": "whisper_lang/runtime/py_tb_clean.py",
+      "deliverable": "Implement Python traceback cleaner hiding bridge internals at whisper_lang/runtime/py_tb_clean.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-416 (py_tb_clean) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-417",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 335,
+      "title": "Whisper `pyimport` inspector (`whisper doctor --py`)",
+      "file": "whisper_lang/cli/doctor_py.py",
+      "deliverable": "Implement Whisper `pyimport` inspector (`whisper doctor --py`) at whisper_lang/cli/doctor_py.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-417 (doctor_py) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-418",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 340,
+      "title": "Hybrid `.wh` + Python package template (`whisper new --template hybrid`)",
+      "file": "whisper_lang/cli/template_hybrid.py",
+      "deliverable": "Implement Hybrid `.wh` + Python package template (`whisper new --template hybrid`) at whisper_lang/cli/template_hybrid.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-418 (template_hybrid) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-419",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 345,
+      "title": "PyImport compatibility suite: 20 Python stdlib modules from `.wh`",
+      "file": "tests/v03/test_whisp_419_py_stdlib20.py",
+      "deliverable": "Implement PyImport compatibility suite: 20 Python stdlib modules from `.wh` at tests/v03/test_whisp_419_py_stdlib20.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-419 (test_whisp_419_py_stdlib20) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-420",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 340,
+      "title": "PyImport error-handling & `py_try` edge-case suite",
+      "file": "tests/v03/test_whisp_420_py_errors.py",
+      "deliverable": "Implement PyImport error-handling & `py_try` edge-case suite at tests/v03/test_whisp_420_py_errors.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-420 (test_whisp_420_py_errors) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-421",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 345,
+      "title": "Whisper-called-from-Python round-trip test suite",
+      "file": "tests/v03/test_whisp_421_wh_from_py.py",
+      "deliverable": "Implement Whisper-called-from-Python round-trip test suite at tests/v03/test_whisp_421_wh_from_py.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-421 (test_whisp_421_wh_from_py) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-422",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 345,
+      "title": "Async Python + Whisper concurrency stress test",
+      "file": "tests/v03/test_whisp_422_py_async_stress.py",
+      "deliverable": "Implement Async Python + Whisper concurrency stress test at tests/v03/test_whisp_422_py_async_stress.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-422 (test_whisp_422_py_async_stress) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-423",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 340,
+      "title": "PyImport startup latency benchmark (<25ms overhead)",
+      "file": "benchmarks/pyimport_overhead_bench.py",
+      "deliverable": "Implement PyImport startup latency benchmark (<25ms overhead) at benchmarks/pyimport_overhead_bench.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-423 (pyimport_overhead_bench) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-424",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 335,
+      "title": "PyImport Cookbook & Migration Guide (`docs/PYIMPORT.md`)",
+      "file": "docs/PYIMPORT.md",
+      "deliverable": "Implement PyImport Cookbook & Migration Guide (`docs/PYIMPORT.md`) at docs/PYIMPORT.md with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-424 (PYIMPORT) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-425",
+      "epic": "F2-C: Seamless pyimport v2 & Ecosystem",
+      "tier": "M",
+      "points": 350,
+      "title": "PyImport v2 Gate QA",
+      "file": "tests/v03/test_whisp_425_pyimport_gate.py",
+      "deliverable": "Implement PyImport v2 Gate QA at tests/v03/test_whisp_425_pyimport_gate.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-425 (test_whisp_425_pyimport_gate) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-426",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.kv` persistent ACID key-value store (SQLite-backed)",
+      "file": "whisper_lang/stdlib/kv_lib.py",
+      "deliverable": "Implement Built-in `std.kv` persistent ACID key-value store (SQLite-backed) at whisper_lang/stdlib/kv_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-426 (kv_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-427",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "L",
+      "points": 365,
+      "title": "Built-in `std.vec` local semantic vector index (cosine/L2/metadata filter)",
+      "file": "whisper_lang/stdlib/vec_lib.py",
+      "deliverable": "Implement Built-in `std.vec` local semantic vector index (cosine/L2/metadata filter) at whisper_lang/stdlib/vec_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-427 (vec_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-428",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 350,
+      "title": "`std.vec` persistent disk save/load & incremental upsert/delete",
+      "file": "whisper_lang/stdlib/vec_persist.py",
+      "deliverable": "Implement `std.vec` persistent disk save/load & incremental upsert/delete at whisper_lang/stdlib/vec_persist.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-428 (vec_persist) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-429",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 355,
+      "title": "`std.vec` hybrid BM25 lexical + cosine semantic search",
+      "file": "whisper_lang/stdlib/vec_hybrid.py",
+      "deliverable": "Implement `std.vec` hybrid BM25 lexical + cosine semantic search at whisper_lang/stdlib/vec_hybrid.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-429 (vec_hybrid) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-430",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "L",
+      "points": 365,
+      "title": "Built-in `std.df` DataFrame table engine (read_csv/json, filter, select)",
+      "file": "whisper_lang/stdlib/df_lib.py",
+      "deliverable": "Implement Built-in `std.df` DataFrame table engine (read_csv/json, filter, select) at whisper_lang/stdlib/df_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-430 (df_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-431",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 355,
+      "title": "`std.df` group_by, aggregate, sort, join & pivot operations",
+      "file": "whisper_lang/stdlib/df_ops.py",
+      "deliverable": "Implement `std.df` group_by, aggregate, sort, join & pivot operations at whisper_lang/stdlib/df_ops.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-431 (df_ops) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-432",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 340,
+      "title": "`std.df` pretty terminal render, HTML table & CSV/JSON export",
+      "file": "whisper_lang/stdlib/df_export.py",
+      "deliverable": "Implement `std.df` pretty terminal render, HTML table & CSV/JSON export at whisper_lang/stdlib/df_export.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-432 (df_export) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-433",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 355,
+      "title": "Built-in `std.tensor` v2 (reshape, slice, broadcast, matmul, softmax)",
+      "file": "whisper_lang/stdlib/tensor_v2.py",
+      "deliverable": "Implement Built-in `std.tensor` v2 (reshape, slice, broadcast, matmul, softmax) at whisper_lang/stdlib/tensor_v2.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-433 (tensor_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-434",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 355,
+      "title": "`std.tensor` autograd mini-engine for teaching & tiny ML in `.wh`",
+      "file": "whisper_lang/stdlib/autograd.py",
+      "deliverable": "Implement `std.tensor` autograd mini-engine for teaching & tiny ML in `.wh` at whisper_lang/stdlib/autograd.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-434 (autograd) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-435",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 355,
+      "title": "GIL-free `parallel for` multi-core execution runtime",
+      "file": "whisper_lang/vm/parallel_for.py",
+      "deliverable": "Implement GIL-free `parallel for` multi-core execution runtime at whisper_lang/vm/parallel_for.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-435 (parallel_for) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-436",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "`parallel.map(items, fn, workers=N)` & `parallel.reduce` stdlib",
+      "file": "whisper_lang/stdlib/parallel_lib.py",
+      "deliverable": "Implement `parallel.map(items, fn, workers=N)` & `parallel.reduce` stdlib at whisper_lang/stdlib/parallel_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-436 (parallel_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-437",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.fts` local full-text search engine (SQLite FTS5)",
+      "file": "whisper_lang/stdlib/fts_lib.py",
+      "deliverable": "Implement Built-in `std.fts` local full-text search engine (SQLite FTS5) at whisper_lang/stdlib/fts_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-437 (fts_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-438",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.timeseries` rolling windows, resample & anomaly detect",
+      "file": "whisper_lang/stdlib/timeseries_lib.py",
+      "deliverable": "Implement Built-in `std.timeseries` rolling windows, resample & anomaly detect at whisper_lang/stdlib/timeseries_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-438 (timeseries_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-439",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 350,
+      "title": "Built-in `std.plot` SVG/HTML chart generator (line, bar, scatter, hist)",
+      "file": "whisper_lang/stdlib/plot_lib.py",
+      "deliverable": "Implement Built-in `std.plot` SVG/HTML chart generator (line, bar, scatter, hist) at whisper_lang/stdlib/plot_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-439 (plot_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-440",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 350,
+      "title": "Built-in `std.memory` agent long-term episodic/semantic memory store",
+      "file": "whisper_lang/stdlib/agent_memory.py",
+      "deliverable": "Implement Built-in `std.memory` agent long-term episodic/semantic memory store at whisper_lang/stdlib/agent_memory.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-440 (agent_memory) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-441",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.docstore` local JSON document DB with secondary indexes",
+      "file": "whisper_lang/stdlib/docstore_lib.py",
+      "deliverable": "Implement Built-in `std.docstore` local JSON document DB with secondary indexes at whisper_lang/stdlib/docstore_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-441 (docstore_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-442",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 350,
+      "title": "Built-in `std.pipeline` ETL stage runner with checkpoints & resume",
+      "file": "whisper_lang/stdlib/pipeline_lib.py",
+      "deliverable": "Implement Built-in `std.pipeline` ETL stage runner with checkpoints & resume at whisper_lang/stdlib/pipeline_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-442 (pipeline_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-443",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.bloom` Bloom filter & HyperLogLog cardinality estimator",
+      "file": "whisper_lang/stdlib/sketch_lib.py",
+      "deliverable": "Implement Built-in `std.bloom` Bloom filter & HyperLogLog cardinality estimator at whisper_lang/stdlib/sketch_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-443 (sketch_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-444",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.matrix` linear algebra (solve, transpose, det, norms)",
+      "file": "whisper_lang/stdlib/linalg_lib.py",
+      "deliverable": "Implement Built-in `std.matrix` linear algebra (solve, transpose, det, norms) at whisper_lang/stdlib/linalg_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-444 (linalg_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-445",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.signal` FFT & moving-average signal helpers",
+      "file": "whisper_lang/stdlib/signal_lib.py",
+      "deliverable": "Implement Built-in `std.signal` FFT & moving-average signal helpers at whisper_lang/stdlib/signal_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-445 (signal_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-446",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.geo` Haversine distance, bounding box & GeoJSON helpers",
+      "file": "whisper_lang/stdlib/geo_lib.py",
+      "deliverable": "Implement Built-in `std.geo` Haversine distance, bounding box & GeoJSON helpers at whisper_lang/stdlib/geo_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-446 (geo_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-447",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.cron_expr` cron expression parser & next-run calculator",
+      "file": "whisper_lang/stdlib/cron_expr.py",
+      "deliverable": "Implement Built-in `std.cron_expr` cron expression parser & next-run calculator at whisper_lang/stdlib/cron_expr.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-447 (cron_expr) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-448",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.retry_queue` dead-letter queue for resilient pipelines",
+      "file": "whisper_lang/stdlib/dlq_lib.py",
+      "deliverable": "Implement Built-in `std.retry_queue` dead-letter queue for resilient pipelines at whisper_lang/stdlib/dlq_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-448 (dlq_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-449",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.metrics` counters, gauges & histograms with JSON export",
+      "file": "whisper_lang/stdlib/metrics_lib.py",
+      "deliverable": "Implement Built-in `std.metrics` counters, gauges & histograms with JSON export at whisper_lang/stdlib/metrics_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-449 (metrics_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-450",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.schema_gen` infer Whisper `type` from sample JSON/CSV",
+      "file": "whisper_lang/tools/schema_infer.py",
+      "deliverable": "Implement Built-in `std.schema_gen` infer Whisper `type` from sample JSON/CSV at whisper_lang/tools/schema_infer.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-450 (schema_infer) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-451",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.parquet_lite` columnar binary table serialization",
+      "file": "whisper_lang/stdlib/columnar_lib.py",
+      "deliverable": "Implement Built-in `std.parquet_lite` columnar binary table serialization at whisper_lang/stdlib/columnar_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-451 (columnar_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-452",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.backup` incremental snapshot & verify utility",
+      "file": "whisper_lang/stdlib/backup_lib.py",
+      "deliverable": "Implement Built-in `std.backup` incremental snapshot & verify utility at whisper_lang/stdlib/backup_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-452 (backup_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-453",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.dedup` content-addressed file deduplicator helper",
+      "file": "whisper_lang/stdlib/dedup_lib.py",
+      "deliverable": "Implement Built-in `std.dedup` content-addressed file deduplicator helper at whisper_lang/stdlib/dedup_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-453 (dedup_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-454",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.index` local file-tree search indexer",
+      "file": "whisper_lang/stdlib/file_index.py",
+      "deliverable": "Implement Built-in `std.index` local file-tree search indexer at whisper_lang/stdlib/file_index.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-454 (file_index) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-455",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.csv_stream` streaming gigabyte-CSV row processor",
+      "file": "whisper_lang/stdlib/csv_stream.py",
+      "deliverable": "Implement Built-in `std.csv_stream` streaming gigabyte-CSV row processor at whisper_lang/stdlib/csv_stream.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-455 (csv_stream) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-456",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.jsonl` streaming JSON Lines reader/writer",
+      "file": "whisper_lang/stdlib/jsonl_lib.py",
+      "deliverable": "Implement Built-in `std.jsonl` streaming JSON Lines reader/writer at whisper_lang/stdlib/jsonl_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-456 (jsonl_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-457",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.trie` prefix autocomplete & dictionary index",
+      "file": "whisper_lang/stdlib/trie_lib.py",
+      "deliverable": "Implement Built-in `std.trie` prefix autocomplete & dictionary index at whisper_lang/stdlib/trie_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-457 (trie_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-458",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.interval` date/numeric interval merge & overlap",
+      "file": "whisper_lang/stdlib/interval_lib.py",
+      "deliverable": "Implement Built-in `std.interval` date/numeric interval merge & overlap at whisper_lang/stdlib/interval_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-458 (interval_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-459",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.expr_eval` safe sandboxed math/filter expression eval",
+      "file": "whisper_lang/stdlib/safe_expr.py",
+      "deliverable": "Implement Built-in `std.expr_eval` safe sandboxed math/filter expression eval at whisper_lang/stdlib/safe_expr.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-459 (safe_expr) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-460",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.hash_ring` consistent hashing for sharded workloads",
+      "file": "whisper_lang/stdlib/hash_ring.py",
+      "deliverable": "Implement Built-in `std.hash_ring` consistent hashing for sharded workloads at whisper_lang/stdlib/hash_ring.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-460 (hash_ring) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-461",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.fsm` declarative finite state machine helper",
+      "file": "whisper_lang/stdlib/fsm_lib.py",
+      "deliverable": "Implement Built-in `std.fsm` declarative finite state machine helper at whisper_lang/stdlib/fsm_lib.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-461 (fsm_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-462",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.dag` parallel DAG task executor",
+      "file": "whisper_lang/stdlib/dag_exec.py",
+      "deliverable": "Implement Built-in `std.dag` parallel DAG task executor at whisper_lang/stdlib/dag_exec.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-462 (dag_exec) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-463",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.audit_log` tamper-evident hash-chained log writer",
+      "file": "whisper_lang/stdlib/audit_log.py",
+      "deliverable": "Implement Built-in `std.audit_log` tamper-evident hash-chained log writer at whisper_lang/stdlib/audit_log.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-463 (audit_log) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-464",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Vector search & hybrid RAG accuracy benchmark",
+      "file": "benchmarks/vec_rag_bench.py",
+      "deliverable": "Implement Vector search & hybrid RAG accuracy benchmark at benchmarks/vec_rag_bench.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-464 (vec_rag_bench) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-465",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "DataFrame & CSV streaming performance benchmark",
+      "file": "benchmarks/df_bench.py",
+      "deliverable": "Implement DataFrame & CSV streaming performance benchmark at benchmarks/df_bench.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-465 (df_bench) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-466",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Parallel-for multi-core speedup verification test",
+      "file": "tests/v03/test_whisp_466_parallel_speed.py",
+      "deliverable": "Implement Parallel-for multi-core speedup verification test at tests/v03/test_whisp_466_parallel_speed.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-466 (test_whisp_466_parallel_speed) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-467",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "Local RAG app demo (`examples/local_rag.wh`)",
+      "file": "examples/local_rag.wh",
+      "deliverable": "Implement Local RAG app demo (`examples/local_rag.wh`) at examples/local_rag.wh with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-467 (local_rag) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-468",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 345,
+      "title": "DataFrame + SVG Chart dashboard demo (`examples/sales_report.wh`)",
+      "file": "examples/sales_report.wh",
+      "deliverable": "Implement DataFrame + SVG Chart dashboard demo (`examples/sales_report.wh`) at examples/sales_report.wh with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-468 (sales_report) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-469",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "M",
+      "points": 350,
+      "title": "AI Agent with `@tool` + `std.kv` demo (`examples/research_agent.wh`)",
+      "file": "examples/research_agent.wh",
+      "deliverable": "Implement AI Agent with `@tool` + `std.kv` demo (`examples/research_agent.wh`) at examples/research_agent.wh with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-469 (research_agent) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-470",
+      "epic": "F2-D: Local Vector DB, KV, DataFrames & Parallel",
+      "tier": "L",
+      "points": 380,
+      "title": "Frenzy 2 (`v0.3`) Hard Release Gate",
+      "file": "tests/v03/test_whisp_470_frenzy2_gate.py",
+      "deliverable": "Implement Frenzy 2 (`v0.3`) Hard Release Gate at tests/v03/test_whisp_470_frenzy2_gate.py with clean Whisper Lang integration and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-470 (test_whisp_470_frenzy2_gate) with sealed TEST RECEIPT."
+    }
+  ]
+}

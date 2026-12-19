@@ -1,0 +1,13 @@
+# Interactive calculator for Whisper's function-capable reference interpreter.
+# Run main() from the Whisper interpreter; each operation is also available as
+# apply(left, operator, right) for embedding in other .wh programs.
+
+fn apply(left, operator, right):
+    return {"+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b, "/": lambda a, b: a / b, "%": lambda a, b: a % b, "^": lambda a, b: a ** b}[operator](left, right)
+
+fn main():
+    let left = float(input("First number: "))
+    let operator = input("Operator (+, -, *, /, %, ^): ").strip()
+    let right = float(input("Second number: "))
+    print(apply(left, operator, right))
+    return 0

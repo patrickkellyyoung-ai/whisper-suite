@@ -1,0 +1,3 @@
+[workspace]
+members = ["whisper_core"]
+resolver = "2"

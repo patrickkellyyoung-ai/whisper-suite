@@ -1,0 +1,1308 @@
+{
+  "project": "Whisper Lang Frenzy 3 (v0.4) \u2014 1-File Web Apps, JS/Userscripts, 15-Line GUIs & Automation",
+  "ticket_count": 130,
+  "total_points": 44745,
+  "id_range": "WHISP-471..WHISP-600",
+  "tickets": [
+    {
+      "id": "WHISP-471",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "L",
+      "points": 370,
+      "title": "Reactive 1-file web app engine (`whisper serve app.wh`)",
+      "file": "whisper_lang/web/serve_engine.py",
+      "deliverable": "Implement Reactive 1-file web app engine (`whisper serve app.wh`) at whisper_lang/web/serve_engine.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-471 (serve_engine) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-472",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Declarative page layout (`web.title`, `web.markdown`, `web.columns`, `web.tabs`)",
+      "file": "whisper_lang/web/layout.py",
+      "deliverable": "Implement Declarative page layout (`web.title`, `web.markdown`, `web.columns`, `web.tabs`) at whisper_lang/web/layout.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-472 (layout) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-473",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 350,
+      "title": "Interactive widgets (`web.button`, `web.input`, `web.slider`, `web.select`, `web.checkbox`)",
+      "file": "whisper_lang/web/widgets.py",
+      "deliverable": "Implement Interactive widgets (`web.button`, `web.input`, `web.slider`, `web.select`, `web.checkbox`) at whisper_lang/web/widgets.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-473 (widgets) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-474",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 355,
+      "title": "Reactive session state (`web.state`) with live DOM diff/SSE updates",
+      "file": "whisper_lang/web/state_sync.py",
+      "deliverable": "Implement Reactive session state (`web.state`) with live DOM diff/SSE updates at whisper_lang/web/state_sync.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-474 (state_sync) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-475",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Live data table widget (`web.table(df)`) with sort & search",
+      "file": "whisper_lang/web/table_widget.py",
+      "deliverable": "Implement Live data table widget (`web.table(df)`) with sort & search at whisper_lang/web/table_widget.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-475 (table_widget) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-476",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 350,
+      "title": "Interactive chart widget (`web.chart(data, kind=\"line\"|\"bar\")`)",
+      "file": "whisper_lang/web/chart_widget.py",
+      "deliverable": "Implement Interactive chart widget (`web.chart(data, kind=\"line\"|\"bar\")`) at whisper_lang/web/chart_widget.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-476 (chart_widget) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-477",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 355,
+      "title": "Built-in streaming AI Chat widget (`web.chat(on_message)`)",
+      "file": "whisper_lang/web/chat_widget.py",
+      "deliverable": "Implement Built-in streaming AI Chat widget (`web.chat(on_message)`) at whisper_lang/web/chat_widget.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-477 (chat_widget) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-478",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "File upload & download widgets (`web.file_upload`, `web.download_button`)",
+      "file": "whisper_lang/web/file_widget.py",
+      "deliverable": "Implement File upload & download widgets (`web.file_upload`, `web.download_button`) at whisper_lang/web/file_widget.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-478 (file_widget) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-479",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Live hot-reload on `.wh` save inside `whisper serve --watch`",
+      "file": "whisper_lang/web/hot_reload.py",
+      "deliverable": "Implement Live hot-reload on `.wh` save inside `whisper serve --watch` at whisper_lang/web/hot_reload.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-479 (hot_reload) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-480",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in sleek dark/light themes & custom CSS tokens for `whisper serve`",
+      "file": "whisper_lang/web/themes.py",
+      "deliverable": "Implement Built-in sleek dark/light themes & custom CSS tokens for `whisper serve` at whisper_lang/web/themes.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-480 (themes) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-481",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Multi-page routing (`@web.page(\"/settings\")`) in one `.wh` file",
+      "file": "whisper_lang/web/router.py",
+      "deliverable": "Implement Multi-page routing (`@web.page(\"/settings\")`) in one `.wh` file at whisper_lang/web/router.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-481 (router) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-482",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "JSON REST API routes alongside UI pages (`@web.api(\"/api/items\")`)",
+      "file": "whisper_lang/web/api_routes.py",
+      "deliverable": "Implement JSON REST API routes alongside UI pages (`@web.api(\"/api/items\")`) at whisper_lang/web/api_routes.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-482 (api_routes) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-483",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in form validation & toast notifications (`web.toast`, `web.form`)",
+      "file": "whisper_lang/web/forms.py",
+      "deliverable": "Implement Built-in form validation & toast notifications (`web.toast`, `web.form`) at whisper_lang/web/forms.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-483 (forms) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-484",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 340,
+      "title": "Progress bar, spinner & live log stream widget (`web.progress`, `web.log_box`)",
+      "file": "whisper_lang/web/status_widgets.py",
+      "deliverable": "Implement Progress bar, spinner & live log stream widget (`web.progress`, `web.log_box`) at whisper_lang/web/status_widgets.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-484 (status_widgets) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-485",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 340,
+      "title": "Code editor & syntax-highlighted output widget (`web.code`)",
+      "file": "whisper_lang/web/code_widget.py",
+      "deliverable": "Implement Code editor & syntax-highlighted output widget (`web.code`) at whisper_lang/web/code_widget.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-485 (code_widget) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-486",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 340,
+      "title": "Audio, image & video gallery widgets (`web.image`, `web.audio`, `web.video`)",
+      "file": "whisper_lang/web/media_widgets.py",
+      "deliverable": "Implement Audio, image & video gallery widgets (`web.image`, `web.audio`, `web.video`) at whisper_lang/web/media_widgets.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-486 (media_widgets) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-487",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 335,
+      "title": "Metric KPI card & sparkline widget (`web.metric`)",
+      "file": "whisper_lang/web/metric_widget.py",
+      "deliverable": "Implement Metric KPI card & sparkline widget (`web.metric`) at whisper_lang/web/metric_widget.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-487 (metric_widget) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-488",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 335,
+      "title": "Modal dialog & confirmation prompt widget (`web.modal`)",
+      "file": "whisper_lang/web/modal_widget.py",
+      "deliverable": "Implement Modal dialog & confirmation prompt widget (`web.modal`) at whisper_lang/web/modal_widget.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-488 (modal_widget) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-489",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 335,
+      "title": "Sidebar navigation & collapsible drawer (`web.sidebar`)",
+      "file": "whisper_lang/web/sidebar.py",
+      "deliverable": "Implement Sidebar navigation & collapsible drawer (`web.sidebar`) at whisper_lang/web/sidebar.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-489 (sidebar) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-490",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 335,
+      "title": "Static file serving & asset bundling for `whisper serve`",
+      "file": "whisper_lang/web/static_files.py",
+      "deliverable": "Implement Static file serving & asset bundling for `whisper serve` at whisper_lang/web/static_files.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-490 (static_files) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-491",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Session cookie & optional local PIN/password gate (`web.auth`)",
+      "file": "whisper_lang/web/auth_gate.py",
+      "deliverable": "Implement Session cookie & optional local PIN/password gate (`web.auth`) at whisper_lang/web/auth_gate.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-491 (auth_gate) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-492",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "SSE live event push bus for real-time dashboards",
+      "file": "whisper_lang/web/sse_bus.py",
+      "deliverable": "Implement SSE live event push bus for real-time dashboards at whisper_lang/web/sse_bus.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-492 (sse_bus) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-493",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 350,
+      "title": "WebSocket bi-directional bridge for low-latency `web` widgets",
+      "file": "whisper_lang/web/ws_bridge.py",
+      "deliverable": "Implement WebSocket bi-directional bridge for low-latency `web` widgets at whisper_lang/web/ws_bridge.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-493 (ws_bridge) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-494",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Export any `whisper serve` app as a self-contained static HTML snapshot",
+      "file": "whisper_lang/web/export_html.py",
+      "deliverable": "Implement Export any `whisper serve` app as a self-contained static HTML snapshot at whisper_lang/web/export_html.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-494 (export_html) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-495",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Open `whisper serve app.wh --window` in its own frameless desktop window",
+      "file": "whisper_lang/web/desktop_launch.py",
+      "deliverable": "Implement Open `whisper serve app.wh --window` in its own frameless desktop window at whisper_lang/web/desktop_launch.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-495 (desktop_launch) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-496",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 340,
+      "title": "CLI subcommand `whisper serve` wiring in `whisper_lang/cli/main.py`",
+      "file": "whisper_lang/cli/cmd_serve.py",
+      "deliverable": "Implement CLI subcommand `whisper serve` wiring in `whisper_lang/cli/main.py` at whisper_lang/cli/cmd_serve.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-496 (cmd_serve) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-497",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 340,
+      "title": "Error overlay showing friendly `.wh` tracebacks in browser during dev",
+      "file": "whisper_lang/web/error_overlay.py",
+      "deliverable": "Implement Error overlay showing friendly `.wh` tracebacks in browser during dev at whisper_lang/web/error_overlay.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-497 (error_overlay) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-498",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 340,
+      "title": "Request logging, CORS & rate-limit middleware for `whisper serve`",
+      "file": "whisper_lang/web/middleware.py",
+      "deliverable": "Implement Request logging, CORS & rate-limit middleware for `whisper serve` at whisper_lang/web/middleware.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-498 (middleware) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-499",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in SQLite table browser widget (`web.sqlite_viewer`)",
+      "file": "whisper_lang/web/sqlite_widget.py",
+      "deliverable": "Implement Built-in SQLite table browser widget (`web.sqlite_viewer`) at whisper_lang/web/sqlite_widget.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-499 (sqlite_widget) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-500",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 350,
+      "title": "Built-in ATLAS model picker & streaming chat component (`web.atlas_chat`)",
+      "file": "whisper_lang/web/atlas_widget.py",
+      "deliverable": "Implement Built-in ATLAS model picker & streaming chat component (`web.atlas_chat`) at whisper_lang/web/atlas_widget.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-500 (atlas_widget) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-501",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 340,
+      "title": "20-line live Personal Dashboard demo (`examples/web_dashboard.wh`)",
+      "file": "examples/web_dashboard.wh",
+      "deliverable": "Implement 20-line live Personal Dashboard demo (`examples/web_dashboard.wh`) at examples/web_dashboard.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-501 (web_dashboard) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-502",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "25-line live ATLAS AI Chat Web App demo (`examples/web_ai_chat.wh`)",
+      "file": "examples/web_ai_chat.wh",
+      "deliverable": "Implement 25-line live ATLAS AI Chat Web App demo (`examples/web_ai_chat.wh`) at examples/web_ai_chat.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-502 (web_ai_chat) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-503",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 345,
+      "title": "25-line CSV Explorer & Chart Web App (`examples/web_csv_explorer.wh`)",
+      "file": "examples/web_csv_explorer.wh",
+      "deliverable": "Implement 25-line CSV Explorer & Chart Web App (`examples/web_csv_explorer.wh`) at examples/web_csv_explorer.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-503 (web_csv_explorer) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-504",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 350,
+      "title": "End-to-end HTTP/SSE browser interaction test suite for `whisper serve`",
+      "file": "tests/v04/test_whisp_504_serve_e2e.py",
+      "deliverable": "Implement End-to-end HTTP/SSE browser interaction test suite for `whisper serve` at tests/v04/test_whisp_504_serve_e2e.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-504 (test_whisp_504_serve_e2e) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-505",
+      "epic": "F3-A: 1-File Live Web Apps (`whisper serve`)",
+      "tier": "M",
+      "points": 350,
+      "title": "1-File Web App Gate QA",
+      "file": "tests/v04/test_whisp_505_web_gate.py",
+      "deliverable": "Implement 1-File Web App Gate QA at tests/v04/test_whisp_505_web_gate.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-505 (test_whisp_505_web_gate) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-506",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "L",
+      "points": 370,
+      "title": "Whisper -> Clean ES2022 JavaScript compiler (`whisper build --js`)",
+      "file": "whisper_lang/codegen/js_compiler.py",
+      "deliverable": "Implement Whisper -> Clean ES2022 JavaScript compiler (`whisper build --js`) at whisper_lang/codegen/js_compiler.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-506 (js_compiler) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-507",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 355,
+      "title": "JS codegen for structs, enums, `Ok`/`Err`, `match`, pipes & `??`",
+      "file": "whisper_lang/codegen/js_features.py",
+      "deliverable": "Implement JS codegen for structs, enums, `Ok`/`Err`, `match`, pipes & `??` at whisper_lang/codegen/js_features.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-507 (js_features) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-508",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 350,
+      "title": "JS codegen for `async`/`await`, `fetch` & promises",
+      "file": "whisper_lang/codegen/js_async.py",
+      "deliverable": "Implement JS codegen for `async`/`await`, `fetch` & promises at whisper_lang/codegen/js_async.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-508 (js_async) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-509",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 355,
+      "title": "Browser DOM stdlib (`std.dom`: `select`, `on_click`, `set_style`, `inject_html`)",
+      "file": "whisper_lang/stdlib/dom_lib.py",
+      "deliverable": "Implement Browser DOM stdlib (`std.dom`: `select`, `on_click`, `set_style`, `inject_html`) at whisper_lang/stdlib/dom_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-509 (dom_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-510",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 355,
+      "title": "Userscript packager (`whisper userscript app.wh` -> Tampermonkey `.user.js`)",
+      "file": "whisper_lang/tools/userscript.py",
+      "deliverable": "Implement Userscript packager (`whisper userscript app.wh` -> Tampermonkey `.user.js`) at whisper_lang/tools/userscript.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-510 (userscript) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-511",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 345,
+      "title": "One-click Bookmarklet packager (`whisper bookmarklet app.wh` -> `javascript:...`)",
+      "file": "whisper_lang/tools/bookmarklet.py",
+      "deliverable": "Implement One-click Bookmarklet packager (`whisper bookmarklet app.wh` -> `javascript:...`) at whisper_lang/tools/bookmarklet.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-511 (bookmarklet) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-512",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 360,
+      "title": "Browser extension generator (`whisper ext app.wh` -> Chrome/Edge MV3 folder)",
+      "file": "whisper_lang/tools/browser_ext.py",
+      "deliverable": "Implement Browser extension generator (`whisper ext app.wh` -> Chrome/Edge MV3 folder) at whisper_lang/tools/browser_ext.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-512 (browser_ext) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-513",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 350,
+      "title": "JS source-map v3 generator mapping `.js` back to `.wh` lines",
+      "file": "whisper_lang/codegen/js_sourcemap.py",
+      "deliverable": "Implement JS source-map v3 generator mapping `.js` back to `.wh` lines at whisper_lang/codegen/js_sourcemap.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-513 (js_sourcemap) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-514",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 350,
+      "title": "JS bundler combining multi-file `.wh` imports into one `.js` file",
+      "file": "whisper_lang/codegen/js_bundler.py",
+      "deliverable": "Implement JS bundler combining multi-file `.wh` imports into one `.js` file at whisper_lang/codegen/js_bundler.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-514 (js_bundler) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-515",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 345,
+      "title": "JS minifier & dead-code tree-shaker for tiny userscripts",
+      "file": "whisper_lang/codegen/js_minify.py",
+      "deliverable": "Implement JS minifier & dead-code tree-shaker for tiny userscripts at whisper_lang/codegen/js_minify.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-515 (js_minify) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-516",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 335,
+      "title": "Browser `localStorage` / `sessionStorage` Whisper stdlib (`std.storage`)",
+      "file": "whisper_lang/stdlib/browser_storage.py",
+      "deliverable": "Implement Browser `localStorage` / `sessionStorage` Whisper stdlib (`std.storage`) at whisper_lang/stdlib/browser_storage.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-516 (browser_storage) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-517",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 345,
+      "title": "DOM MutationObserver helper (`dom.on_appear(selector, fn)`)",
+      "file": "whisper_lang/stdlib/dom_observer.py",
+      "deliverable": "Implement DOM MutationObserver helper (`dom.on_appear(selector, fn)`) at whisper_lang/stdlib/dom_observer.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-517 (dom_observer) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-518",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 345,
+      "title": "Floating panel injector (`dom.panel(title, widgets)`) for userscripts",
+      "file": "whisper_lang/stdlib/dom_panel.py",
+      "deliverable": "Implement Floating panel injector (`dom.panel(title, widgets)`) for userscripts at whisper_lang/stdlib/dom_panel.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-518 (dom_panel) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-519",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 335,
+      "title": "CSS theme injector (`dom.inject_css(...)`) for instant site restyling",
+      "file": "whisper_lang/stdlib/dom_css.py",
+      "deliverable": "Implement CSS theme injector (`dom.inject_css(...)`) for instant site restyling at whisper_lang/stdlib/dom_css.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-519 (dom_css) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-520",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 340,
+      "title": "Page scraper helper (`dom.extract_table`, `dom.extract_links`)",
+      "file": "whisper_lang/stdlib/dom_scrape.py",
+      "deliverable": "Implement Page scraper helper (`dom.extract_table`, `dom.extract_links`) at whisper_lang/stdlib/dom_scrape.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-520 (dom_scrape) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-521",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 345,
+      "title": "Browser `fetch` JSON & streaming SSE helper in JS runtime",
+      "file": "whisper_lang/codegen/js_fetch.py",
+      "deliverable": "Implement Browser `fetch` JSON & streaming SSE helper in JS runtime at whisper_lang/codegen/js_fetch.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-521 (js_fetch) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-522",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 340,
+      "title": "Node.js / Bun execution runner for verifying compiled `.js` outputs",
+      "file": "whisper_lang/codegen/js_runner.py",
+      "deliverable": "Implement Node.js / Bun execution runner for verifying compiled `.js` outputs at whisper_lang/codegen/js_runner.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-522 (js_runner) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-523",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 355,
+      "title": "VM vs Compiled JS differential equivalence suite (20 programs)",
+      "file": "tests/v04/test_whisp_523_js_equiv.py",
+      "deliverable": "Implement VM vs Compiled JS differential equivalence suite (20 programs) at tests/v04/test_whisp_523_js_equiv.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-523 (test_whisp_523_js_equiv) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-524",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 335,
+      "title": "Userscript metadata header parser (`// @match`, `@name`, `@grant`)",
+      "file": "whisper_lang/tools/userscript_meta.py",
+      "deliverable": "Implement Userscript metadata header parser (`// @match`, `@name`, `@grant`) at whisper_lang/tools/userscript_meta.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-524 (userscript_meta) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-525",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 340,
+      "title": "Live userscript demo: Dark Mode + Floating Notes Panel (`examples/page_enhancer.wh`)",
+      "file": "examples/page_enhancer.wh",
+      "deliverable": "Implement Live userscript demo: Dark Mode + Floating Notes Panel (`examples/page_enhancer.wh`) at examples/page_enhancer.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-525 (page_enhancer) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-526",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 340,
+      "title": "Live userscript demo: Table-to-CSV Exporter (`examples/table_exporter.wh`)",
+      "file": "examples/table_exporter.wh",
+      "deliverable": "Implement Live userscript demo: Table-to-CSV Exporter (`examples/table_exporter.wh`) at examples/table_exporter.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-526 (table_exporter) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-527",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 345,
+      "title": "Live Chrome/Edge MV3 Extension demo (`examples/mini_extension.wh`)",
+      "file": "examples/mini_extension.wh",
+      "deliverable": "Implement Live Chrome/Edge MV3 Extension demo (`examples/mini_extension.wh`) at examples/mini_extension.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-527 (mini_extension) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-528",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 350,
+      "title": "Browser-side reactive mini-component runtime for `--js` builds",
+      "file": "whisper_lang/codegen/js_reactive.py",
+      "deliverable": "Implement Browser-side reactive mini-component runtime for `--js` builds at whisper_lang/codegen/js_reactive.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-528 (js_reactive) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-529",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 340,
+      "title": "JS interop (`js_raw(\"...\")` & `js_import`) escape hatch",
+      "file": "whisper_lang/codegen/js_interop.py",
+      "deliverable": "Implement JS interop (`js_raw(\"...\")` & `js_import`) escape hatch at whisper_lang/codegen/js_interop.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-529 (js_interop) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-530",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 345,
+      "title": "Browser Canvas 2D drawing stdlib (`std.canvas`) for `--js`",
+      "file": "whisper_lang/stdlib/canvas_lib.py",
+      "deliverable": "Implement Browser Canvas 2D drawing stdlib (`std.canvas`) for `--js` at whisper_lang/stdlib/canvas_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-530 (canvas_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-531",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 340,
+      "title": "Interactive Canvas mini-game demo in `.wh` (`examples/canvas_bouncer.wh`)",
+      "file": "examples/canvas_bouncer.wh",
+      "deliverable": "Implement Interactive Canvas mini-game demo in `.wh` (`examples/canvas_bouncer.wh`) at examples/canvas_bouncer.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-531 (canvas_bouncer) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-532",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 340,
+      "title": "CLI `--js` / `userscript` / `bookmarklet` / `ext` wiring",
+      "file": "whisper_lang/cli/cmd_js.py",
+      "deliverable": "Implement CLI `--js` / `userscript` / `bookmarklet` / `ext` wiring at whisper_lang/cli/cmd_js.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-532 (cmd_js) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-533",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 345,
+      "title": "Userscript & MV3 Extension manifest validation tests",
+      "file": "tests/v04/test_whisp_533_ext_qa.py",
+      "deliverable": "Implement Userscript & MV3 Extension manifest validation tests at tests/v04/test_whisp_533_ext_qa.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-533 (test_whisp_533_ext_qa) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-534",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 335,
+      "title": "Browser JS & Userscript Cookbook (`docs/WEB_SCRIPTING.md`)",
+      "file": "docs/WEB_SCRIPTING.md",
+      "deliverable": "Implement Browser JS & Userscript Cookbook (`docs/WEB_SCRIPTING.md`) at docs/WEB_SCRIPTING.md with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-534 (WEB_SCRIPTING) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-535",
+      "epic": "F3-B: Browser JS, Userscripts & DOM Scripting",
+      "tier": "M",
+      "points": 350,
+      "title": "Browser JS & Userscript Gate QA",
+      "file": "tests/v04/test_whisp_535_js_gate.py",
+      "deliverable": "Implement Browser JS & Userscript Gate QA at tests/v04/test_whisp_535_js_gate.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-535 (test_whisp_535_js_gate) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-536",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "L",
+      "points": 365,
+      "title": "`std.ui` declarative component tree & virtual-DOM reconciler",
+      "file": "whisper_lang/ui/core.py",
+      "deliverable": "Implement `std.ui` declarative component tree & virtual-DOM reconciler at whisper_lang/ui/core.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-536 (core) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-537",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 350,
+      "title": "`ui.window(title, width, height)` desktop & browser host runner",
+      "file": "whisper_lang/ui/window.py",
+      "deliverable": "Implement `ui.window(title, width, height)` desktop & browser host runner at whisper_lang/ui/window.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-537 (window) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-538",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 350,
+      "title": "`ui.state(initial)` reactive store triggering automatic re-render",
+      "file": "whisper_lang/ui/reactive.py",
+      "deliverable": "Implement `ui.state(initial)` reactive store triggering automatic re-render at whisper_lang/ui/reactive.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-538 (reactive) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-539",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Layout primitives (`ui.col`, `ui.row`, `ui.grid`, `ui.card`, `ui.split`)",
+      "file": "whisper_lang/ui/layouts.py",
+      "deliverable": "Implement Layout primitives (`ui.col`, `ui.row`, `ui.grid`, `ui.card`, `ui.split`) at whisper_lang/ui/layouts.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-539 (layouts) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-540",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Input controls (`ui.button`, `ui.text_input`, `ui.textarea`, `ui.toggle`, `ui.dropdown`)",
+      "file": "whisper_lang/ui/controls.py",
+      "deliverable": "Implement Input controls (`ui.button`, `ui.text_input`, `ui.textarea`, `ui.toggle`, `ui.dropdown`) at whisper_lang/ui/controls.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-540 (controls) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-541",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Data display (`ui.table`, `ui.tree`, `ui.badge`, `ui.kpi`, `ui.markdown`)",
+      "file": "whisper_lang/ui/data_views.py",
+      "deliverable": "Implement Data display (`ui.table`, `ui.tree`, `ui.badge`, `ui.kpi`, `ui.markdown`) at whisper_lang/ui/data_views.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-541 (data_views) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-542",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 350,
+      "title": "Charts (`ui.line_chart`, `ui.bar_chart`, `ui.pie_chart`, `ui.sparkline`)",
+      "file": "whisper_lang/ui/charts.py",
+      "deliverable": "Implement Charts (`ui.line_chart`, `ui.bar_chart`, `ui.pie_chart`, `ui.sparkline`) at whisper_lang/ui/charts.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-542 (charts) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-543",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 350,
+      "title": "Built-in `ui.chat_panel` with streaming tokens & markdown rendering",
+      "file": "whisper_lang/ui/chat_panel.py",
+      "deliverable": "Implement Built-in `ui.chat_panel` with streaming tokens & markdown rendering at whisper_lang/ui/chat_panel.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-543 (chat_panel) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-544",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Native-feel file/folder picker & drag-drop zone (`ui.file_picker`)",
+      "file": "whisper_lang/ui/file_picker.py",
+      "deliverable": "Implement Native-feel file/folder picker & drag-drop zone (`ui.file_picker`) at whisper_lang/ui/file_picker.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-544 (file_picker) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-545",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 340,
+      "title": "Keyboard shortcut binding (`ui.hotkey(\"Ctrl+S\", save)`)",
+      "file": "whisper_lang/ui/hotkeys.py",
+      "deliverable": "Implement Keyboard shortcut binding (`ui.hotkey(\"Ctrl+S\", save)`) at whisper_lang/ui/hotkeys.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-545 (hotkeys) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-546",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 340,
+      "title": "Toast alerts, dialogs & confirm modals (`ui.toast`, `ui.confirm`)",
+      "file": "whisper_lang/ui/dialogs.py",
+      "deliverable": "Implement Toast alerts, dialogs & confirm modals (`ui.toast`, `ui.confirm`) at whisper_lang/ui/dialogs.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-546 (dialogs) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-547",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in theme presets (`whisper-dark`, `midnight`, `paper-light`, `terminal`)",
+      "file": "whisper_lang/ui/themes.py",
+      "deliverable": "Implement Built-in theme presets (`whisper-dark`, `midnight`, `paper-light`, `terminal`) at whisper_lang/ui/themes.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-547 (themes) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-548",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Drag-and-drop Kanban / sortable list component (`ui.kanban`)",
+      "file": "whisper_lang/ui/kanban.py",
+      "deliverable": "Implement Drag-and-drop Kanban / sortable list component (`ui.kanban`) at whisper_lang/ui/kanban.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-548 (kanban) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-549",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Live terminal / command-output pane (`ui.terminal`)",
+      "file": "whisper_lang/ui/terminal_pane.py",
+      "deliverable": "Implement Live terminal / command-output pane (`ui.terminal`) at whisper_lang/ui/terminal_pane.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-549 (terminal_pane) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-550",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Diff viewer & code viewer component (`ui.diff_view`, `ui.code_view`)",
+      "file": "whisper_lang/ui/code_views.py",
+      "deliverable": "Implement Diff viewer & code viewer component (`ui.diff_view`, `ui.code_view`) at whisper_lang/ui/code_views.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-550 (code_views) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-551",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 340,
+      "title": "Image/audio/video previewer component (`ui.media`)",
+      "file": "whisper_lang/ui/media.py",
+      "deliverable": "Implement Image/audio/video previewer component (`ui.media`) at whisper_lang/ui/media.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-551 (media) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-552",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 335,
+      "title": "Responsive mobile + desktop layout breakpoints",
+      "file": "whisper_lang/ui/responsive.py",
+      "deliverable": "Implement Responsive mobile + desktop layout breakpoints at whisper_lang/ui/responsive.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-552 (responsive) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-553",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 340,
+      "title": "Accessibility (ARIA roles, focus rings & keyboard navigation) audit",
+      "file": "whisper_lang/ui/a11y.py",
+      "deliverable": "Implement Accessibility (ARIA roles, focus rings & keyboard navigation) audit at whisper_lang/ui/a11y.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-553 (a11y) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-554",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 335,
+      "title": "Clipboard copy button & download trigger helpers",
+      "file": "whisper_lang/ui/actions.py",
+      "deliverable": "Implement Clipboard copy button & download trigger helpers at whisper_lang/ui/actions.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-554 (actions) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-555",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 355,
+      "title": "Auto-generated form from any Whisper `type` struct (`ui.form_for(Person)`)",
+      "file": "whisper_lang/ui/auto_form.py",
+      "deliverable": "Implement Auto-generated form from any Whisper `type` struct (`ui.form_for(Person)`) at whisper_lang/ui/auto_form.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-555 (auto_form) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-556",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 340,
+      "title": "System-tray & background minimize helper for desktop `std.ui` apps",
+      "file": "whisper_lang/ui/tray.py",
+      "deliverable": "Implement System-tray & background minimize helper for desktop `std.ui` apps at whisper_lang/ui/tray.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-556 (tray) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-557",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 350,
+      "title": "Export `std.ui` app as standalone desktop launcher bundle",
+      "file": "whisper_lang/ui/packager.py",
+      "deliverable": "Implement Export `std.ui` app as standalone desktop launcher bundle at whisper_lang/ui/packager.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-557 (packager) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-558",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "Component unit-test harness (`ui.test_render`) without needing a browser",
+      "file": "whisper_lang/ui/test_harness.py",
+      "deliverable": "Implement Component unit-test harness (`ui.test_render`) without needing a browser at whisper_lang/ui/test_harness.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-558 (test_harness) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-559",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 335,
+      "title": "15-line Desktop Calculator GUI (`examples/gui_calculator.wh`)",
+      "file": "examples/gui_calculator.wh",
+      "deliverable": "Implement 15-line Desktop Calculator GUI (`examples/gui_calculator.wh`) at examples/gui_calculator.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-559 (gui_calculator) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-560",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "25-line Personal Kanban & Notes GUI (`examples/gui_notes.wh`)",
+      "file": "examples/gui_notes.wh",
+      "deliverable": "Implement 25-line Personal Kanban & Notes GUI (`examples/gui_notes.wh`) at examples/gui_notes.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-560 (gui_notes) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-561",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "30-line Local ATLAS Model Manager GUI (`examples/gui_atlas_mini.wh`)",
+      "file": "examples/gui_atlas_mini.wh",
+      "deliverable": "Implement 30-line Local ATLAS Model Manager GUI (`examples/gui_atlas_mini.wh`) at examples/gui_atlas_mini.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-561 (gui_atlas_mini) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-562",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "25-line Live System Monitor GUI (`examples/gui_sysmon.wh`)",
+      "file": "examples/gui_sysmon.wh",
+      "deliverable": "Implement 25-line Live System Monitor GUI (`examples/gui_sysmon.wh`) at examples/gui_sysmon.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-562 (gui_sysmon) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-563",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 345,
+      "title": "`std.ui` component & reactivity test suite",
+      "file": "tests/v04/test_whisp_563_ui_suite.py",
+      "deliverable": "Implement `std.ui` component & reactivity test suite at tests/v04/test_whisp_563_ui_suite.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-563 (test_whisp_563_ui_suite) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-564",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 335,
+      "title": "`std.ui` Visual Component Gallery & Guide (`docs/UI_GUIDE.md`)",
+      "file": "docs/UI_GUIDE.md",
+      "deliverable": "Implement `std.ui` Visual Component Gallery & Guide (`docs/UI_GUIDE.md`) at docs/UI_GUIDE.md with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-564 (UI_GUIDE) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-565",
+      "epic": "F3-C: 15-Line Declarative GUIs (`std.ui`)",
+      "tier": "M",
+      "points": 350,
+      "title": "Declarative GUI Gate QA",
+      "file": "tests/v04/test_whisp_565_ui_gate.py",
+      "deliverable": "Implement Declarative GUI Gate QA at tests/v04/test_whisp_565_ui_gate.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-565 (test_whisp_565_ui_gate) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-566",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `every <duration>:` recurring job scheduler (`std.schedule`)",
+      "file": "whisper_lang/stdlib/schedule_lib.py",
+      "deliverable": "Implement Built-in `every <duration>:` recurring job scheduler (`std.schedule`) at whisper_lang/stdlib/schedule_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-566 (schedule_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-567",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `on_change(path, fn)` filesystem watcher (`std.watch`)",
+      "file": "whisper_lang/stdlib/watch_lib.py",
+      "deliverable": "Implement Built-in `on_change(path, fn)` filesystem watcher (`std.watch`) at whisper_lang/stdlib/watch_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-567 (watch_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-568",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.clipboard` cross-platform read/write clipboard",
+      "file": "whisper_lang/stdlib/clipboard_lib.py",
+      "deliverable": "Implement Built-in `std.clipboard` cross-platform read/write clipboard at whisper_lang/stdlib/clipboard_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-568 (clipboard_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-569",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.notify` Windows/OS desktop toast notifications",
+      "file": "whisper_lang/stdlib/notify_lib.py",
+      "deliverable": "Implement Built-in `std.notify` Windows/OS desktop toast notifications at whisper_lang/stdlib/notify_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-569 (notify_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-570",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 355,
+      "title": "Built-in `std.browser` headless Edge/Chrome page fetch & screenshot",
+      "file": "whisper_lang/stdlib/browser_lib.py",
+      "deliverable": "Implement Built-in `std.browser` headless Edge/Chrome page fetch & screenshot at whisper_lang/stdlib/browser_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-570 (browser_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-571",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.rss` RSS/Atom feed reader for news/briefing scripts",
+      "file": "whisper_lang/stdlib/rss_lib.py",
+      "deliverable": "Implement Built-in `std.rss` RSS/Atom feed reader for news/briefing scripts at whisper_lang/stdlib/rss_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-571 (rss_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-572",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.mail` SMTP email sender & local test-sink",
+      "file": "whisper_lang/stdlib/mail_lib.py",
+      "deliverable": "Implement Built-in `std.mail` SMTP email sender & local test-sink at whisper_lang/stdlib/mail_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-572 (mail_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-573",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.download` resumable streaming downloader with progress & SHA-256",
+      "file": "whisper_lang/stdlib/download_lib.py",
+      "deliverable": "Implement Built-in `std.download` resumable streaming downloader with progress & SHA-256 at whisper_lang/stdlib/download_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-573 (download_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-574",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.shell` safe PowerShell/Bash/CMD runner with allowlists",
+      "file": "whisper_lang/stdlib/shell_lib.py",
+      "deliverable": "Implement Built-in `std.shell` safe PowerShell/Bash/CMD runner with allowlists at whisper_lang/stdlib/shell_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-574 (shell_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-575",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.proc` running-process list & resource monitor",
+      "file": "whisper_lang/stdlib/proc_lib.py",
+      "deliverable": "Implement Built-in `std.proc` running-process list & resource monitor at whisper_lang/stdlib/proc_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-575 (proc_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-576",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.timer` countdown, debounce & throttle helpers",
+      "file": "whisper_lang/stdlib/timer_lib.py",
+      "deliverable": "Implement Built-in `std.timer` countdown, debounce & throttle helpers at whisper_lang/stdlib/timer_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-576 (timer_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-577",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.retry` declarative retry & circuit-breaker wrapper",
+      "file": "whisper_lang/stdlib/retry_lib.py",
+      "deliverable": "Implement Built-in `std.retry` declarative retry & circuit-breaker wrapper at whisper_lang/stdlib/retry_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-577 (retry_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-578",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.lockfile` single-instance script mutex lock",
+      "file": "whisper_lang/stdlib/lockfile_lib.py",
+      "deliverable": "Implement Built-in `std.lockfile` single-instance script mutex lock at whisper_lang/stdlib/lockfile_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-578 (lockfile_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-579",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 350,
+      "title": "Built-in `std.daemon` background service runner (`whisper daemon start/stop`)",
+      "file": "whisper_lang/cli/daemon.py",
+      "deliverable": "Implement Built-in `std.daemon` background service runner (`whisper daemon start/stop`) at whisper_lang/cli/daemon.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-579 (daemon) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-580",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.event_bus` local pub/sub event bus across scripts",
+      "file": "whisper_lang/stdlib/event_bus.py",
+      "deliverable": "Implement Built-in `std.event_bus` local pub/sub event bus across scripts at whisper_lang/stdlib/event_bus.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-580 (event_bus) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-581",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.scraper` polite rate-limited web crawler helper",
+      "file": "whisper_lang/stdlib/scraper_lib.py",
+      "deliverable": "Implement Built-in `std.scraper` polite rate-limited web crawler helper at whisper_lang/stdlib/scraper_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-581 (scraper_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-582",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.pdf_text` lightweight text/metadata extractor",
+      "file": "whisper_lang/stdlib/pdf_lib.py",
+      "deliverable": "Implement Built-in `std.pdf_text` lightweight text/metadata extractor at whisper_lang/stdlib/pdf_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-582 (pdf_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-583",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 335,
+      "title": "Built-in `std.qr` terminal & SVG QR-code generator",
+      "file": "whisper_lang/stdlib/qr_lib.py",
+      "deliverable": "Implement Built-in `std.qr` terminal & SVG QR-code generator at whisper_lang/stdlib/qr_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-583 (qr_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-584",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 330,
+      "title": "Built-in `std.audio_beep` simple alert tones & audio hook",
+      "file": "whisper_lang/stdlib/audio_lib.py",
+      "deliverable": "Implement Built-in `std.audio_beep` simple alert tones & audio hook at whisper_lang/stdlib/audio_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-584 (audio_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-585",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.win_shortcut` create Windows Start/Desktop shortcuts for `.wh` apps",
+      "file": "whisper_lang/tools/win_shortcut.py",
+      "deliverable": "Implement Built-in `std.win_shortcut` create Windows Start/Desktop shortcuts for `.wh` apps at whisper_lang/tools/win_shortcut.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-585 (win_shortcut) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-586",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.task_sched` generate Windows Task Scheduler XML/cron entries",
+      "file": "whisper_lang/tools/task_sched.py",
+      "deliverable": "Implement Built-in `std.task_sched` generate Windows Task Scheduler XML/cron entries at whisper_lang/tools/task_sched.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-586 (task_sched) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-587",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 330,
+      "title": "Built-in `std.human` humanize bytes (`5.97 GB`), durations (`2m 14s`), numbers",
+      "file": "whisper_lang/stdlib/human_lib.py",
+      "deliverable": "Implement Built-in `std.human` humanize bytes (`5.97 GB`), durations (`2m 14s`), numbers at whisper_lang/stdlib/human_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-587 (human_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-588",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.diff_dir` folder comparison & one-way sync helper",
+      "file": "whisper_lang/stdlib/sync_dir.py",
+      "deliverable": "Implement Built-in `std.diff_dir` folder comparison & one-way sync helper at whisper_lang/stdlib/sync_dir.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-588 (sync_dir) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-589",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Built-in `std.rename` batch regex/template file renamer with dry-run & undo",
+      "file": "whisper_lang/stdlib/batch_rename.py",
+      "deliverable": "Implement Built-in `std.rename` batch regex/template file renamer with dry-run & undo at whisper_lang/stdlib/batch_rename.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-589 (batch_rename) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-590",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.port_forward` local TCP proxy helper for dev workflows",
+      "file": "whisper_lang/stdlib/proxy_lib.py",
+      "deliverable": "Implement Built-in `std.port_forward` local TCP proxy helper for dev workflows at whisper_lang/stdlib/proxy_lib.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-590 (proxy_lib) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-591",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Built-in `std.mock_http` local mock HTTP server for testing scripts offline",
+      "file": "whisper_lang/stdlib/mock_http.py",
+      "deliverable": "Implement Built-in `std.mock_http` local mock HTTP server for testing scripts offline at whisper_lang/stdlib/mock_http.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-591 (mock_http) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-592",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Automation safety guardrails (dry-run mode, approval prompts, kill switch)",
+      "file": "whisper_lang/stdlib/auto_safety.py",
+      "deliverable": "Implement Automation safety guardrails (dry-run mode, approval prompts, kill switch) at whisper_lang/stdlib/auto_safety.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-592 (auto_safety) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-593",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Demo: Downloads Auto-Organizer script (`examples/auto_downloads.wh`)",
+      "file": "examples/auto_downloads.wh",
+      "deliverable": "Implement Demo: Downloads Auto-Organizer script (`examples/auto_downloads.wh`) at examples/auto_downloads.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-593 (auto_downloads) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-594",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Demo: Morning AI Briefing Agent (`examples/morning_briefing.wh`)",
+      "file": "examples/morning_briefing.wh",
+      "deliverable": "Implement Demo: Morning AI Briefing Agent (`examples/morning_briefing.wh`) at examples/morning_briefing.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-594 (morning_briefing) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-595",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Demo: Website Uptime & Alert Monitor (`examples/uptime_monitor.wh`)",
+      "file": "examples/uptime_monitor.wh",
+      "deliverable": "Implement Demo: Website Uptime & Alert Monitor (`examples/uptime_monitor.wh`) at examples/uptime_monitor.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-595 (uptime_monitor) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-596",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 340,
+      "title": "Demo: Folder Backup & Hash Verifier (`examples/auto_backup.wh`)",
+      "file": "examples/auto_backup.wh",
+      "deliverable": "Implement Demo: Folder Backup & Hash Verifier (`examples/auto_backup.wh`) at examples/auto_backup.wh with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-596 (auto_backup) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-597",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Scheduler & file-watcher stress test suite",
+      "file": "tests/v04/test_whisp_597_sched_watch.py",
+      "deliverable": "Implement Scheduler & file-watcher stress test suite at tests/v04/test_whisp_597_sched_watch.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-597 (test_whisp_597_sched_watch) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-598",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 345,
+      "title": "Automation safety & dry-run audit tests",
+      "file": "tests/v04/test_whisp_598_auto_safety.py",
+      "deliverable": "Implement Automation safety & dry-run audit tests at tests/v04/test_whisp_598_auto_safety.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-598 (test_whisp_598_auto_safety) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-599",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "M",
+      "points": 335,
+      "title": "Everyday Automation Cookbook (`docs/AUTOMATION.md`)",
+      "file": "docs/AUTOMATION.md",
+      "deliverable": "Implement Everyday Automation Cookbook (`docs/AUTOMATION.md`) at docs/AUTOMATION.md with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-599 (AUTOMATION) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-600",
+      "epic": "F3-D: OS, Browser & Schedule Automation",
+      "tier": "L",
+      "points": 380,
+      "title": "Frenzy 3 (`v0.4`) Hard Release Gate",
+      "file": "tests/v04/test_whisp_600_frenzy3_gate.py",
+      "deliverable": "Implement Frenzy 3 (`v0.4`) Hard Release Gate at tests/v04/test_whisp_600_frenzy3_gate.py with real executable behavior and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-600 (test_whisp_600_frenzy3_gate) with sealed TEST RECEIPT."
+    }
+  ]
+}

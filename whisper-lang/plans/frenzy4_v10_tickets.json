@@ -1,0 +1,1268 @@
+{
+  "project": "Whisper Lang Frenzy 4 (v1.0) \u2014 Pro DX, IDE v2, Ship-Anywhere (.exe/.wasm), Security & v1.0.0",
+  "ticket_count": 126,
+  "total_points": 43985,
+  "id_range": "WHISP-601..WHISP-726",
+  "tickets": [
+    {
+      "id": "WHISP-601",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Multi-line full-language `whisper repl` v2 (`:vars`, `:type`, `:load`, `:reset`)",
+      "file": "whisper_lang/vm/repl_v2.py",
+      "deliverable": "Implement Multi-line full-language `whisper repl` v2 (`:vars`, `:type`, `:load`, `:reset`) at whisper_lang/vm/repl_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-601 (repl_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-602",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Comment-preserving idempotent `whisper fmt` v2 (indent + brace)",
+      "file": "whisper_lang/tools/formatter_v2.py",
+      "deliverable": "Implement Comment-preserving idempotent `whisper fmt` v2 (indent + brace) at whisper_lang/tools/formatter_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-602 (formatter_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-603",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Smart `whisper lint` v2 (unused vars, unreachable code, shadowing)",
+      "file": "whisper_lang/tools/linter_v2.py",
+      "deliverable": "Implement Smart `whisper lint` v2 (unused vars, unreachable code, shadowing) at whisper_lang/tools/linter_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-603 (linter_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-604",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Full `whisper test` v2 discovering `fun test_*():` with timing & filter",
+      "file": "whisper_lang/tools/test_runner_v2.py",
+      "deliverable": "Implement Full `whisper test` v2 discovering `fun test_*():` with timing & filter at whisper_lang/tools/test_runner_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-604 (test_runner_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-605",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Code coverage collector & HTML/text report (`whisper test --cov`)",
+      "file": "whisper_lang/tools/coverage.py",
+      "deliverable": "Implement Code coverage collector & HTML/text report (`whisper test --cov`) at whisper_lang/tools/coverage.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-605 (coverage) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-606",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Auto-doc generator (`whisper doc` -> Markdown & searchable HTML)",
+      "file": "whisper_lang/tools/docgen.py",
+      "deliverable": "Implement Auto-doc generator (`whisper doc` -> Markdown & searchable HTML) at whisper_lang/tools/docgen.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-606 (docgen) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-607",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "`whisper watch <file.wh>` live hot-reload runner & test watcher",
+      "file": "whisper_lang/cli/cmd_watch.py",
+      "deliverable": "Implement `whisper watch <file.wh>` live hot-reload runner & test watcher at whisper_lang/cli/cmd_watch.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-607 (cmd_watch) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-608",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 355,
+      "title": "LSP v2 live diagnostics, hover docs & 40-module stdlib completion",
+      "file": "whisper_lang/lsp/lsp_v2.py",
+      "deliverable": "Implement LSP v2 live diagnostics, hover docs & 40-module stdlib completion at whisper_lang/lsp/lsp_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-608 (lsp_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-609",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 350,
+      "title": "LSP v2 go-to-definition, find-references & workspace symbol search",
+      "file": "whisper_lang/lsp/lsp_nav_v2.py",
+      "deliverable": "Implement LSP v2 go-to-definition, find-references & workspace symbol search at whisper_lang/lsp/lsp_nav_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-609 (lsp_nav_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-610",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 350,
+      "title": "LSP v2 rename-symbol & quick-fix code actions",
+      "file": "whisper_lang/lsp/lsp_actions.py",
+      "deliverable": "Implement LSP v2 rename-symbol & quick-fix code actions at whisper_lang/lsp/lsp_actions.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-610 (lsp_actions) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-611",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "LSP v2 inlay type hints & semantic token highlighting",
+      "file": "whisper_lang/lsp/lsp_inlay.py",
+      "deliverable": "Implement LSP v2 inlay type hints & semantic token highlighting at whisper_lang/lsp/lsp_inlay.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-611 (lsp_inlay) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-612",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 350,
+      "title": "VS Code `.wh` extension bundle (TextMate grammar + snippets + LSP client)",
+      "file": "editors/vscode/package.json",
+      "deliverable": "Implement VS Code `.wh` extension bundle (TextMate grammar + snippets + LSP client) at editors/vscode/package.json with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-612 (package) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-613",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Neovim / Tree-sitter highlight queries for `.wh`",
+      "file": "editors/nvim/whisper.vim",
+      "deliverable": "Implement Neovim / Tree-sitter highlight queries for `.wh` at editors/nvim/whisper.vim with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-613 (whisper) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-614",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 355,
+      "title": "Whisper IDE v2 backend (`ide/server_v2.py`: Run, Build `.exe`, Test, Fix, Doctor)",
+      "file": "ide/server_v2.py",
+      "deliverable": "Implement Whisper IDE v2 backend (`ide/server_v2.py`: Run, Build `.exe`, Test, Fix, Doctor) at ide/server_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-614 (server_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-615",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Whisper IDE v2 standalone desktop window (`whisper ide --window`)",
+      "file": "whisper_lang/cli/ide_window.py",
+      "deliverable": "Implement Whisper IDE v2 standalone desktop window (`whisper ide --window`) at whisper_lang/cli/ide_window.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-615 (ide_window) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-616",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Whisper IDE v2 live `std.ui` / `whisper serve` split preview pane",
+      "file": "ide/js/live_preview.js",
+      "deliverable": "Implement Whisper IDE v2 live `std.ui` / `whisper serve` split preview pane at ide/js/live_preview.js with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-616 (live_preview) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-617",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 355,
+      "title": "Whisper IDE v2 visual debugger (breakpoints, stack, watch vars)",
+      "file": "ide/js/debugger_v2.js",
+      "deliverable": "Implement Whisper IDE v2 visual debugger (breakpoints, stack, watch vars) at ide/js/debugger_v2.js with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-617 (debugger_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-618",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Whisper IDE v2 built-in ATLAS AI helper & plain-English error explainer",
+      "file": "ide/js/atlas_helper.js",
+      "deliverable": "Implement Whisper IDE v2 built-in ATLAS AI helper & plain-English error explainer at ide/js/atlas_helper.js with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-618 (atlas_helper) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-619",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Whisper IDE v2 project templates wizard (`cli`, `web-app`, `gui`, `ai`, `native`)",
+      "file": "ide/js/templates_v2.js",
+      "deliverable": "Implement Whisper IDE v2 project templates wizard (`cli`, `web-app`, `gui`, `ai`, `native`) at ide/js/templates_v2.js with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-619 (templates_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-620",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Whisper IDE v2 command palette (`Ctrl+K`) & keyboard shortcuts",
+      "file": "ide/js/palette.js",
+      "deliverable": "Implement Whisper IDE v2 command palette (`Ctrl+K`) & keyboard shortcuts at ide/js/palette.js with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-620 (palette) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-621",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Whisper IDE v2 integrated terminal & build-artifact manager",
+      "file": "ide/js/terminal_v2.js",
+      "deliverable": "Implement Whisper IDE v2 integrated terminal & build-artifact manager at ide/js/terminal_v2.js with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-621 (terminal_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-622",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Whisper IDE v2 beginner playground with 10 interactive starter snippets",
+      "file": "ide/js/playground.js",
+      "deliverable": "Implement Whisper IDE v2 beginner playground with 10 interactive starter snippets at ide/js/playground.js with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-622 (playground) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-623",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Interactive `whisper new --template` generator (6 templates)",
+      "file": "whisper_lang/cli/templates_v2.py",
+      "deliverable": "Implement Interactive `whisper new --template` generator (6 templates) at whisper_lang/cli/templates_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-623 (templates_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-624",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 335,
+      "title": "CLI shell autocomplete generator (PowerShell, Bash, Zsh)",
+      "file": "whisper_lang/cli/completions.py",
+      "deliverable": "Implement CLI shell autocomplete generator (PowerShell, Bash, Zsh) at whisper_lang/cli/completions.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-624 (completions) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-625",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 335,
+      "title": "Interactive `whisper upgrade` & version checker",
+      "file": "whisper_lang/cli/version_check.py",
+      "deliverable": "Implement Interactive `whisper upgrade` & version checker at whisper_lang/cli/version_check.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-625 (version_check) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-626",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Flamegraph / timing profiler (`whisper profile <file.wh>`)",
+      "file": "whisper_lang/tools/profiler.py",
+      "deliverable": "Implement Flamegraph / timing profiler (`whisper profile <file.wh>`) at whisper_lang/tools/profiler.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-626 (profiler) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-627",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Memory allocation tracker (`whisper profile --mem <file.wh>`)",
+      "file": "whisper_lang/tools/mem_profiler.py",
+      "deliverable": "Implement Memory allocation tracker (`whisper profile --mem <file.wh>`) at whisper_lang/tools/mem_profiler.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-627 (mem_profiler) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-628",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 340,
+      "title": "Project dependency graph visualizer (`whisper pkg graph`)",
+      "file": "whisper_lang/pkg/dep_graph.py",
+      "deliverable": "Implement Project dependency graph visualizer (`whisper pkg graph`) at whisper_lang/pkg/dep_graph.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-628 (dep_graph) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-629",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 355,
+      "title": "Interactive `whisper learn` step-by-step beginner tutorial CLI",
+      "file": "whisper_lang/tools/learn_cli.py",
+      "deliverable": "Implement Interactive `whisper learn` step-by-step beginner tutorial CLI at whisper_lang/tools/learn_cli.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-629 (learn_cli) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-630",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 350,
+      "title": "IDE-Independence Audit v2 (100% CLI passes with `ide/` deleted)",
+      "file": "tests/v10/test_whisp_630_ide_indep_v2.py",
+      "deliverable": "Implement IDE-Independence Audit v2 (100% CLI passes with `ide/` deleted) at tests/v10/test_whisp_630_ide_indep_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-630 (test_whisp_630_ide_indep_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-631",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 350,
+      "title": "LSP v2 end-to-end JSON-RPC verification suite",
+      "file": "tests/v10/test_whisp_631_lsp_v2_e2e.py",
+      "deliverable": "Implement LSP v2 end-to-end JSON-RPC verification suite at tests/v10/test_whisp_631_lsp_v2_e2e.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-631 (test_whisp_631_lsp_v2_e2e) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-632",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Whisper IDE v2 full workflow E2E test suite",
+      "file": "tests/v10/test_whisp_632_ide_v2_e2e.py",
+      "deliverable": "Implement Whisper IDE v2 full workflow E2E test suite at tests/v10/test_whisp_632_ide_v2_e2e.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-632 (test_whisp_632_ide_v2_e2e) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-633",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "Formatter v2 & Linter v2 corpus test suite (all examples)",
+      "file": "tests/v10/test_whisp_633_fmt_lint_v2.py",
+      "deliverable": "Implement Formatter v2 & Linter v2 corpus test suite (all examples) at tests/v10/test_whisp_633_fmt_lint_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-633 (test_whisp_633_fmt_lint_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-634",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 345,
+      "title": "REPL v2 multi-line & `pyimport` session test suite",
+      "file": "tests/v10/test_whisp_634_repl_v2_qa.py",
+      "deliverable": "Implement REPL v2 multi-line & `pyimport` session test suite at tests/v10/test_whisp_634_repl_v2_qa.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-634 (test_whisp_634_repl_v2_qa) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-635",
+      "epic": "F4-A: Pro DX & Whisper IDE v2",
+      "tier": "M",
+      "points": 350,
+      "title": "Pro DX & IDE v2 Gate QA",
+      "file": "tests/v10/test_whisp_635_dx_gate.py",
+      "deliverable": "Implement Pro DX & IDE v2 Gate QA at tests/v10/test_whisp_635_dx_gate.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-635 (test_whisp_635_dx_gate) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-636",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "L",
+      "points": 365,
+      "title": "`whisper ship <file.wh>` unified release packager (`.exe`, `.js`, `.wasm`)",
+      "file": "whisper_lang/cli/cmd_ship.py",
+      "deliverable": "Implement `whisper ship <file.wh>` unified release packager (`.exe`, `.js`, `.wasm`) at whisper_lang/cli/cmd_ship.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-636 (cmd_ship) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-637",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "L",
+      "points": 370,
+      "title": "WebAssembly (WAT -> `.wasm` binary) compiler backend v2",
+      "file": "whisper_lang/codegen/wasm_v2.py",
+      "deliverable": "Implement WebAssembly (WAT -> `.wasm` binary) compiler backend v2 at whisper_lang/codegen/wasm_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-637 (wasm_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-638",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 350,
+      "title": "WASM browser JS glue & HTML runner generator (`whisper ship --wasm`)",
+      "file": "whisper_lang/codegen/wasm_web_glue.py",
+      "deliverable": "Implement WASM browser JS glue & HTML runner generator (`whisper ship --wasm`) at whisper_lang/codegen/wasm_web_glue.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-638 (wasm_web_glue) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-639",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 355,
+      "title": "WASM memory & string passing ABI (`alloc`/`dealloc` exports)",
+      "file": "whisper_lang/codegen/wasm_abi.py",
+      "deliverable": "Implement WASM memory & string passing ABI (`alloc`/`dealloc` exports) at whisper_lang/codegen/wasm_abi.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-639 (wasm_abi) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-640",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 345,
+      "title": "Cross-target build matrix configuration (`windows`, `linux`, `macos`, `wasm32`)",
+      "file": "whisper_lang/codegen/target_matrix.py",
+      "deliverable": "Implement Cross-target build matrix configuration (`windows`, `linux`, `macos`, `wasm32`) at whisper_lang/codegen/target_matrix.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-640 (target_matrix) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-641",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 355,
+      "title": "Native `.exe` embedded asset bundler (`embed_file(\"assets/...\")`)",
+      "file": "whisper_lang/codegen/embed_assets.py",
+      "deliverable": "Implement Native `.exe` embedded asset bundler (`embed_file(\"assets/...\")`) at whisper_lang/codegen/embed_assets.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-641 (embed_assets) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-642",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 345,
+      "title": "Native `.exe` Windows icon & version-metadata resource embedder",
+      "file": "whisper_lang/codegen/win_meta.py",
+      "deliverable": "Implement Native `.exe` Windows icon & version-metadata resource embedder at whisper_lang/codegen/win_meta.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-642 (win_meta) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-643",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 345,
+      "title": "Portable zip/installer builder for any user `.wh` app (`whisper ship --zip`)",
+      "file": "whisper_lang/tools/app_zipper.py",
+      "deliverable": "Implement Portable zip/installer builder for any user `.wh` app (`whisper ship --zip`) at whisper_lang/tools/app_zipper.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-643 (app_zipper) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-644",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 345,
+      "title": "SHA-256 checksum & Ed25519 signature generator for shipped binaries",
+      "file": "whisper_lang/tools/sign_release.py",
+      "deliverable": "Implement SHA-256 checksum & Ed25519 signature generator for shipped binaries at whisper_lang/tools/sign_release.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-644 (sign_release) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-645",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 340,
+      "title": "Dockerfile / containerfile generator for `whisper serve` web apps",
+      "file": "whisper_lang/tools/container_gen.py",
+      "deliverable": "Implement Dockerfile / containerfile generator for `whisper serve` web apps at whisper_lang/tools/container_gen.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-645 (container_gen) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-646",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 350,
+      "title": "Dead-function elimination pass before native/JS/WASM emission",
+      "file": "whisper_lang/codegen/dce_pass.py",
+      "deliverable": "Implement Dead-function elimination pass before native/JS/WASM emission at whisper_lang/codegen/dce_pass.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-646 (dce_pass) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-647",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 355,
+      "title": "Constant propagation & loop-invariant code motion in WIR",
+      "file": "whisper_lang/ir/opt_v2.py",
+      "deliverable": "Implement Constant propagation & loop-invariant code motion in WIR at whisper_lang/ir/opt_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-647 (opt_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-648",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 340,
+      "title": "Binary size analyzer (`whisper ship --size-report`)",
+      "file": "whisper_lang/tools/size_report.py",
+      "deliverable": "Implement Binary size analyzer (`whisper ship --size-report`) at whisper_lang/tools/size_report.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-648 (size_report) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-649",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 345,
+      "title": "Single-file self-extracting Python+Whisper runner fallback (`--portable-py`)",
+      "file": "whisper_lang/tools/portable_py.py",
+      "deliverable": "Implement Single-file self-extracting Python+Whisper runner fallback (`--portable-py`) at whisper_lang/tools/portable_py.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-649 (portable_py) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-650",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 340,
+      "title": "Native `.exe` cold-start & binary-size benchmark",
+      "file": "benchmarks/ship_size_bench.py",
+      "deliverable": "Implement Native `.exe` cold-start & binary-size benchmark at benchmarks/ship_size_bench.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-650 (ship_size_bench) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-651",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 350,
+      "title": "WASM numeric & string conformance test suite",
+      "file": "tests/v10/test_whisp_651_wasm_conf.py",
+      "deliverable": "Implement WASM numeric & string conformance test suite at tests/v10/test_whisp_651_wasm_conf.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-651 (test_whisp_651_wasm_conf) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-652",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 360,
+      "title": "Cross-target 4-way conformance (VM = Rust Core = Native `.exe` = JS)",
+      "file": "tests/v10/test_whisp_652_four_way.py",
+      "deliverable": "Implement Cross-target 4-way conformance (VM = Rust Core = Native `.exe` = JS) at tests/v10/test_whisp_652_four_way.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-652 (test_whisp_652_four_way) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-653",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 345,
+      "title": "Embedded asset `.exe` round-trip test",
+      "file": "tests/v10/test_whisp_653_embed_test.py",
+      "deliverable": "Implement Embedded asset `.exe` round-trip test at tests/v10/test_whisp_653_embed_test.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-653 (test_whisp_653_embed_test) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-654",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 345,
+      "title": "Release signing & tamper-detection verification test",
+      "file": "tests/v10/test_whisp_654_sign_test.py",
+      "deliverable": "Implement Release signing & tamper-detection verification test at tests/v10/test_whisp_654_sign_test.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-654 (test_whisp_654_sign_test) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-655",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 355,
+      "title": "Clean-room `.exe` execution test (zero Python/repo on PATH)",
+      "file": "tests/v10/test_whisp_655_clean_exe.py",
+      "deliverable": "Implement Clean-room `.exe` execution test (zero Python/repo on PATH) at tests/v10/test_whisp_655_clean_exe.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-655 (test_whisp_655_clean_exe) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-656",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 345,
+      "title": "WASM browser demo app (`examples/wasm_math_tool.wh`)",
+      "file": "examples/wasm_math_tool.wh",
+      "deliverable": "Implement WASM browser demo app (`examples/wasm_math_tool.wh`) at examples/wasm_math_tool.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-656 (wasm_math_tool) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-657",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 345,
+      "title": "Standalone native `.exe` demo (`examples/log_analyzer_exe.wh`)",
+      "file": "examples/log_analyzer_exe.wh",
+      "deliverable": "Implement Standalone native `.exe` demo (`examples/log_analyzer_exe.wh`) at examples/log_analyzer_exe.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-657 (log_analyzer_exe) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-658",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 345,
+      "title": "Portable web-service demo (`examples/micro_service.wh`)",
+      "file": "examples/micro_service.wh",
+      "deliverable": "Implement Portable web-service demo (`examples/micro_service.wh`) at examples/micro_service.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-658 (micro_service) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-659",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 335,
+      "title": "Shipping & Deployment Guide (`docs/SHIPPING.md`)",
+      "file": "docs/SHIPPING.md",
+      "deliverable": "Implement Shipping & Deployment Guide (`docs/SHIPPING.md`) at docs/SHIPPING.md with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-659 (SHIPPING) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-660",
+      "epic": "F4-B: `whisper ship` (.exe / .wasm / Cross-Target)",
+      "tier": "M",
+      "points": 355,
+      "title": "Ship-Anywhere Gate QA",
+      "file": "tests/v10/test_whisp_660_ship_gate.py",
+      "deliverable": "Implement Ship-Anywhere Gate QA at tests/v10/test_whisp_660_ship_gate.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-660 (test_whisp_660_ship_gate) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-661",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 350,
+      "title": "Semver constraint solver (`^1.2`, `~0.4`, `>=1.0`) & conflict explainer",
+      "file": "whisper_lang/pkg/semver.py",
+      "deliverable": "Implement Semver constraint solver (`^1.2`, `~0.4`, `>=1.0`) & conflict explainer at whisper_lang/pkg/semver.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-661 (semver) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-662",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 350,
+      "title": "Reproducible `whisper.lock` v2 with SHA-256 integrity verification",
+      "file": "whisper_lang/pkg/lockfile_v2.py",
+      "deliverable": "Implement Reproducible `whisper.lock` v2 with SHA-256 integrity verification at whisper_lang/pkg/lockfile_v2.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-662 (lockfile_v2) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-663",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 355,
+      "title": "Local & HTTP package registry client (`whisper pkg publish/install/search`)",
+      "file": "whisper_lang/pkg/registry_client.py",
+      "deliverable": "Implement Local & HTTP package registry client (`whisper pkg publish/install/search`) at whisper_lang/pkg/registry_client.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-663 (registry_client) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-664",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 350,
+      "title": "Monorepo workspace support (`[workspace] members = [...]`)",
+      "file": "whisper_lang/pkg/workspaces.py",
+      "deliverable": "Implement Monorepo workspace support (`[workspace] members = [...]`) at whisper_lang/pkg/workspaces.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-664 (workspaces) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-665",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 360,
+      "title": "Deno-style capability sandbox (`--allow-fs`, `--allow-net`, `--allow-run`, `--allow-env`)",
+      "file": "whisper_lang/runtime/capability_sandbox.py",
+      "deliverable": "Implement Deno-style capability sandbox (`--allow-fs`, `--allow-net`, `--allow-run`, `--allow-env`) at whisper_lang/runtime/capability_sandbox.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-665 (capability_sandbox) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-666",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 345,
+      "title": "Interactive permission prompt when sandboxed script requests new access",
+      "file": "whisper_lang/runtime/perm_prompt.py",
+      "deliverable": "Implement Interactive permission prompt when sandboxed script requests new access at whisper_lang/runtime/perm_prompt.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-666 (perm_prompt) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-667",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 350,
+      "title": "Path-scoped FS sandbox (`--allow-fs=./data`)",
+      "file": "whisper_lang/runtime/fs_sandbox.py",
+      "deliverable": "Implement Path-scoped FS sandbox (`--allow-fs=./data`) at whisper_lang/runtime/fs_sandbox.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-667 (fs_sandbox) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-668",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 350,
+      "title": "Host-scoped network sandbox (`--allow-net=127.0.0.1:11435`)",
+      "file": "whisper_lang/runtime/net_sandbox.py",
+      "deliverable": "Implement Host-scoped network sandbox (`--allow-net=127.0.0.1:11435`) at whisper_lang/runtime/net_sandbox.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-668 (net_sandbox) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-669",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 345,
+      "title": "Package tarball/zip builder & manifest validator (`whisper pkg pack`)",
+      "file": "whisper_lang/pkg/packer.py",
+      "deliverable": "Implement Package tarball/zip builder & manifest validator (`whisper pkg pack`) at whisper_lang/pkg/packer.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-669 (packer) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-670",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 345,
+      "title": "Git-URL dependency fetcher (`git = \"https://...\"`)",
+      "file": "whisper_lang/pkg/git_dep.py",
+      "deliverable": "Implement Git-URL dependency fetcher (`git = \"https://...\"`) at whisper_lang/pkg/git_dep.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-670 (git_dep) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-671",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 340,
+      "title": "Local package cache & offline install mode (`--offline`)",
+      "file": "whisper_lang/pkg/cache.py",
+      "deliverable": "Implement Local package cache & offline install mode (`--offline`) at whisper_lang/pkg/cache.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-671 (cache) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-672",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 345,
+      "title": "Dependency license & security advisory scanner (`whisper pkg audit`)",
+      "file": "whisper_lang/pkg/audit.py",
+      "deliverable": "Implement Dependency license & security advisory scanner (`whisper pkg audit`) at whisper_lang/pkg/audit.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-672 (audit) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-673",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 350,
+      "title": "Zero-trust package extraction (ZipSlip, symlink escape & size-bomb guard)",
+      "file": "whisper_lang/pkg/safe_extract.py",
+      "deliverable": "Implement Zero-trust package extraction (ZipSlip, symlink escape & size-bomb guard) at whisper_lang/pkg/safe_extract.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-673 (safe_extract) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-674",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 345,
+      "title": "Workspace multi-package build & test orchestration",
+      "file": "whisper_lang/pkg/workspace_runner.py",
+      "deliverable": "Implement Workspace multi-package build & test orchestration at whisper_lang/pkg/workspace_runner.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-674 (workspace_runner) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-675",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 355,
+      "title": "Capability sandbox penetration test suite (escape attempts must fail)",
+      "file": "tests/v10/test_whisp_675_sandbox_pen.py",
+      "deliverable": "Implement Capability sandbox penetration test suite (escape attempts must fail) at tests/v10/test_whisp_675_sandbox_pen.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-675 (test_whisp_675_sandbox_pen) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-676",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 345,
+      "title": "Semver & lockfile determinism test suite",
+      "file": "tests/v10/test_whisp_676_semver_qa.py",
+      "deliverable": "Implement Semver & lockfile determinism test suite at tests/v10/test_whisp_676_semver_qa.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-676 (test_whisp_676_semver_qa) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-677",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 350,
+      "title": "Local mock registry publish-and-install E2E test",
+      "file": "tests/v10/test_whisp_677_registry_e2e.py",
+      "deliverable": "Implement Local mock registry publish-and-install E2E test at tests/v10/test_whisp_677_registry_e2e.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-677 (test_whisp_677_registry_e2e) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-678",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 345,
+      "title": "Monorepo workspace E2E test",
+      "file": "tests/v10/test_whisp_678_workspace_e2e.py",
+      "deliverable": "Implement Monorepo workspace E2E test at tests/v10/test_whisp_678_workspace_e2e.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-678 (test_whisp_678_workspace_e2e) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-679",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 335,
+      "title": "Security Model & Sandbox Documentation (`docs/SECURITY.md`)",
+      "file": "docs/SECURITY.md",
+      "deliverable": "Implement Security Model & Sandbox Documentation (`docs/SECURITY.md`) at docs/SECURITY.md with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-679 (SECURITY) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-680",
+      "epic": "F4-C: Package Ecosystem & Security Sandbox",
+      "tier": "M",
+      "points": 350,
+      "title": "Package & Security Gate QA",
+      "file": "tests/v10/test_whisp_680_pkg_sec_gate.py",
+      "deliverable": "Implement Package & Security Gate QA at tests/v10/test_whisp_680_pkg_sec_gate.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-680 (test_whisp_680_pkg_sec_gate) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-681",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "L",
+      "points": 370,
+      "title": "200-case Master Language Conformance Suite",
+      "file": "tests/v10/test_whisp_681_master_conf.py",
+      "deliverable": "Implement 200-case Master Language Conformance Suite at tests/v10/test_whisp_681_master_conf.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-681 (test_whisp_681_master_conf) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-682",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 355,
+      "title": "Grammar-aware fuzz tester for unified parser & native compiler",
+      "file": "tests/v10/test_whisp_682_grammar_fuzz.py",
+      "deliverable": "Implement Grammar-aware fuzz tester for unified parser & native compiler at tests/v10/test_whisp_682_grammar_fuzz.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-682 (test_whisp_682_grammar_fuzz) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-683",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Mutation-testing anti-cheat & zero-stub repository audit",
+      "file": "tests/v10/test_whisp_683_stub_audit_v1.py",
+      "deliverable": "Implement Mutation-testing anti-cheat & zero-stub repository audit at tests/v10/test_whisp_683_stub_audit_v1.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-683 (test_whisp_683_stub_audit_v1) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-684",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Long-running memory leak & RSS stability stress test",
+      "file": "tests/v10/test_whisp_684_mem_stress.py",
+      "deliverable": "Implement Long-running memory leak & RSS stability stress test at tests/v10/test_whisp_684_mem_stress.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-684 (test_whisp_684_mem_stress) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-685",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 355,
+      "title": "Concurrency race & deadlock stress test (channels + async + parallel)",
+      "file": "tests/v10/test_whisp_685_conc_stress.py",
+      "deliverable": "Implement Concurrency race & deadlock stress test (channels + async + parallel) at tests/v10/test_whisp_685_conc_stress.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-685 (test_whisp_685_conc_stress) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-686",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 345,
+      "title": "Error-message quality audit (every error cites file, line & hint)",
+      "file": "tests/v10/test_whisp_686_diag_audit.py",
+      "deliverable": "Implement Error-message quality audit (every error cites file, line & hint) at tests/v10/test_whisp_686_diag_audit.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-686 (test_whisp_686_diag_audit) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-687",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 355,
+      "title": "4-way flagship speed benchmark (Whisper Native vs Rust VM vs Python vs Node)",
+      "file": "benchmarks/whisper_v1_flagship_bench.py",
+      "deliverable": "Implement 4-way flagship speed benchmark (Whisper Native vs Rust VM vs Python vs Node) at benchmarks/whisper_v1_flagship_bench.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-687 (whisper_v1_flagship_bench) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-688",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 345,
+      "title": "Compile-time & startup-latency benchmark report",
+      "file": "benchmarks/whisper_v1_startup_bench.py",
+      "deliverable": "Implement Compile-time & startup-latency benchmark report at benchmarks/whisper_v1_startup_bench.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-688 (whisper_v1_startup_bench) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-689",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 355,
+      "title": "Flagship App 1: 40-line Desktop AI Chat Studio (`examples/flagship_ai_studio.wh`)",
+      "file": "examples/flagship_ai_studio.wh",
+      "deliverable": "Implement Flagship App 1: 40-line Desktop AI Chat Studio (`examples/flagship_ai_studio.wh`) at examples/flagship_ai_studio.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-689 (flagship_ai_studio) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-690",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 355,
+      "title": "Flagship App 2: Private Local Document RAG Engine (`examples/flagship_rag.wh`)",
+      "file": "examples/flagship_rag.wh",
+      "deliverable": "Implement Flagship App 2: Private Local Document RAG Engine (`examples/flagship_rag.wh`) at examples/flagship_rag.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-690 (flagship_rag) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-691",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 355,
+      "title": "Flagship App 3: Native `.exe` Smart File Organizer (`examples/flagship_organizer.wh`)",
+      "file": "examples/flagship_organizer.wh",
+      "deliverable": "Implement Flagship App 3: Native `.exe` Smart File Organizer (`examples/flagship_organizer.wh`) at examples/flagship_organizer.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-691 (flagship_organizer) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-692",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 355,
+      "title": "Flagship App 4: SQLite REST API + Live Web Dashboard (`examples/flagship_crm.wh`)",
+      "file": "examples/flagship_crm.wh",
+      "deliverable": "Implement Flagship App 4: SQLite REST API + Live Web Dashboard (`examples/flagship_crm.wh`) at examples/flagship_crm.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-692 (flagship_crm) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-693",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Flagship App 5: Browser Userscript Web Enhancer (`examples/flagship_userscript.wh`)",
+      "file": "examples/flagship_userscript.wh",
+      "deliverable": "Implement Flagship App 5: Browser Userscript Web Enhancer (`examples/flagship_userscript.wh`) at examples/flagship_userscript.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-693 (flagship_userscript) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-694",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Flagship App 6: Automated Morning AI Briefing Daemon (`examples/flagship_briefing.wh`)",
+      "file": "examples/flagship_briefing.wh",
+      "deliverable": "Implement Flagship App 6: Automated Morning AI Briefing Daemon (`examples/flagship_briefing.wh`) at examples/flagship_briefing.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-694 (flagship_briefing) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-695",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Flagship App 7: CSV/JSON Visual Data Studio (`examples/flagship_data_studio.wh`)",
+      "file": "examples/flagship_data_studio.wh",
+      "deliverable": "Implement Flagship App 7: CSV/JSON Visual Data Studio (`examples/flagship_data_studio.wh`) at examples/flagship_data_studio.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-695 (flagship_data_studio) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-696",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Flagship App 8: Whisper + APEX Autonomous Tool Script (`examples/flagship_apex_task.wh`)",
+      "file": "examples/flagship_apex_task.wh",
+      "deliverable": "Implement Flagship App 8: Whisper + APEX Autonomous Tool Script (`examples/flagship_apex_task.wh`) at examples/flagship_apex_task.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-696 (flagship_apex_task) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-697",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 355,
+      "title": "Flagship App 9: Multi-Threaded Native Log Analyzer `.exe` (`examples/flagship_log_grep.wh`)",
+      "file": "examples/flagship_log_grep.wh",
+      "deliverable": "Implement Flagship App 9: Multi-Threaded Native Log Analyzer `.exe` (`examples/flagship_log_grep.wh`) at examples/flagship_log_grep.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-697 (flagship_log_grep) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-698",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Flagship App 10: WebAssembly Interactive Calculator (`examples/flagship_wasm_calc.wh`)",
+      "file": "examples/flagship_wasm_calc.wh",
+      "deliverable": "Implement Flagship App 10: WebAssembly Interactive Calculator (`examples/flagship_wasm_calc.wh`) at examples/flagship_wasm_calc.wh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-698 (flagship_wasm_calc) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-699",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 360,
+      "title": "Automated runner verifying all 10 Flagship Apps pass end-to-end",
+      "file": "tests/v10/test_whisp_699_flagship_apps.py",
+      "deliverable": "Implement Automated runner verifying all 10 Flagship Apps pass end-to-end at tests/v10/test_whisp_699_flagship_apps.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-699 (test_whisp_699_flagship_apps) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-700",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Complete Whisper `v1.0` Language Specification (`docs/SPEC_V1.md`)",
+      "file": "docs/SPEC_V1.md",
+      "deliverable": "Implement Complete Whisper `v1.0` Language Specification (`docs/SPEC_V1.md`) at docs/SPEC_V1.md with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-700 (SPEC_V1) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-701",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Beginner-to-Pro Cookbook for Non-Programmers (`docs/COOKBOOK_V1.md`)",
+      "file": "docs/COOKBOOK_V1.md",
+      "deliverable": "Implement Beginner-to-Pro Cookbook for Non-Programmers (`docs/COOKBOOK_V1.md`) at docs/COOKBOOK_V1.md with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-701 (COOKBOOK_V1) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-702",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Executable doc-test verifier running every `.wh` block in `docs/`",
+      "file": "tests/v10/test_whisp_702_doc_tests.py",
+      "deliverable": "Implement Executable doc-test verifier running every `.wh` block in `docs/` at tests/v10/test_whisp_702_doc_tests.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-702 (test_whisp_702_doc_tests) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-703",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 335,
+      "title": "Python-to-Whisper 10-Minute Cheat Sheet (`docs/FROM_PYTHON.md`)",
+      "file": "docs/FROM_PYTHON.md",
+      "deliverable": "Implement Python-to-Whisper 10-Minute Cheat Sheet (`docs/FROM_PYTHON.md`) at docs/FROM_PYTHON.md with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-703 (FROM_PYTHON) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-704",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 335,
+      "title": "Rust/Go-to-Whisper Native Compilation Guide (`docs/NATIVE_GUIDE.md`)",
+      "file": "docs/NATIVE_GUIDE.md",
+      "deliverable": "Implement Rust/Go-to-Whisper Native Compilation Guide (`docs/NATIVE_GUIDE.md`) at docs/NATIVE_GUIDE.md with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-704 (NATIVE_GUIDE) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-705",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 340,
+      "title": "AI-Native Programming in Whisper Guide (`docs/AI_NATIVE.md`)",
+      "file": "docs/AI_NATIVE.md",
+      "deliverable": "Implement AI-Native Programming in Whisper Guide (`docs/AI_NATIVE.md`) at docs/AI_NATIVE.md with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-705 (AI_NATIVE) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-706",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 345,
+      "title": "Whisper `v1.0` README with real benchmarks & quickstart (`README.md`)",
+      "file": "README.md",
+      "deliverable": "Implement Whisper `v1.0` README with real benchmarks & quickstart (`README.md`) at README.md with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-706 (README) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-707",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 335,
+      "title": "Whisper `v1.0` Changelog & Migration Notes (`CHANGELOG.md`)",
+      "file": "CHANGELOG.md",
+      "deliverable": "Implement Whisper `v1.0` Changelog & Migration Notes (`CHANGELOG.md`) at CHANGELOG.md with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-707 (CHANGELOG) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-708",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "One-click Windows installer (`install_whisper.ps1` + `install.py`)",
+      "file": "scripts/install_whisper_v1.py",
+      "deliverable": "Implement One-click Windows installer (`install_whisper.ps1` + `install.py`) at scripts/install_whisper_v1.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-708 (install_whisper_v1) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-709",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 340,
+      "title": "Cross-platform Linux/macOS installer (`install_whisper.sh`)",
+      "file": "scripts/install_whisper.sh",
+      "deliverable": "Implement Cross-platform Linux/macOS installer (`install_whisper.sh`) at scripts/install_whisper.sh with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-709 (install_whisper) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-710",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 355,
+      "title": "Standalone Whisper Compiler + CLI + Stdlib `v1.0.0` release packager",
+      "file": "scripts/package_whisper_v1_compiler.py",
+      "deliverable": "Implement Standalone Whisper Compiler + CLI + Stdlib `v1.0.0` release packager at scripts/package_whisper_v1_compiler.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-710 (package_whisper_v1_compiler) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-711",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Separate Optional Whisper IDE `v1.0.0` release packager",
+      "file": "scripts/package_whisper_v1_ide.py",
+      "deliverable": "Implement Separate Optional Whisper IDE `v1.0.0` release packager at scripts/package_whisper_v1_ide.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-711 (package_whisper_v1_ide) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-712",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Whisper Suite integration hook (`ATLAS + APEX + WHISPER LANG`)",
+      "file": "scripts/integrate_whisper_suite.py",
+      "deliverable": "Implement Whisper Suite integration hook (`ATLAS + APEX + WHISPER LANG`) at scripts/integrate_whisper_suite.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-712 (integrate_whisper_suite) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-713",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 355,
+      "title": "Clean-room Windows installation & zero-IDE verification test",
+      "file": "tests/v10/test_whisp_713_clean_room_v1.py",
+      "deliverable": "Implement Clean-room Windows installation & zero-IDE verification test at tests/v10/test_whisp_713_clean_room_v1.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-713 (test_whisp_713_clean_room_v1) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-714",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "Optional IDE install + full workflow verification test",
+      "file": "tests/v10/test_whisp_714_ide_install_v1.py",
+      "deliverable": "Implement Optional IDE install + full workflow verification test at tests/v10/test_whisp_714_ide_install_v1.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-714 (test_whisp_714_ide_install_v1) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-715",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 340,
+      "title": "GitHub Release notes & SHA-256 manifest generator",
+      "file": "scripts/generate_v1_release_notes.py",
+      "deliverable": "Implement GitHub Release notes & SHA-256 manifest generator at scripts/generate_v1_release_notes.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-715 (generate_v1_release_notes) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-716",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 345,
+      "title": "All-examples `whisper fmt --check` & `whisper lint` hygiene gate",
+      "file": "tests/v10/test_whisp_716_hygiene.py",
+      "deliverable": "Implement All-examples `whisper fmt --check` & `whisper lint` hygiene gate at tests/v10/test_whisp_716_hygiene.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-716 (test_whisp_716_hygiene) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-717",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 350,
+      "title": "All-crates `cargo test --release` & Python `pytest` master runner",
+      "file": "scripts/run_v1_master_checks.py",
+      "deliverable": "Implement All-crates `cargo test --release` & Python `pytest` master runner at scripts/run_v1_master_checks.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-717 (run_v1_master_checks) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-718",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 335,
+      "title": "Third-party license & dependency attribution audit (`THIRD_PARTY_NOTICES.md`)",
+      "file": "THIRD_PARTY_NOTICES.md",
+      "deliverable": "Implement Third-party license & dependency attribution audit (`THIRD_PARTY_NOTICES.md`) at THIRD_PARTY_NOTICES.md with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-718 (THIRD_PARTY_NOTICES) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-719",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "M",
+      "points": 365,
+      "title": "Final 25-Step Human Walkthrough Acceptance Test",
+      "file": "tests/v10/test_whisp_719_human_walkthrough.py",
+      "deliverable": "Implement Final 25-Step Human Walkthrough Acceptance Test at tests/v10/test_whisp_719_human_walkthrough.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-719 (test_whisp_719_human_walkthrough) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-720",
+      "epic": "F4-D: Industrial QA, Showcase Apps & v1.0.0 Launch",
+      "tier": "L",
+      "points": 400,
+      "title": "WHISPER LANG `v1.0.0` FINAL RELEASE QUALIFICATION SIGN-OFF",
+      "file": "tests/v10/test_whisp_720_v1_signoff.py",
+      "deliverable": "Implement WHISPER LANG `v1.0.0` FINAL RELEASE QUALIFICATION SIGN-OFF at tests/v10/test_whisp_720_v1_signoff.py with production-grade quality and zero stubs.",
+      "acceptance": "Executable pytest/cargo test passes for WHISP-720 (test_whisp_720_v1_signoff) with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-721",
+      "epic": "F4-E: Visual Studio-Style Drag-and-Drop UI Designer",
+      "tier": "M",
+      "points": 360,
+      "title": "Visual Studio-style Drag-and-Drop UI Canvas & Layout Grid",
+      "file": "ide/js/visual_designer.js",
+      "deliverable": "Interactive drag-and-drop visual form canvas supporting snap-to-grid, reorder, nesting, selection handles & undo/redo.",
+      "acceptance": "Executable pytest test passes for WHISP-721 with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-722",
+      "epic": "F4-E: Visual Studio-Style Drag-and-Drop UI Designer",
+      "tier": "M",
+      "points": 350,
+      "title": "Visual Designer Component Toolbox (Button, Input, Table, Chart, AI Chat)",
+      "file": "ide/js/toolbox.js",
+      "deliverable": "Searchable Toolbox palette for dragging std.ui widgets onto the visual canvas with category filters.",
+      "acceptance": "Executable pytest test passes for WHISP-722 with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-723",
+      "epic": "F4-E: Visual Studio-Style Drag-and-Drop UI Designer",
+      "tier": "M",
+      "points": 350,
+      "title": "Live Properties Inspector (text, colors, spacing, size, bindings)",
+      "file": "ide/js/properties_panel.js",
+      "deliverable": "Right-hand Visual Studio-style Properties grid updating selected canvas components live.",
+      "acceptance": "Executable pytest test passes for WHISP-723 with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-724",
+      "epic": "F4-E: Visual Studio-Style Drag-and-Drop UI Designer",
+      "tier": "L",
+      "points": 370,
+      "title": "Bi-Directional Visual Canvas <-> Clean Whisper (.wh) std.ui Code Generator",
+      "file": "ide/js/designer_codegen.js",
+      "deliverable": "Live-generate clean, formatted, runnable .wh std.ui code from the visual canvas and sync edits back.",
+      "acceptance": "Executable pytest test passes for WHISP-724 with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-725",
+      "epic": "F4-E: Visual Studio-Style Drag-and-Drop UI Designer",
+      "tier": "M",
+      "points": 350,
+      "title": "Visual Event Wiring (on_click / on_submit -> auto-generated .wh handlers)",
+      "file": "ide/js/event_wiring.js",
+      "deliverable": "Double-click any widget on canvas to generate and jump straight to its Whisper event handler function.",
+      "acceptance": "Executable pytest test passes for WHISP-725 with sealed TEST RECEIPT."
+    },
+    {
+      "id": "WHISP-726",
+      "epic": "F4-E: Visual Studio-Style Drag-and-Drop UI Designer",
+      "tier": "M",
+      "points": 355,
+      "title": "Visual Form Designer E2E QA (Canvas -> Generated .wh -> Live Run)",
+      "file": "tests/v10/test_whisp_726_visual_designer.py",
+      "deliverable": "Verify dragging components produces valid .wh std.ui code that executes cleanly via whisper run.",
+      "acceptance": "Executable pytest test passes for WHISP-726 with sealed TEST RECEIPT."
+    }
+  ]
+}

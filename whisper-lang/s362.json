@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke-1fe78fd48ab8",
+  "kind": "smoke",
+  "argv": [
+    "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\tool_schema.py"
+  ],
+  "command": "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\tool_schema.py",
+  "cwd": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai",
+  "returncode": 0,
+  "passed": true,
+  "timed_out": false,
+  "duration_s": 0.09,
+  "expect_token": "WHISP-362 PASS",
+  "token_present": true,
+  "output": "[\n  {\n    \"function\": {\n      \"description\": \"Add two integers and return the sum\",\n      \"name\": \"notes.add\",\n      \"parameters\": {\n        \"additionalProperties\": false,\n        \"properties\": {\n          \"a\": {\n            \"type\": \"integer\",\n            \"x-whisper-type\": \"Int\"\n          },\n          \"b\": {\n            \"default\": 1,\n            \"type\": \"integer\",\n            \"x-whisper-type\": \"Int\"\n          }\n        },\n        \"required\": [\n          \"a\"\n        ],\n        \"type\": \"object\"\n      }\n    },\n    \"type\": \"function\"\n  },\n  {\n    \"function\": {\n      \"description\": \"Search notes by phrase\\nquery: words to look for\\nlimit: maximum hits to return\",\n      \"name\": \"notes.search\",\n      \"parameters\": {\n        \"additionalProperties\": false,\n        \"properties\": {\n          \"limit\": {\n            \"default\": 10,\n            \"description\": \"maximum hits to return\",\n            \"type\": \"integer\",\n            \"x-whisper-type\": \"Int\"\n          },\n          \"query\": {\n            \"description\": \"words to look for\",\n            \"type\": \"string\",\n            \"x-whisper-type\": \"String\"\n          },\n          \"tags\": {\n            \"default\": [],\n            \"items\": {\n              \"type\": \"string\",\n              \"x-whisper-type\": \"String\"\n            },\n            \"type\": \"array\",\n            \"x-whisper-type\": \"List<String>\"\n          }\n        },\n        \"required\": [\n          \"query\"\n        ],\n        \"type\": \"object\"\n      }\n    },\n    \"type\": \"function\"\n  }\n]\nvalidated arguments: []\nrejected arguments: [\"argument 'a' expects integer, got str\"]\nWHISP-362 PASS\n",
+  "output_sha256": "e79b3ddd7fe92a62cd5553c72cc16a9a477f0c47299c6d7f32c7999910ba4425",
+  "output_tail": "        \"required\": [\n          \"query\"\n        ],\n        \"type\": \"object\"\n      }\n    },\n    \"type\": \"function\"\n  }\n]\nvalidated arguments: []\nrejected arguments: [\"argument 'a' expects integer, got str\"]\nWHISP-362 PASS",
+  "deliverable": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\tool_schema.py",
+  "deliverable_info": {
+    "path": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\tool_schema.py",
+    "sha256": "629ef8070b6b89c191d15296cf4b2d4be27782240894e6309c6bcf569200f6f5",
+    "bytes": 21026
+  },
+  "created_at": "2026-12-12 18:31:45"
+}

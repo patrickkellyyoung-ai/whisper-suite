@@ -1,0 +1,195 @@
+# WHISP2-083-R2: SHA-256, HMAC-SHA-256, and comparison primitives in Whisper.
+# No host crypto module or FFI is used. Arithmetic helpers implement 32-bit
+# bit operations portably using exact integer division and remainders.
+
+let MASK32 = 4294967295
+let MOD32 = 4294967296
+let SHA256_K = [
+    1116352408, 1899447441, 3049323471, 3921009573, 961987163, 1508970993, 2453635748, 2870763221,
+    3624381080, 310598401, 607225278, 1426881987, 1925078388, 2162078206, 2614888103, 3248222580,
+    3835390401, 4022224774, 264347078, 604807628, 770255983, 1249150122, 1555081692, 1996064986,
+    2554220882, 2821834349, 2952996808, 3210313671, 3336571891, 3584528711, 113926993, 338241895,
+    666307205, 773529912, 1294757372, 1396182291, 1695183700, 1986661051, 2177026350, 2456956037,
+    2730485921, 2820302411, 3259730800, 3345764771, 3516065817, 3600352804, 4094571909, 275423344,
+    430227734, 506948616, 659060556, 883997877, 958139571, 1322822218, 1537002063, 1747873779,
+    1955562222, 2024104815, 2227730452, 2361852424, 2428436474, 2756734187, 3204031479, 3329325298
+]
+let SHA256_INITIAL = [1779033703, 3144134277, 1013904242, 2773480762,
+                      1359893119, 2600822924, 528734635, 1541459225]
+
+fn and32(left, right) -> i64:
+    let a = left % MOD32
+    let b = right % MOD32
+    let result = 0
+    let place = 1
+    for bit in range(32):
+        if a % 2 == 1 and b % 2 == 1:
+            result = result + place
+        a = int(a / 2)
+        b = int(b / 2)
+        place = place * 2
+    return result
+
+fn xor32(left, right) -> i64:
+    let a = left % MOD32
+    let b = right % MOD32
+    let result = 0
+    let place = 1
+    for bit in range(32):
+        if a % 2 != b % 2:
+            result = result + place
+        a = int(a / 2)
+        b = int(b / 2)
+        place = place * 2
+    return result
+
+fn not32(value) -> i64:
+    return MASK32 - (value % MOD32)
+
+fn rotr32(value, count) -> i64:
+    let n = count % 32
+    if n == 0:
+        return value % MOD32
+    let divisor = 2 ** n
+    let low = value % divisor
+    return (int(value / divisor) + low * (2 ** (32 - n))) % MOD32
+
+fn choose32(x, y, z) -> i64:
+    return xor32(and32(x, y), and32(not32(x), z))
+
+fn majority32(x, y, z) -> i64:
+    return xor32(xor32(and32(x, y), and32(x, z)), and32(y, z))
+
+fn big_sigma0(value) -> i64:
+    return xor32(xor32(rotr32(value, 2), rotr32(value, 13)), rotr32(value, 22))
+
+fn big_sigma1(value) -> i64:
+    return xor32(xor32(rotr32(value, 6), rotr32(value, 11)), rotr32(value, 25))
+
+fn small_sigma0(value) -> i64:
+    return xor32(xor32(rotr32(value, 7), rotr32(value, 18)), int(value / 8))
+
+fn small_sigma1(value) -> i64:
+    return xor32(xor32(rotr32(value, 17), rotr32(value, 19)), int(value / 1024))
+
+fn as_bytes(value) -> list:
+    if isinstance(value, str):
+        return list(value.encode("utf-8"))
+    if isinstance(value, bytes):
+        return list(value)
+    return list(value)
+
+fn sha256_bytes(value) -> list:
+    let data = as_bytes(value)
+    let bit_length = len(data) * 8
+    data.append(128)
+    while len(data) % 64 != 56:
+        data.append(0)
+    let high = int(bit_length / MOD32)
+    let low = bit_length % MOD32
+    for shift in range(4):
+        data.append(int(high / (256 ** (3 - shift))) % 256)
+    for shift in range(4):
+        data.append(int(low / (256 ** (3 - shift))) % 256)
+
+    let state = list(SHA256_INITIAL)
+    let offset = 0
+    while offset < len(data):
+        let words = []
+        for index in range(16):
+            let pos = offset + index * 4
+            words.append(data[pos] * 16777216 + data[pos + 1] * 65536 + data[pos + 2] * 256 + data[pos + 3])
+        for index in range(16, 64):
+            let s0 = small_sigma0(words[index - 15])
+            let s1 = small_sigma1(words[index - 2])
+            words.append((s1 + words[index - 7] + s0 + words[index - 16]) % MOD32)
+
+        let a = state[0]
+        let b = state[1]
+        let c = state[2]
+        let d = state[3]
+        let e = state[4]
+        let f = state[5]
+        let g = state[6]
+        let h = state[7]
+        for index in range(64):
+            let temp1 = (h + big_sigma1(e) + choose32(e, f, g) + SHA256_K[index] + words[index]) % MOD32
+            let temp2 = (big_sigma0(a) + majority32(a, b, c)) % MOD32
+            h = g
+            g = f
+            f = e
+            e = (d + temp1) % MOD32
+            d = c
+            c = b
+            b = a
+            a = (temp1 + temp2) % MOD32
+        state[0] = (state[0] + a) % MOD32
+        state[1] = (state[1] + b) % MOD32
+        state[2] = (state[2] + c) % MOD32
+        state[3] = (state[3] + d) % MOD32
+        state[4] = (state[4] + e) % MOD32
+        state[5] = (state[5] + f) % MOD32
+        state[6] = (state[6] + g) % MOD32
+        state[7] = (state[7] + h) % MOD32
+        offset = offset + 64
+
+    let digest = []
+    for word in state:
+        for shift in range(4):
+            digest.append(int(word / (256 ** (3 - shift))) % 256)
+    return digest
+
+fn hex_bytes(data) -> str:
+    let digits = "0123456789abcdef"
+    let out = ""
+    for value in data:
+        out = out + digits[int(value / 16)] + digits[value % 16]
+    return out
+
+fn sha256(value) -> str:
+    return hex_bytes(sha256_bytes(value))
+
+fn hmac_sha256(key, message) -> str:
+    let key_bytes = as_bytes(key)
+    if len(key_bytes) > 64:
+        key_bytes = sha256_bytes(key_bytes)
+    while len(key_bytes) < 64:
+        key_bytes.append(0)
+    let inner = []
+    let outer = []
+    for value in key_bytes:
+        inner.append(xor32(value, 54))
+        outer.append(xor32(value, 92))
+    inner.extend(as_bytes(message))
+    outer.extend(sha256_bytes(inner))
+    return hex_bytes(sha256_bytes(outer))
+
+fn constant_time_equal(left, right) -> bool:
+    let a = as_bytes(left)
+    let b = as_bytes(right)
+    let count = len(a)
+    if len(b) > count:
+        count = len(b)
+    let difference = 0
+    if len(a) != len(b):
+        difference = 1
+    for index in range(count):
+        let av = 0
+        let bv = 0
+        if index < len(a):
+            av = a[index]
+        if index < len(b):
+            bv = b[index]
+        difference = difference + xor32(av, bv)
+    return difference == 0
+
+fn main() -> i32:
+    assert sha256("") == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    assert sha256("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    assert sha256("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq") == "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+    assert hmac_sha256("key", "The quick brown fox jumps over the lazy dog") == "f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8"
+    assert constant_time_equal("abc", "abc")
+    assert not constant_time_equal("abc", "abd")
+    assert not constant_time_equal("abc", "ab")
+    print("WHISP2_083_R2_OK")
+    return 0

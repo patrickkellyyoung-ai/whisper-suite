@@ -1,0 +1,11 @@
+[package]
+name = "whisper_core"
+version = "0.1.0"
+edition = "2021"
+description = "Whisper Programming Language (.wh) — standalone compiler, type/ownership checker, VM, native codegen, and LSP core"
+
+[lib]
+name = "whisper_core"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]

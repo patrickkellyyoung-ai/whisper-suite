@@ -1,0 +1,12 @@
+import std.web
+
+fn main() -> i64 {
+    let state = web.state({ "tasks_done": 12, "focus": "Whisper v0.4" })
+    web.sidebar("Dashboard", [
+        { "label": "Overview", "href": "/", "active": true },
+        { "label": "Logs", "href": "/logs", "active": false },
+    ])
+    web.progress(85, 100, "Sprint Progress")
+    web.log_box(["[ok] whisper serve --watch active", "[ok] 0 errors"])
+    return 0
+}

@@ -150,6 +150,12 @@
     <button class="nav-btn" data-pane="terminal">Power Shell</button>
     <button class="nav-btn" data-pane="providers">Providers &amp; Cloud</button>
 
+    <div class="sec-title">APEX v2.0 Studio</div>
+    <button class="nav-btn" data-pane="v2cast">Cast Studio (v2.0)</button>
+    <button class="nav-btn" data-pane="v2mcp">MCP Hub (v2.0)</button>
+    <button class="nav-btn" data-pane="v2atlas">ATLAS v3.0 GPUs</button>
+    <button class="nav-btn" data-pane="v2mm">Multimodal (v2.0)</button>
+
     <div class="sec-title">Inference Engines</div>
     <div id="provider-list"></div>
   </aside>
@@ -291,10 +297,15 @@
                 <span id="ed-path" style="color:var(--muted);font-size:12px">Select a file to inspect or edit</span>
                 <div class="row">
                   <button class="btn-sec" id="btn-ed-download">Download</button>
-                  <button class="btn" id="btn-ed-save">Save File</button>
+                  <button class="btn" id="btn-ed-save">Preview Changes</button>
                 </div>
               </div>
               <textarea id="ed-content" style="flex:1;min-height:380px;font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea>
+              <section id="ed-review" hidden>
+                <pre id="ed-diff" style="white-space:pre-wrap;max-height:300px;overflow:auto"></pre>
+                <button class="btn" id="ed-accept">Accept &amp; Save</button>
+                <button class="btn-sec" id="ed-revert">Revert Draft</button>
+              </section>
             </div>
           </div>
         </div>
@@ -335,6 +346,68 @@
             <button class="btn" id="btn-save-cloud">Connect</button>
           </div>
           <div id="cloud-msg" style="color:var(--muted);font-size:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- V2 CAST STUDIO PANE -->
+    <section class="pane" id="pane-v2cast">
+      <div class="pad">
+        <div class="card">
+          <h3>Unlimited Per-Persona Cast Room (APEX v2.0)</h3>
+          <div class="row" style="margin-bottom:8px">
+            <input id="v2-cast-name" style="flex:1" placeholder="Room Name (e.g. Research Squad)" />
+            <select id="v2-cast-mode" style="width:150px">
+              <option value="auto">Smart Auto</option>
+              <option value="roundtable">Roundtable</option>
+              <option value="entire_cast">Entire Cast</option>
+            </select>
+          </div>
+          <div class="row" style="margin-bottom:8px">
+            <input id="v2-cast-personas" style="flex:1" placeholder="Comma-separated personas (no 4-bot cap — add 6, 12, 25+)" />
+            <button class="btn" id="btn-v2-cast-add">Create Cast Room</button>
+          </div>
+          <div id="v2-cast-list" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- V2 MCP HUB PANE -->
+    <section class="pane" id="pane-v2mcp">
+      <div class="pad">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <h3 style="margin:0">Local MCP Port Auto-Discovery &amp; Client Hub</h3>
+            <button class="btn-sec" id="btn-v2-mcp-scan">Scan Ports</button>
+          </div>
+          <div id="v2-mcp-servers" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+        <div class="card">
+          <h3>MCP Client Pillar Modules (v2.0)</h3>
+          <div id="v2-mcp-mods" style="font-size:12px;color:var(--muted)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- V2 ATLAS v3.0 GPUS PANE -->
+    <section class="pane" id="pane-v2atlas">
+      <div class="pad">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <h3 style="margin:0">Whisper ATLAS v3.0 Zero-Wrapper Native Hardware</h3>
+            <button class="btn-sec" id="btn-v2-atlas-refresh">Refresh Probe</button>
+          </div>
+          <pre id="v2-atlas-status" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#d4d4e6;white-space:pre-wrap">Loading...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- V2 MULTIMODAL PANE -->
+    <section class="pane" id="pane-v2mm">
+      <div class="pad">
+        <div class="card">
+          <h3>Multimodal Voice, Vision, Docs &amp; Desktop Studio (v2.0)</h3>
+          <div id="v2-mm-mods" style="font-size:12px;color:var(--muted)"></div>
         </div>
       </div>
     </section>
@@ -621,7 +694,35 @@
               const evt = JSON.parse(raw);
               if (evt.delta) {
                 full += evt.delta;
-                bot.textContent = tw.show_thinking ? full : full.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trim() || "...";
+                let depth = 0, offset = 0, visible = "";
+                for (const tag of full.matchAll(/<\/?think>/gi)) {
+                  const closing = tag[0][1] === "/";
+                  if (closing && !depth) continue;
+                  if (!depth) visible += full.slice(offset, tag.index);
+                  depth += closing ? -1 : 1;
+                  offset = tag.index + tag[0].length;
+                }
+                if (!depth) visible += full.slice(offset).replace(/<(?:t(?:h(?:i(?:n(?:k)?)?)?)?)?$/i, "");
+                bot.textContent = visible.trim() || "Receiving response...";
+                timeline.scrollTop = timeline.scrollHeight;
+              }
+              if (Array.isArray(evt.chat_parts)) {
+                bot.replaceChildren();
+                for (const part of evt.chat_parts) {
+                  if (part.reasoning) {
+                    if (!tw.show_thinking || !part.text.trim()) continue;
+                    const details = document.createElement("details");
+                    const summary = document.createElement("summary");
+                    const body = document.createElement("div");
+                    summary.textContent = "Reasoning";
+                    body.textContent = part.text;
+                    details.append(summary, body);
+                    bot.append(details);
+                  } else {
+                    bot.append(document.createTextNode(part.text));
+                  }
+                }
+                if (!bot.hasChildNodes()) bot.textContent = "(No visible response)";
                 timeline.scrollTop = timeline.scrollHeight;
               }
             } catch {}
@@ -679,6 +780,15 @@
 
     // Workspace & Editor
     let currentFile = "";
+    let editorBaseline = "", openedRoot = "", reviewedDraft = null;
+    const editor = document.getElementById("ed-content");
+    const reviewPanel = document.getElementById("ed-review");
+    const acceptDraft = document.getElementById("ed-accept");
+    function clearReview() {
+      reviewedDraft = null;
+      reviewPanel.hidden = true;
+    }
+    editor.addEventListener("input", clearReview);
     async function loadWorkspace() {
       const root = document.getElementById("ws-root").value.trim();
       const res = await fetch(`${API}/api/workspace/files?root=${encodeURIComponent(root)}`);
@@ -708,21 +818,56 @@
       const data = await res.json();
       if (!res.ok) { document.getElementById("ed-path").textContent = `Error: ${data.error}`; return; }
       currentFile = data.path;
+      openedRoot = root;
+      editorBaseline = data.content;
+      clearReview();
       document.getElementById("ed-path").textContent = data.path;
-      document.getElementById("ed-content").value = data.content;
+      editor.value = data.content;
     }
 
     document.getElementById("btn-ws-load").addEventListener("click", loadWorkspace);
     document.getElementById("btn-ed-save").addEventListener("click", async () => {
       if (!currentFile) return;
-      const root = document.getElementById("ws-root").value.trim();
-      const content = document.getElementById("ed-content").value;
-      const res = await fetch(`${API}/api/workspace/file`, {
+      const draft = { root: openedRoot, path: currentFile, expected: editorBaseline, content: editor.value };
+      const res = await fetch(`${API}/api/workspace/diff`, {
         method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ root, path: currentFile, content }),
+        body: JSON.stringify(draft),
       });
       const data = await res.json();
-      document.getElementById("ed-path").textContent = res.ok ? `Saved ${data.path} (${data.bytes} B)` : `Error: ${data.error}`;
+      if (draft.path !== currentFile || draft.expected !== editorBaseline || draft.content !== editor.value) return;
+      if (!res.ok) {
+        document.getElementById("ed-path").textContent = `Error: ${data.error}`;
+        return;
+      }
+      reviewedDraft = data.changed ? draft : null;
+      document.getElementById("ed-diff").textContent = [...data.warnings, data.diff || "No changes"].join("\n");
+      acceptDraft.disabled = !reviewedDraft;
+      reviewPanel.hidden = false;
+    });
+    document.getElementById("ed-revert").addEventListener("click", () => {
+      editor.value = editorBaseline;
+      clearReview();
+    });
+    acceptDraft.addEventListener("click", async () => {
+      const draft = reviewedDraft;
+      if (!draft || editor.value !== draft.content) return;
+      acceptDraft.disabled = true;
+      try {
+        const res = await fetch(`${API}/api/workspace/file`, {
+          method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(draft),
+        });
+        const data = await res.json();
+        if (draft.path !== currentFile || draft.expected !== editorBaseline) return;
+        if (!res.ok) throw new Error(data.error);
+        editorBaseline = draft.content;
+        clearReview();
+        document.getElementById("ed-path").textContent = `Saved ${data.path} (${data.bytes} B)`;
+      } catch (error) {
+        if (draft.path === currentFile) document.getElementById("ed-path").textContent = `Error: ${error.message}`;
+      } finally {
+        if (reviewedDraft === draft) acceptDraft.disabled = false;
+      }
       refreshLogs();
     });
 
@@ -821,9 +966,59 @@
       refreshLogs();
     });
 
+    async function loadV2Overview() {
+      const res = await fetch(`${API}/api/v2/overview`);
+      const d = await res.json();
+      const castBox = document.getElementById("v2-cast-list");
+      if (castBox) {
+        castBox.innerHTML = "";
+        (d.cast_rooms || []).forEach((r) => {
+          const el = document.createElement("div");
+          el.className = "step-item";
+          el.innerHTML = `<strong>${r.name}</strong> <span style="color:var(--purple)">[${r.mode}]</span><div style="color:var(--muted);font-size:12px;margin-top:4px">${(r.personas || []).length} personas: ${(r.personas || []).join(", ")}</div>`;
+          castBox.appendChild(el);
+        });
+      }
+      const mcpMods = document.getElementById("v2-mcp-mods");
+      if (mcpMods) mcpMods.textContent = ((d.pillars || {}).mcp_client || []).join(", ");
+      const mmMods = document.getElementById("v2-mm-mods");
+      if (mmMods) mmMods.textContent = ((d.pillars || {}).multimodal || []).join(", ");
+      const atlasEl = document.getElementById("v2-atlas-status");
+      if (atlasEl) atlasEl.textContent = JSON.stringify(d.atlas_v3 || {}, null, 2);
+    }
+
+    async function scanV2Mcp() {
+      const res = await fetch(`${API}/api/v2/mcp/discover`);
+      const d = await res.json();
+      const box = document.getElementById("v2-mcp-servers");
+      if (!box) return;
+      box.innerHTML = "";
+      (d.servers || []).forEach((s) => {
+        const row = document.createElement("div");
+        row.className = "prov-row";
+        row.innerHTML = `<span><span class="dot ${s.online ? "on" : ""}"></span>${s.name} (${s.host}:${s.port})</span><span style="color:var(--muted)">${s.online ? "ONLINE" : "OFFLINE"}</span>`;
+        box.appendChild(row);
+      });
+    }
+
+    document.getElementById("btn-v2-cast-add").addEventListener("click", async () => {
+      const name = document.getElementById("v2-cast-name").value.trim() || "Custom Cast";
+      const mode = document.getElementById("v2-cast-mode").value;
+      const personas = document.getElementById("v2-cast-personas").value;
+      await fetch(`${API}/api/v2/cast`, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ name, mode, personas }),
+      });
+      loadV2Overview();
+    });
+    document.getElementById("btn-v2-mcp-scan").addEventListener("click", scanV2Mcp);
+    document.getElementById("btn-v2-atlas-refresh").addEventListener("click", loadV2Overview);
+
     loadPersonas();
     refreshProviders();
     refreshLogs();
+    loadV2Overview();
+    scanV2Mcp();
     setInterval(refreshLogs, 4000);
   </script>
 </body>

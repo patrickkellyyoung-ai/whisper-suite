@@ -23,6 +23,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Optional, Sequence
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from atlas.native.text.special_tokens import SpecialTokenTrie
+
 try:
     import regex as _re
 except ImportError:  # pragma: no cover
@@ -122,8 +127,10 @@ class GgufBpeTokenizer:
                 raise TokenizerError(f"{label} id {v!r} is outside the vocabulary")
         self.bos_id, self.eos_id, self.unk_id = bos_id, eos_id, unk_id
 
-        self._specials = sorted((t for t, i in self._ids.items() if self._types[i] in _MATCHED_VERBATIM and t), key=len, reverse=True)
-        self._special_re = _re.compile("(" + "|".join(_re.escape(s) for s in self._specials) + ")") if self._specials else None
+        self._specials = SpecialTokenTrie({
+            token: token_id for token, token_id in self._ids.items()
+            if token and self._types[token_id] in _MATCHED_VERBATIM
+        })
         self._cache: dict[str, tuple[int, ...]] = {}
 
     # ----------------------------------------------------------------- construction
@@ -200,12 +207,10 @@ class GgufBpeTokenizer:
             if self.bos_id is None:
                 raise TokenizerError("add_bos requested but the GGUF declares no bos token")
             out.append(self.bos_id)
-        chunks: Iterable[str] = self._special_re.split(text) if (parse_special and self._special_re) else [text]
-        for chunk in chunks:
-            if not chunk:
-                continue
-            if parse_special and chunk in self._ids and self._types[self._ids[chunk]] in _MATCHED_VERBATIM:
-                out.append(self._ids[chunk])
+        chunks = self._specials.split(text) if parse_special else [(text, None)]
+        for chunk, special_id in chunks:
+            if special_id is not None:
+                out.append(special_id)
                 continue
             for piece in self._pattern.findall(chunk):
                 out.extend(self._bpe(piece))

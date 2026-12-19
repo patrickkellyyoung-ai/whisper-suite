@@ -1,0 +1,62 @@
+{
+  "schema": "whisper.v1.startup-benchmark/v1",
+  "benchmark": "compile-time-and-startup-latency",
+  "python": "3.12.10",
+  "platform": "win32",
+  "clock": "perf_counter_ns",
+  "repeats": 5,
+  "workload": {
+    "source_bytes": 33,
+    "source_sha256": "da9c1eb1a55e8fed9244be302e198a56613f5f57899c19403479d1f9f5fc589e",
+    "expected_program_output": "42",
+    "built_artifact_sha256": "216d57e9dd7e40bda584d3afc72d0f924f0fc19e36eb35dbee0fe0f89bd71dee"
+  },
+  "measurements": {
+    "whisper_cli_build_process": {
+      "samples_ms": [
+        93.7535,
+        88.9797,
+        95.7165,
+        85.2488,
+        97.6753
+      ],
+      "min_ms": 85.2488,
+      "median_ms": 93.7535,
+      "p95_ms": 97.6753,
+      "max_ms": 97.6753
+    },
+    "whisper_cli_version_startup": {
+      "samples_ms": [
+        86.4306,
+        90.146,
+        85.3451,
+        88.4504,
+        89.7468
+      ],
+      "min_ms": 85.3451,
+      "median_ms": 88.4504,
+      "p95_ms": 90.146,
+      "max_ms": 90.146
+    },
+    "compiled_python_program_startup": {
+      "samples_ms": [
+        33.2486,
+        27.6855,
+        27.6958,
+        26.173,
+        26.0508
+      ],
+      "min_ms": 26.0508,
+      "median_ms": 27.6855,
+      "p95_ms": 33.2486,
+      "max_ms": 33.2486
+    }
+  },
+  "verification": {
+    "build_command_output": "built C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\target\\whisp688_startup_bench\\startup_sample.py",
+    "cli_version_output": "whisper 0.1.0",
+    "program_output": "42",
+    "program_output_matches_expected": true,
+    "scope": "Build timing includes Python process startup and CLI dispatch. Startup measurements are fresh subprocesses. The build backend emits standalone Python; native Rust compilation is not measured."
+  }
+}

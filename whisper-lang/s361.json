@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke-f31934474f5d",
+  "kind": "smoke",
+  "argv": [
+    "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\mock_provider.py"
+  ],
+  "command": "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\mock_provider.py",
+  "cwd": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai",
+  "returncode": 0,
+  "passed": true,
+  "timed_out": false,
+  "duration_s": 0.165,
+  "expect_token": "WHISP-361 PASS",
+  "token_present": true,
+  "output": "deterministic: True\nsample: The indigo mock measures the table about \"Summarise the ledger\".\ndiffers across prompts: True\nschema payload: {\"flagged\": false, \"score\": 42, \"title\": \"umber\"}\nlabel: neutral\nstream matches complete: True\ninjected failure: mock provider failure\ncalls recorded: 7\nlast prompt: stream me\nWHISP-361 PASS\n",
+  "output_sha256": "db7166d37dff777eda526e16bac0794fc22ff90d00f7aa1a07a436be4367837c",
+  "output_tail": "deterministic: True\nsample: The indigo mock measures the table about \"Summarise the ledger\".\ndiffers across prompts: True\nschema payload: {\"flagged\": false, \"score\": 42, \"title\": \"umber\"}\nlabel: neutral\nstream matches complete: True\ninjected failure: mock provider failure\ncalls recorded: 7\nlast prompt: stream me\nWHISP-361 PASS",
+  "deliverable": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\mock_provider.py",
+  "deliverable_info": {
+    "path": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\ai\\mock_provider.py",
+    "sha256": "e163727279244052a34f436aef6b291a20413ac88cbf2ed18db32c5d17cc2564",
+    "bytes": 15706
+  },
+  "created_at": "2026-12-12 18:27:56"
+}

@@ -1,0 +1,6 @@
+# Arithmetic regression for the `wh test` Stage-2 release gate.
+let first = 6
+let second = 7
+let product = first * second
+assert product == 42
+print(product)

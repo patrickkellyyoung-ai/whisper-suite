@@ -1,0 +1,42 @@
+import os
+
+def simulate_organize(directory_path, file_map):
+    print(f"Scanning directory: {directory_path}...")
+
+    # Simulated files
+    mock_files = [
+        "report.pdf",
+        "vacation.jpg",
+        "data.zip",
+        "notes.txt",
+        "image2.png"
+    ]
+
+    for file in mock_files:
+        ext = os.path.splitext(file)[1]
+        if ext in file_map:
+            target = file_map[ext]
+            print(f"Moving {file} to {target}...")
+
+def test_logic():
+    file_map = {
+        ".pdf": "Documents",
+        ".jpg": "Images",
+        ".zip": "Archives"
+    }
+
+    # Verify mapping
+    assert file_map[".pdf"] == "Documents"
+    assert file_map[".jpg"] == "Images"
+    assert file_map[".zip"] == "Archives"
+    assert ".txt" not in file_map
+
+    return file_map
+
+if __name__ == "__main__":
+    try:
+        mapping = test_logic()
+        simulate_organize("C:\\Users\\Kelly\\Desktop\\Downloads", mapping)
+        print("AUTO_DOWNLOADS_OK")
+    except AssertionError:
+        print("TEST_FAILED")

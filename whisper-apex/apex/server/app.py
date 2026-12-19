@@ -25,6 +25,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Iterator
 
+from apex.atlas_v3.think_ui import reasoning_spans
+from apex.multimodal.diff_viewer_ui import DraftConflict, review_draft, save_reviewed_draft
 from apex.server.toolbelt import TOOL_CATALOG, ApexToolbelt
 
 DEFAULT_HOST = "127.0.0.1"
@@ -71,6 +73,9 @@ class ApexStudioState:
             "cloud": {"name": "Cloud OpenAI API", "kind": "openai", "base_url": os.environ.get("APEX_CLOUD_BASE_URL", ""), "api_key": os.environ.get("APEX_CLOUD_API_KEY", ""), "is_local": False},
         }
         self._events: collections.deque[dict[str, Any]] = collections.deque(maxlen=300)
+        self._cast_rooms: list[dict[str, Any]] = [
+            {"id": "cast-default", "name": "APEX Engineering Roundtable", "mode": "roundtable", "personas": ["Architect", "Kernel Engineer", "QA Auditor", "Security Lead", "UI Designer", "Perf Profiler"]},
+        ]
         self._init_db()
         self.toolbelt = ApexToolbelt(self.db_path)
         self.log("INFO", "apex", f"Whisper APEX Studio initialized (db={self.db_path}, tools={len(TOOL_CATALOG)})")
@@ -583,7 +588,69 @@ class ApexStudioHandler(BaseHTTPRequestHandler):
         st = self.server.state
 
         if path == "/health":
-            self._send_json(200, {"status": "ok", "service": "whisper-apex", "estop": st.estop_engaged, "ts": _utc_now()})
+            self._send_json(200, {"status": "ok", "service": "whisper-apex", "version": "2.0.0", "estop": st.estop_engaged, "ts": _utc_now()})
+            return
+        if path == "/api/v2/status":
+            from apex.studio_v2 import ApexStudioV2
+            v2 = ApexStudioV2().status()
+            v2["estop"] = st.estop_engaged
+            v2["ts"] = _utc_now()
+            self._send_json(200, v2)
+            return
+        if path == "/api/v2/pillars":
+            from apex.studio_v2 import ApexStudioV2
+            self._send_json(200, {"version": "2.0.0", "pillars": ApexStudioV2().pillars})
+            return
+        if path == "/api/v2/overview":
+            from apex.studio_v2 import ApexStudioV2
+            v2 = ApexStudioV2()
+            atlas_hw: dict[str, Any] = {"available": False}
+            try:
+                import sys as _sys
+                _atlas_root = r"C:\Users\Kelly\Desktop\Projects\whisper_atlas"
+                if _atlas_root not in _sys.path:
+                    _sys.path.insert(0, _atlas_root)
+                from atlas.native import AtlasV3Engine
+                from atlas.native.cutover.native_backend_plugin import NativeBackendPlugin
+                eng = AtlasV3Engine()
+                plug = NativeBackendPlugin()
+                atlas_hw = {
+                    "available": True,
+                    "engine": eng.status(),
+                    "plugin": plug.device_info(),
+                }
+            except Exception as exc:
+                atlas_hw = {"available": False, "error": str(exc)}
+            self._send_json(200, {
+                "version": "2.0.0",
+                "studio": v2.status(),
+                "pillars": v2.pillars,
+                "cast_rooms": st._cast_rooms,
+                "atlas_v3": atlas_hw,
+            })
+            return
+        if path == "/api/v2/cast":
+            self._send_json(200, {"rooms": st._cast_rooms})
+            return
+        if path == "/api/v2/mcp/discover":
+            import socket as _sock
+            targets = [
+                ("UEFN VibeUE MCP", "127.0.0.1", 8000),
+                ("Whisper ATLAS API", "127.0.0.1", 11435),
+                ("Whisper APEX Studio", "127.0.0.1", 11436),
+                ("Ollama Local", "127.0.0.1", 11434),
+                ("Blender MCP", "127.0.0.1", 9876),
+            ]
+            discovered = []
+            for label, host, port in targets:
+                ok = False
+                try:
+                    with _sock.create_connection((host, port), timeout=0.15):
+                        ok = True
+                except OSError:
+                    ok = False
+                discovered.append({"name": label, "host": host, "port": port, "online": ok})
+            self._send_json(200, {"servers": discovered})
             return
         if path == "/api/providers":
             self._send_json(200, {"providers": st.probe_providers()})
@@ -684,6 +751,24 @@ class ApexStudioHandler(BaseHTTPRequestHandler):
             st.log("INFO", "estop", "Emergency Stop reset by user")
             self._send_json(200, {"engaged": False, "reason": ""})
             return
+        if path == "/api/v2/cast":
+            name = str(body.get("name") or "New Cast Room").strip()
+            mode = str(body.get("mode") or "auto").strip()
+            raw_personas = body.get("personas") or []
+            if isinstance(raw_personas, str):
+                personas = [p.strip() for p in raw_personas.split(",") if p.strip()]
+            else:
+                personas = [str(p).strip() for p in raw_personas if str(p).strip()]
+            room = {
+                "id": f"cast-{uuid.uuid4().hex[:8]}",
+                "name": name,
+                "mode": mode,
+                "personas": personas,
+            }
+            st._cast_rooms.append(room)
+            st.log("INFO", "v2cast", f"Created cast room '{name}' with {len(personas)} personas")
+            self._send_json(201, {"room": room, "rooms": st._cast_rooms})
+            return
         if path == "/api/providers/configure":
             pid = str(body.get("id") or "cloud")
             if pid not in st.providers:
@@ -714,16 +799,30 @@ class ApexStudioHandler(BaseHTTPRequestHandler):
             except Exception as exc:
                 self._send_json(400, {"error": str(exc)})
             return
+        if path == "/api/workspace/diff":
+            try:
+                preview = review_draft(body.get("path"), body.get("expected"), body.get("content"))
+            except (TypeError, ValueError) as exc:
+                self._send_json(400, {"error": str(exc)})
+                return
+            self._send_json(200, preview)
+            return
         if path == "/api/workspace/file":
             if st.estop_engaged:
                 self._send_json(403, {"error": "Emergency Stop engaged"})
                 return
             try:
                 target = _safe_resolve(Path(body["root"]), str(body["path"]))
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text(str(body.get("content", "")), encoding="utf-8")
+                if "expected" in body:
+                    with st._lock:
+                        save_reviewed_draft(target, body["expected"], body.get("content"))
+                else:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text(str(body.get("content", "")), encoding="utf-8")
                 st.log("INFO", "workspace", f"Saved {target}")
                 self._send_json(200, {"ok": True, "path": str(target), "bytes": target.stat().st_size})
+            except DraftConflict as exc:
+                self._send_json(409, {"error": str(exc)})
             except Exception as exc:
                 self._send_json(400, {"error": str(exc)})
             return
@@ -822,6 +921,8 @@ class ApexStudioHandler(BaseHTTPRequestHandler):
             self.send_header("Connection", "close")
             self.end_headers()
             try:
+                rendered: list[dict] = []
+
                 def emit(txt: str) -> None:
                     self.wfile.write(f"data: {json.dumps({'delta': txt})}\n\n".encode("utf-8"))
                     self.wfile.flush()
@@ -832,6 +933,7 @@ class ApexStudioHandler(BaseHTTPRequestHandler):
                 for chunk in gen:
                     buf += chunk
                     emit(chunk)
+                rendered.extend(reasoning_spans(buf))
 
                 # Agentic tool-call continuation (up to 4 tool rounds inside live chat)
                 if tools_enabled and not st.estop_engaged:
@@ -851,7 +953,9 @@ class ApexStudioHandler(BaseHTTPRequestHandler):
                         tres = st.toolbelt.execute(tool_obj, workspace, estop_engaged=st.estop_engaged)
                         st.log("INFO", "chat-tool", f"{tname} ok={tres['ok']} ({tres['duration_ms']}ms)")
                         preview = (tres["output"] or tres["error"] or "")[:600]
-                        emit(f"\n\n[Tool: {tname} · {'OK' if tres['ok'] else 'ERR'} · {tres['duration_ms']}ms]\n{preview}\n\n")
+                        tool_text = f"\n\n[Tool: {tname} · {'OK' if tres['ok'] else 'ERR'} · {tres['duration_ms']}ms]\n{preview}\n\n"
+                        emit(tool_text)
+                        rendered.append({"reasoning": False, "text": tool_text})
                         convo.append({"role": "assistant", "content": visible})
                         convo.append({"role": "user", "content": f"Tool {tname} result (ok={tres['ok']}):\n{tres['output'] or tres['error']}"})
                         buf = ""
@@ -861,7 +965,9 @@ class ApexStudioHandler(BaseHTTPRequestHandler):
                         ):
                             buf += chunk
                             emit(chunk)
+                        rendered.extend(reasoning_spans(buf))
 
+                self.wfile.write(f"data: {json.dumps({'chat_parts': rendered})}\n\n".encode("utf-8"))
                 self.wfile.write(b"data: [DONE]\n\n")
                 self.wfile.flush()
             except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):

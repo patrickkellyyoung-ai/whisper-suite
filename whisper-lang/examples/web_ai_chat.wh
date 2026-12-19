@@ -1,0 +1,25 @@
+# WHISP-502: one-file ATLAS streaming chat page for Whisper web demos.
+# Run with Python or the full Whisper runtime; stdout is a self-contained page.
+# The embedded browser client talks to the local ATLAS OpenAI-compatible API.
+import whisper_lang.web.atlas_widget as atlas
+
+# Configure the local model server and the visible page title.
+config = atlas.AtlasChatConfig(
+    base_url="http://127.0.0.1:11435",
+    title="Whisper ATLAS Chat",
+    default_model="atlas-default",
+    placeholder="Ask ATLAS anything...",
+)
+# Render a fallback model before the browser fetches /api/models.
+models = [{"name": "atlas-default"}]
+page = atlas.render_page(config, models=models, selected_model="atlas-default")
+# Keep the executable smoke meaningful without requiring an ATLAS daemon.
+assert 'id="atlas-model"' in page
+assert 'id="atlas-log"' in page
+assert 'fetch(BASE + "/v1/chat/completions"' in page
+assert "getReader()" in page and "textContent" in page
+print("WHISP_502_ATLAS_CHAT_PASS")
+# Save or pipe stdout to an HTML file to open the live chat in a browser.
+# The model selector refreshes against ATLAS and streaming replies are rendered safely.
+# Example: python examples/web_ai_chat.wh > web_ai_chat.html
+print(page)

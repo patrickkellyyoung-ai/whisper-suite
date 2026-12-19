@@ -1,0 +1,194 @@
+# WHISP2-071-R2: self-hosted linter for .wh sources.
+# Rules:
+#   unused-variable  a `let` inside a function that its function body never reads
+#                    (string literals and comments do not count as reads; names
+#                    starting with `_` are deliberately unused and exempt)
+#   stub-function    a function whose body is empty, only `pass`/`...`/`todo()`,
+#                    or only `raise NotImplementedError`
+#   trivial-assert   `assert true`, which checks nothing
+
+let IDENT_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"
+let STUB_BODIES = ["pass", "...", "todo()"]
+
+fn split_code_comment(line) -> list:
+    let in_string = false
+    let quote = ""
+    let index = 0
+    while index < len(line):
+        let char = line[index]
+        if in_string:
+            if char == "\\":
+                index = index + 2
+                continue
+            if char == quote:
+                in_string = false
+        elif char == "\"" or char == "'":
+            in_string = true
+            quote = char
+        elif char == "#":
+            return [line[:index], line[index:]]
+        index = index + 1
+    return [line, ""]
+
+fn blank_strings(code) -> str:
+    # Replace string-literal contents with spaces so their words are not read as names.
+    let out = ""
+    let in_string = false
+    let quote = ""
+    let index = 0
+    while index < len(code):
+        let char = code[index]
+        if in_string:
+            if char == "\\":
+                out = out + "  "
+                index = index + 2
+                continue
+            if char == quote:
+                in_string = false
+                out = out + char
+            else:
+                out = out + " "
+        elif char == "\"" or char == "'":
+            in_string = true
+            quote = char
+            out = out + char
+        else:
+            out = out + char
+        index = index + 1
+    return out
+
+fn first_word(code) -> str:
+    let parts = code.strip().split()
+    if len(parts) == 0:
+        return ""
+    return parts[0].rstrip(":")
+
+fn identifiers(code) -> list:
+    let names = []
+    let current = ""
+    for ch in code + " ":
+        if ch in IDENT_CHARS:
+            current = current + ch
+        else:
+            if current != "":
+                names.append(current)
+            current = ""
+    return names
+
+fn int_text(n) -> str:
+    # Decimal text for a non-negative integer, built without relying on builtins.
+    if n == 0:
+        return "0"
+    let digits = "0123456789"
+    let out = ""
+    let value = n
+    while value > 0:
+        let d = int(value % 10)
+        out = digits[d] + out
+        value = int((value - d) / 10)
+    return out
+
+fn is_stub_line(code) -> bool:
+    if code in STUB_BODIES:
+        return true
+    return code.startswith("raise NotImplementedError")
+
+# Exclusive end index of the block opened by the line at `start`.
+fn region_end(codes, indents, start) -> i64:
+    let n = len(codes)
+    let k = start + 1
+    while k < n:
+        if codes[k] == "":
+            k = k + 1
+            continue
+        if indents[k] <= indents[start]:
+            return k
+        k = k + 1
+    return n
+
+# Nearest enclosing `fn` whose block contains line `at`, or -1 at module level.
+fn enclosing_fn(codes, indents, at) -> i64:
+    let j = at - 1
+    while j >= 0:
+        if first_word(codes[j]) == "fn" and indents[j] < indents[at] and region_end(codes, indents, j) > at:
+            return j
+        j = j - 1
+    return -1
+
+fn lint_source(source) -> list:
+    if not isinstance(source, str):
+        raise ValueError("source must be text")
+    let lines = source.splitlines()
+    let codes = []
+    let indents = []
+    for raw in lines:
+        let expanded = raw.expandtabs(4)
+        indents.append(len(expanded) - len(expanded.lstrip(" ")))
+        codes.append(blank_strings(split_code_comment(raw)[0]).strip())
+    let findings = []
+    let n = len(codes)
+    for i in range(0, n):
+        let code = codes[i]
+        if code == "":
+            continue
+        let word = first_word(code)
+        if word == "fn":
+            let body = []
+            for j in range(i + 1, region_end(codes, indents, i)):
+                if codes[j] != "":
+                    body.append(codes[j])
+            let stub = len(body) == 0
+            if len(body) == 1 and is_stub_line(body[0]):
+                stub = true
+            if stub:
+                findings.append("line " + int_text(i + 1) + ": [stub-function] function has no real body")
+        if word == "let":
+            let owner = enclosing_fn(codes, indents, i)
+            let rest = code[4:].strip()
+            let names = identifiers(rest)
+            if owner >= 0 and len(names) > 0 and not names[0].startswith("_"):
+                let name = names[0]
+                let reads = 0
+                for j in range(owner, region_end(codes, indents, owner)):
+                    if j != i:
+                        for tok in identifiers(codes[j]):
+                            if tok == name:
+                                reads = reads + 1
+                if reads == 0:
+                    findings.append("line " + int_text(i + 1) + ": [unused-variable] '" + name + "' is assigned but never used")
+        if code == "assert true" or code == "assert True":
+            findings.append("line " + int_text(i + 1) + ": [trivial-assert] assert true checks nothing")
+    return findings
+
+fn main() -> i32:
+    let clean = "fn add(a, b) -> i64:\n    let total = a + b\n    return total\n"
+    assert lint_source(clean) == []
+
+    let unused = "fn f() -> i64:\n    let spare = 3\n    return 1\n"
+    let found = lint_source(unused)
+    assert len(found) == 1
+    assert found[0] == "line 2: [unused-variable] 'spare' is assigned but never used"
+
+    let stub = "fn todo_thing() -> i64:\n    pass\n"
+    assert lint_source(stub) == ["line 1: [stub-function] function has no real body"]
+
+    let not_impl = "fn later() -> i64:\n    raise NotImplementedError(\"later\")\n"
+    assert len(lint_source(not_impl)) == 1
+
+    let string_not_read = "fn g() -> str:\n    let label = 1\n    return \"label\"\n"
+    assert len(lint_source(string_not_read)) == 1
+
+    let comment_not_read = "fn c() -> i64:\n    let note = 1  # note\n    return 0\n"
+    assert len(lint_source(comment_not_read)) == 1
+
+    let underscore = "fn h() -> i64:\n    let _scratch = 9\n    return 0\n"
+    assert lint_source(underscore) == []
+
+    let nested = "fn outer() -> i64:\n    let k = 2\n    fn inner() -> i64:\n        return k\n    return inner()\n"
+    assert lint_source(nested) == []
+
+    let trivial = "fn t() -> bool:\n    assert true\n    return true\n"
+    assert lint_source(trivial) == ["line 2: [trivial-assert] assert true checks nothing"]
+
+    print("WHISP2_071_R2_OK")
+    return 0

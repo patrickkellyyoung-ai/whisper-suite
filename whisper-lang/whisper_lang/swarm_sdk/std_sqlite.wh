@@ -1,0 +1,136 @@
+# WHISP2-091-R2: std::sqlite, a WAL-mode database binding for Whisper Lang.
+#
+# Wraps the Result-based SQLite helper in whisper_lang.stdlib.sqlite_lib. Results
+# are the helper's Ok/Err values, so callers branch on .ok and never see a traceback.
+#
+#   let opened = open_wal("/data/swarm.db")        # Ok(db) or Err(...)
+#   let db = opened.unwrap()
+#   run_transaction(db, work)                       # commits on Ok, rolls back on Err
+#   checkpoint(db)                                  # folds the WAL back into the file
+#
+# open_wal refuses :memory: (WAL needs a file) and checks the journal mode the
+# database actually reports, so a database that silently stays in another mode is
+# an error, not a surprise. It also sets busy_timeout=5000, foreign_keys=ON and
+# synchronous=NORMAL, the usual settings for a WAL database shared by several
+# processes.
+
+pyimport whisper_lang.stdlib.sqlite_lib as sl
+pyimport tempfile
+pyimport os
+
+fn temp_dir() -> str:
+    return tempfile.gettempdir()
+
+fn remove_if_present(path):
+    for suffix in ["", "-wal", "-shm"]:
+        if os.path.exists(path + suffix):
+            os.remove(path + suffix)
+
+fn commit_work(handle):
+    return handle.execute("INSERT INTO item (name) VALUES (?)", ["nut"])
+
+fn abort_work(handle):
+    handle.execute("INSERT INTO item (name) VALUES (?)", ["washer"])
+    return sl.Err("CANCEL", "stop")
+
+fn broken_work(handle):
+    handle.execute("INSERT INTO item (name) VALUES (?)", ["gear"])
+    return handle.execute("INSERT INTO missing (name) VALUES (?)", ["x"])
+
+fn open_wal(path):
+    if path == ":memory:":
+        return sl.Err("EINVAL", "WAL needs a file database, not :memory:")
+    let opened = sl.Database.open(path)
+    if not opened.ok:
+        return opened
+    let db = opened.unwrap()
+    let settings = ["PRAGMA journal_mode=WAL", "PRAGMA busy_timeout=5000",
+                    "PRAGMA foreign_keys=ON", "PRAGMA synchronous=NORMAL"]
+    for pragma in settings:
+        let applied = db.query(pragma, [])
+        if not applied.ok:
+            db.close()
+            return applied
+    let mode = db.query("PRAGMA journal_mode", [])
+    if not mode.ok:
+        db.close()
+        return mode
+    if mode.unwrap()[0]["journal_mode"] != "wal":
+        db.close()
+        return sl.Err("EINVAL", "database refused WAL journal mode")
+    return sl.Ok(db)
+
+# Runs `work(db)` inside BEGIN/COMMIT. The helper commits when work returns Ok and
+# rolls back on Err or on an SQL error, returning the work's own Result.
+fn run_transaction(db, work):
+    return db.transaction(work)
+
+fn checkpoint(db):
+    return db.query("PRAGMA wal_checkpoint(TRUNCATE)", [])
+
+# PRAGMA results name their column inconsistently (busy_timeout reads back as
+# "timeout"), so the setting is the single value in the first row.
+fn setting(db, name):
+    let found = db.query("PRAGMA " + name, [])
+    if not found.ok:
+        return found
+    let row = found.unwrap()[0]
+    for column in row:
+        return sl.Ok(row[column])
+    return sl.Err("EINVAL", "pragma returned no value")
+
+fn main() -> i32:
+    # WAL needs a file; memory databases are refused with a clear code.
+    let memory = open_wal(":memory:")
+    assert not memory.ok
+    assert memory.error.code == "EINVAL"
+
+    # Open a file database in WAL mode, with the configured settings.
+    let scratch = temp_dir() + "/std_sqlite_wal_check.db"
+    remove_if_present(scratch)
+    let first = open_wal(scratch).unwrap()
+    let second = open_wal(scratch).unwrap()
+    assert setting(first, "journal_mode").unwrap() == "wal"
+    assert setting(first, "busy_timeout").unwrap() == 5000
+    assert setting(first, "foreign_keys").unwrap() == 1
+    assert setting(first, "synchronous").unwrap() == 1
+
+    assert first.execute("CREATE TABLE item (id INTEGER PRIMARY KEY, name TEXT NOT NULL)", []).ok
+    let inserted = first.execute("INSERT INTO item (name) VALUES (?)", ["bolt"])
+    assert inserted.ok
+    assert inserted.unwrap()["rowcount"] == 1
+
+    # Committed rows are visible to a second connection (WAL readers).
+    let seen = second.query("SELECT name FROM item ORDER BY id", [])
+    assert seen.unwrap()[0]["name"] == "bolt"
+
+    # Transaction that succeeds commits.
+    let committed = run_transaction(first, commit_work)
+    assert committed.ok
+    assert second.query("SELECT COUNT(*) AS n FROM item", []).unwrap()[0]["n"] == 2
+
+    # Transaction whose work returns Err rolls back and reports that Err.
+    let aborted = run_transaction(first, abort_work)
+    assert not aborted.ok
+    assert aborted.error.code == "CANCEL"
+    assert second.query("SELECT COUNT(*) AS n FROM item", []).unwrap()[0]["n"] == 2
+
+    # SQL errors come back as Err, not exceptions, and leave no partial write.
+    let broken = run_transaction(first, broken_work)
+    assert not broken.ok
+    assert broken.error.code == "SQLITE"
+    assert second.query("SELECT COUNT(*) AS n FROM item", []).unwrap()[0]["n"] == 2
+
+    # Checkpoint folds the WAL into the main file.
+    let folded = checkpoint(first)
+    assert folded.ok
+
+    # Empty SQL is refused before reaching SQLite.
+    assert not first.query("   ", []).ok
+    assert first.query("   ", []).error.code == "EINVAL"
+
+    first.close()
+    second.close()
+    remove_if_present(scratch)
+    print("WHISP2_091_R2_OK")
+    return 0

@@ -1,0 +1,103 @@
+# WHISP2-069-R2: Self-hosted std::test unit test runner written in .wh
+# A minimal test runner that discovers and executes test functions.
+
+# This .wh file is a Whisper program that implements a test runner.
+# It runs under the Whisper VM and can discover/execute test functions.
+
+# Test runner state
+let test_count = 0
+let pass_count = 0
+let fail_count = 0
+let current_test = ""
+
+# Test registry - stores test functions by name
+let test_registry = []
+
+# Register a test function
+fn register_test(name: String, fn: fn() -> bool):
+    test_registry.push((name, fn))
+
+# Run a single test
+fn run_test(name: String, fn: fn() -> bool) -> bool:
+    current_test = name
+    test_count = test_count + 1
+    let result = fn()
+    if result:
+        pass_count = pass_count + 1
+        print("PASS: " + name)
+    else:
+        fail_count = fail_count + 1
+        print("FAIL: " + name)
+    return result
+
+# Assertion helpers
+fn assert_true(cond: bool, msg: String) -> bool:
+    if not cond:
+        print("  ASSERTION FAILED: " + msg)
+        return false
+    return true
+
+fn assert_eq(a: i64, b: i64, msg: String) -> bool:
+    if a != b:
+        print("  ASSERTION FAILED: " + msg + " (expected " + b.to_string() + ", got " + a.to_string() + ")")
+        return false
+    return true
+
+fn assert_str_eq(a: String, b: String, msg: String) -> bool:
+    if a != b:
+        print("  ASSERTION FAILED: " + msg + " (expected '" + b + "', got '" + a + "')")
+        return false
+    return true
+
+# Run all registered tests
+fn run_all() -> bool:
+    let all_passed = true
+    for (name, fn) in test_registry:
+        if not run_test(name, fn):
+            all_passed = false
+    print("")
+    print("Tests run: " + test_count.to_string())
+    print("Passed: " + pass_count.to_string())
+    print("Failed: " + fail_count.to_string())
+    return all_passed
+
+# Main entry point
+fn main() -> i64:
+    # Register built-in tests
+    register_test("test_basic_arithmetic", fn() -> bool:
+        assert_true(2 + 3 == 5, "2 + 3 should equal 5")
+        assert_eq(2 * 3, 6, "2 * 3 should equal 6")
+        assert_eq(10 / 2, 5, "10 / 2 should equal 5")
+        true
+    )
+    
+    register_test("test_string_operations", fn() -> bool:
+        let s = "hello"
+        assert_str_eq(s + " world", "hello world", "string concatenation")
+        assert_true(s.length() == 5, "string length")
+        true
+    )
+    
+    register_test("test_comparison", fn() -> bool:
+        assert_true(5 > 3, "5 > 3")
+        assert_true(3 < 5, "3 < 5")
+        assert_true(5 == 5, "5 == 5")
+        assert_true(5 != 3, "5 != 3")
+        true
+    )
+    
+    register_test("test_loop", fn() -> bool:
+        let sum = 0
+        for i in range(1, 6):
+            sum = sum + i
+        assert_eq(sum, 15, "sum 1..5 should be 15")
+        true
+    )
+    
+    # Run all tests
+    let success = run_all()
+    if success:
+        print("WHISP2-069-R2_OK")
+        0
+    else:
+        1

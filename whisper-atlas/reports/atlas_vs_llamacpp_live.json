@@ -1,0 +1,161 @@
+{
+  "qwen3.5-9b-ud-q4-k-xl": {
+    "size_gb": 5.97,
+    "atlas": {
+      "load_s": 5.79,
+      "load_info": {
+        "loaded": "qwen3.5-9b-ud-q4-k-xl",
+        "device": "gpu-fit(2x)",
+        "dtype": "gguf-native",
+        "load_seconds": 5.77,
+        "vram_mb": 0.0
+      },
+      "run1": {
+        "total_s": 3.96,
+        "ttft_ms": 353.2,
+        "tokens": 94,
+        "chars": 407,
+        "tok_per_sec": 26.03,
+        "gpu_used_mb": [
+          977.5,
+          977.5
+        ]
+      },
+      "run2": {
+        "total_s": 3.69,
+        "ttft_ms": 99.8,
+        "tokens": 94,
+        "chars": 407,
+        "tok_per_sec": 26.18,
+        "gpu_used_mb": [
+          977.5,
+          977.5
+        ]
+      }
+    },
+    "llamacpp": {
+      "load_s": 3.15,
+      "run1": {
+        "total_s": 3.85,
+        "ttft_ms": 243.1,
+        "tokens": 92,
+        "chars": 389,
+        "tok_per_sec": 25.5,
+        "gpu_used_mb": [
+          977.5,
+          977.5
+        ]
+      },
+      "run2": {
+        "total_s": 3.69,
+        "ttft_ms": 104.9,
+        "tokens": 92,
+        "chars": 389,
+        "tok_per_sec": 25.68,
+        "gpu_used_mb": [
+          977.5,
+          977.5
+        ]
+      }
+    }
+  },
+  "gemma-4-26B-A4B-it-abliterated.IQ4_XS": {
+    "size_gb": 14.06,
+    "atlas": {
+      "load_s": 3.03,
+      "load_info": {
+        "loaded": "gemma-4-26B-A4B-it-abliterated.IQ4_XS",
+        "device": "gpu-fit(2x)",
+        "dtype": "gguf-native",
+        "load_seconds": 3.03,
+        "vram_mb": 0.0
+      },
+      "run1": {
+        "total_s": 4.05,
+        "ttft_ms": 971.1,
+        "tokens": 95,
+        "chars": 374,
+        "tok_per_sec": 30.89,
+        "gpu_used_mb": [
+          977.5,
+          977.5
+        ]
+      },
+      "run2": {
+        "total_s": 3.85,
+        "ttft_ms": 261.8,
+        "tokens": 95,
+        "chars": 374,
+        "tok_per_sec": 26.48,
+        "gpu_used_mb": [
+          977.5,
+          977.5
+        ]
+      }
+    },
+    "llamacpp": {
+      "load_s": 3.1,
+      "run1": {
+        "total_s": 4.15,
+        "ttft_ms": 852.6,
+        "tokens": 93,
+        "chars": 356,
+        "tok_per_sec": 28.22,
+        "gpu_used_mb": [
+          977.5,
+          977.5
+        ]
+      },
+      "run2": {
+        "total_s": 4.15,
+        "ttft_ms": 265.3,
+        "tokens": 93,
+        "chars": 356,
+        "tok_per_sec": 23.94,
+        "gpu_used_mb": [
+          977.5,
+          977.5
+        ]
+      }
+    }
+  },
+  "qwen2.5-0.5b (Safetensors)": {
+    "size_gb": 0.99,
+    "atlas": {
+      "load_s": 12.55,
+      "load_info": {
+        "loaded": "qwen2.5-0.5b",
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "load_seconds": 12.53,
+        "vram_mb": 950.2
+      },
+      "run1": {
+        "total_s": 2.94,
+        "ttft_ms": 804.5,
+        "tokens": 89,
+        "chars": 465,
+        "tok_per_sec": 41.74,
+        "gpu_used_mb": [
+          977.5,
+          977.5
+        ]
+      },
+      "run2": {
+        "total_s": 2.17,
+        "ttft_ms": 48.2,
+        "tokens": 89,
+        "chars": 465,
+        "tok_per_sec": 41.94,
+        "gpu_used_mb": [
+          977.5,
+          977.5
+        ]
+      }
+    },
+    "llamacpp": {
+      "supported_directly": false,
+      "note": "Requires converting to ~993 MB duplicate GGUF first"
+    }
+  }
+}

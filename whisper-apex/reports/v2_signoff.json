@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "detail": "All required source and UI inputs exist.",
+      "name": "release_inputs",
+      "status": "PASS"
+    },
+    {
+      "detail": "20/20 required components present.",
+      "name": "v2_components",
+      "status": "PASS"
+    },
+    {
+      "detail": "Package whisper-apex version 1.0.0; expected 2.0.0.",
+      "name": "package_metadata",
+      "status": "FAIL"
+    },
+    {
+      "detail": "Discovered 21 focused multimodal test modules.",
+      "name": "multimodal_test_inventory",
+      "status": "PASS"
+    }
+  ],
+  "generated_at": "2026-12-17T06:44:30.813579+00:00",
+  "product": "Whisper APEX Studio",
+  "release": "2.0.0",
+  "root": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_apex",
+  "status": "NOT_READY",
+  "summary": "3/4 checks passed; tests NOT_RUN.",
+  "tests": {
+    "command": null,
+    "output_tail": "",
+    "returncode": null,
+    "status": "NOT_RUN"
+  }
+}

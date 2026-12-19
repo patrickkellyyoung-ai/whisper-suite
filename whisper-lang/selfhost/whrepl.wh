@@ -1,0 +1,250 @@
+# WHISP2-080-R2: self-hosted interactive expression REPL.
+# It keeps a session map, evaluates arithmetic and string expressions with a
+# Pratt-style precedence split, accepts variable declarations, and recovers
+# from bad inputs without losing prior bindings.
+
+fn tokenize_expression(source) -> list:
+    let tokens = []
+    let index = 0
+    while index < len(source):
+        let char = source[index]
+        if char.isspace():
+            index = index + 1
+            continue
+        if char.isdigit():
+            let start = index
+            while index < len(source) and (source[index].isdigit() or source[index] == "."):
+                index = index + 1
+            let text = source[start:index]
+            if text.count(".") > 1:
+                raise ValueError("invalid numeric literal " + text)
+            let value = float(text) if "." in text else int(text)
+            tokens.append({"kind": "value", "value": value})
+            continue
+        if char.isalpha() or char == "_":
+            let start = index
+            while index < len(source) and (source[index].isalnum() or source[index] == "_"):
+                index = index + 1
+            tokens.append({"kind": "name", "value": source[start:index]})
+            continue
+        if char == "\"" or char == "'":
+            let quote = char
+            index = index + 1
+            let value = ""
+            let closed = false
+            while index < len(source):
+                let current = source[index]
+                if current == "\\" and index + 1 < len(source):
+                    let escaped = source[index + 1]
+                    if escaped == "n":
+                        value = value + "\n"
+                    elif escaped == "t":
+                        value = value + "\t"
+                    else:
+                        value = value + escaped
+                    index = index + 2
+                    continue
+                if current == quote:
+                    closed = true
+                    index = index + 1
+                    break
+                value = value + current
+                index = index + 1
+            if not closed:
+                raise ValueError("unterminated string literal")
+            tokens.append({"kind": "value", "value": value})
+            continue
+        if char in "+-*/()%":
+            tokens.append({"kind": "op", "value": char})
+            index = index + 1
+            continue
+        raise ValueError("unexpected character " + char)
+    tokens.append({"kind": "eof", "value": ""})
+    return tokens
+
+fn peek(parser) -> map:
+    return parser["tokens"][parser["pos"]]
+
+fn take(parser) -> map:
+    let token = peek(parser)
+    if token["kind"] != "eof":
+        parser["pos"] = parser["pos"] + 1
+    return token
+
+fn parse_primary(parser, env):
+    let token = take(parser)
+    if token["kind"] == "value":
+        return token["value"]
+    if token["kind"] == "name":
+        if token["value"] not in env:
+            raise ValueError("unknown variable " + token["value"])
+        return env[token["value"]]
+    if token["kind"] == "op" and token["value"] == "(":
+        let value = parse_sum(parser, env)
+        if take(parser)["value"] != ")":
+            raise ValueError("expected )")
+        return value
+    if token["kind"] == "op" and token["value"] == "-":
+        return -parse_primary(parser, env)
+    raise ValueError("expected a value")
+
+fn parse_product(parser, env):
+    let value = parse_primary(parser, env)
+    while peek(parser)["value"] in ("*", "/", "%"):
+        let op = take(parser)["value"]
+        let right = parse_primary(parser, env)
+        if op == "*":
+            value = value * right
+        elif op == "/":
+            value = value / right
+        else:
+            value = value % right
+    return value
+
+fn parse_sum(parser, env):
+    let value = parse_product(parser, env)
+    while peek(parser)["value"] in ("+", "-"):
+        let op = take(parser)["value"]
+        let right = parse_product(parser, env)
+        if op == "+":
+            value = value + right
+        else:
+            value = value - right
+    return value
+
+fn evaluate(source, env):
+    let parser = {"tokens": tokenize_expression(source), "pos": 0}
+    let value = parse_sum(parser, env)
+    if peek(parser)["kind"] != "eof":
+        raise ValueError("unexpected token " + peek(parser)["value"])
+    return value
+
+fn new_session() -> map:
+    return {"env": {}, "history": [], "buffer": [], "running": true}
+
+fn is_incomplete(source) -> bool:
+    let depth = 0
+    let quoted = false
+    let quote = ""
+    let escaped = false
+    for char in source:
+        if escaped:
+            escaped = false
+            continue
+        if quoted and char == "\\":
+            escaped = true
+            continue
+        if quoted:
+            if char == quote:
+                quoted = false
+        elif char == "\"" or char == "'":
+            quoted = true
+            quote = char
+        elif char == "(":
+            depth = depth + 1
+        elif char == ")":
+            depth = depth - 1
+    if quoted or depth > 0:
+        return true
+    let trimmed = source.rstrip()
+    return trimmed.endswith(("+", "-", "*", "/", "%", "="))
+
+fn execute(session, source) -> list:
+    let line = source.strip()
+    if line == "":
+        return []
+    session["history"].append(source)
+    if line == ":help":
+        return ["let x = 2 + 3", "expressions: + - * / % and parentheses", ":vars :history :reset :quit"]
+    if line == ":vars":
+        let output = []
+        for name in sorted(session["env"].keys()):
+            output.append(name + " = " + str(session["env"][name]))
+        if len(output) == 0:
+            output.append("(no variables)")
+        return output
+    if line == ":history":
+        let output = []
+        let number = 1
+        for entry in session["history"]:
+            output.append(str(number) + ": " + entry)
+            number = number + 1
+        return output
+    if line == ":reset":
+        session["env"] = {}
+        return ["environment reset"]
+    if line in (":quit", ":exit", ":q"):
+        session["running"] = false
+        return ["bye"]
+    if line.startswith("let ") or line.startswith("var "):
+        let assignment = line.split(" ", 1)[1]
+        if "=" not in assignment:
+            return ["Error: expected name = expression"]
+        let pair = assignment.split("=", 1)
+        let name = pair[0].strip()
+        if not name.isidentifier():
+            return ["Error: invalid variable name " + name]
+        try:
+            let value = evaluate(pair[1], session["env"])
+            session["env"][name] = value
+            return [name + " = " + str(value)]
+        except Exception as error:
+            return ["Error: " + str(error)]
+    if line.startswith("print(") and line.endswith(")"):
+        line = line[6:-1]
+    try:
+        return [str(evaluate(line, session["env"]))]
+    except Exception as error:
+        return ["Error: " + str(error)]
+
+fn feed(session, line) -> list:
+    let trimmed = line.strip()
+    if len(session["buffer"]) == 0 and trimmed.startswith(":"):
+        return execute(session, trimmed)
+    session["buffer"].append(line)
+    let source = "\n".join(session["buffer"])
+    if is_incomplete(source):
+        return []
+    session["buffer"] = []
+    return execute(session, source)
+
+fn run_lines(lines) -> list:
+    let session = new_session()
+    let output = []
+    for line in lines:
+        for message in feed(session, line):
+            output.append(message)
+    if len(session["buffer"]) > 0:
+        for message in execute(session, " ".join(session["buffer"])):
+            output.append(message)
+        session["buffer"] = []
+    return {"output": output, "session": session}
+
+fn run_interactive() -> i32:
+    let session = new_session()
+    while session["running"]:
+        let prompt = ".. " if len(session["buffer"]) > 0 else ">> "
+        let line = input(prompt)
+        for message in feed(session, line):
+            print(message)
+    return 0
+
+fn main() -> i32:
+    let session = new_session()
+    assert feed(session, "let answer = 2 + 3 * 4") == ["answer = 14"]
+    assert feed(session, "answer / 2") == ["7.0"]
+    assert feed(session, "let greeting = \"hello\"") == ["greeting = hello"]
+    assert feed(session, "greeting + \"!\"") == ["hello!"]
+    assert feed(session, "missing + 1")[0].startswith("Error:")
+    assert feed(session, "answer +") == []
+    assert feed(session, "2") == ["16"]
+    assert feed(session, "(3 * 2)") == ["6"]
+    assert feed(session, ":vars") == ["answer = 14", "greeting = hello"]
+    assert feed(session, ":reset") == ["environment reset"]
+    assert feed(session, "answer") [0].startswith("Error:")
+    let transcript = run_lines(["let x = 3", "(", "x +", "2", ")"])
+    assert transcript["output"][0] == "x = 3"
+    assert transcript["output"][1] == "5"
+    assert len(transcript["session"]["history"]) == 2
+    print("WHISP2_080_R2_OK")
+    return 0

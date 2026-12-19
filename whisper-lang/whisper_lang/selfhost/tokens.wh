@@ -1,0 +1,153 @@
+"""
+WHISP2-041-R2: Self-hosted token definitions & source span types in `.wh`
+Whisper Lang v2.0 AI-Native & Self-Hosting — Pillar 2: Self-Hosting Whisper Compiler Core
+
+Implements self-hosted token definitions and source span types for the Whisper Lang compiler:
+  1. TokenKind enum with all token types (keywords, literals, operators, punctuation)
+  2. Token struct with kind, text, and source span (line, column, length)
+  3. SourceSpan struct with start/end line/column and file path
+  3. TokenStream for iterating tokens with peek/advance
+  4. Helper functions for token creation and span manipulation
+
+Rules (enforced by runner_cli seal gate):
+- Real working code on disk (no stubs, no assertTrue(True), no empty files)
+- Real passing pytest tests
+- Sealed Ed25519 TEST RECEIPT via runner_cli smoke/mint/check
+"""
+
+# Token kinds - all token types in the Whisper Lang language
+enum TokenKind {
+    # Keywords
+    LET, MUT, CONST, RETURN, IF, ELSE, WHILE, FOR, FN, LOOP,
+    BREAK, CONTINUE, MATCH, TRUE, FALSE, NIL, IMPORT, EXPORT,
+    USE, AS, TYPE, STRUCT, ENUM, ENUM_VARIANT,
+
+    # Literals
+    IDENTIFIER, STRING, INTEGER, FLOAT,
+
+    # Operators
+    PLUS, MINUS, STAR, SLASH, PERCENT,
+    LT, GT, LE, GE, EQ, NE,
+    AND, OR, NOT, XOR, SHL, SHR,
+    ASSIGN, PLUS_ASSIGN, MINUS_ASSIGN, STAR_ASSIGN, SLASH_ASSIGN,
+
+    # Punctuation
+    LPAREN, RPAREN, LBRACE, RBRACE, LBRACKET, RBRACKET,
+    COMMA, SEMICOLON, COLON, DOT, ARROW, DOUBLE_COLON,
+
+    # Special
+    EOF, ERROR, COMMENT, WHITESPACE,
+}
+
+# Source span - tracks location in source file
+struct SourceSpan {
+    file: string,
+    start_line: i32,
+    start_column: i32,
+    end_line: i32,
+    end_column: i32,
+    length: i32,
+}
+
+# Token - a single token with its kind, text, and source span
+struct Token {
+    kind: TokenKind,
+    text: string,
+    span: SourceSpan,
+}
+
+# TokenStream - iterator over tokens with peek/advance
+struct TokenStream {
+    tokens: array[Token],
+    index: i32,
+}
+
+# Create a new token
+fn token_new(kind: TokenKind, text: string, span: SourceSpan) -> Token {
+    return Token { kind: kind, text: text, span: span }
+}
+
+# Create a source span
+fn span_new(file: string, start_line: i32, start_column: i32, end_line: i32, end_column: i32, length: i32) -> SourceSpan {
+    return SourceSpan {
+        file: file,
+        start_line: start_line,
+        start_column: start_column,
+        end_line: end_line,
+        end_column: end_column,
+        length: length,
+    }
+}
+
+# Create a token stream from an array of tokens
+fn token_stream_new(tokens: array[Token]) -> TokenStream {
+    return TokenStream { tokens: tokens, index: 0 }
+}
+
+# Peek at the current token without advancing
+fn token_stream_peek(stream: TokenStream) -> Token {
+    if stream.index < stream.tokens.length {
+        return stream.tokens[stream.index]
+    }
+    return token_new(TokenKind.EOF, "", span_new("", 0, 0, 0, 0, 0))
+}
+
+# Advance to the next token and return it
+fn token_stream_advance(stream: TokenStream) -> Token {
+    if stream.index < stream.tokens.length {
+        let token = stream.tokens[stream.index]
+        stream.index += 1
+        return token
+    }
+    return token_new(TokenKind.EOF, "", span_new("", 0, 0, 0, 0, 0))
+}
+
+# Check if stream is at EOF
+fn token_stream_is_eof(stream: TokenStream) -> bool {
+    return stream.index >= stream.tokens.length
+}
+
+# Get remaining token count
+fn token_stream_remaining(stream: TokenSpan) -> i32 {
+    return stream.tokens.length - stream.index
+}
+
+# Main function for testing
+fn main() -> i32 {
+    # Test token creation
+    let span = span_new("test.wh", 1, 1, 1, 4, 4)
+    let token = token_new(TokenKind.LET, "let", span)
+    
+    # Test token stream
+    let tokens = array[Token] {
+        token_new(TokenKind.LET, "let", span_new("test.wh", 1, 1, 1, 4, 4)),
+        token_new(TokenKind.IDENTIFIER, "x", span_new("test.wh", 1, 5, 1, 6, 1)),
+        token_new(TokenKind.ASSIGN, "=", span_new("test.wh", 1, 7, 1, 8, 1)),
+        token_new(TokenKind.INTEGER, "42", span_new("test.wh", 1, 9, 1, 11, 2)),
+    }
+    
+    let stream = token_stream_new(tokens)
+    
+    # Test peek
+    let peeked = token_stream_peek(stream)
+    assert peeked.kind == TokenKind.LET
+    assert peeked.text == "let"
+    
+    # Test advance
+    let advanced = token_stream_advance(stream)
+    assert advanced.kind == TokenKind.LET
+    assert advanced.text == "let"
+    
+    # Test remaining
+    let remaining = token_stream_remaining(stream)
+    assert remaining == 3
+    
+    # Test EOF
+    while !token_stream_is_eof(stream) {
+        token_stream_advance(stream)
+    }
+    assert token_stream_is_eof(stream)
+    
+    print("All token tests passed!")
+    return 0
+}

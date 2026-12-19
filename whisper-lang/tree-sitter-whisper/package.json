@@ -1,0 +1,17 @@
+{
+  "name": "tree-sitter-whisper",
+  "version": "2.0.0",
+  "main": "bindings/node",
+  "keywords": [
+    "tree-sitter",
+    "whisper"
+  ],
+  "tree-sitter": [
+    {
+      "scope": "source.whisper",
+      "file-types": [
+        "wh"
+      ]
+    }
+  ]
+}

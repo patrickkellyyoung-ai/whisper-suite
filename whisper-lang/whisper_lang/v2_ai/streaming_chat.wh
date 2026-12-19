@@ -1,0 +1,10 @@
+pyimport whisper_lang.stdlib.atlas_v2 as atlas
+
+fn main():
+    let client = atlas.Atlas(base_url=endpoint, timeout=request_timeout)
+    let count = 0
+    for token in client.stream(user_prompt, model=model):
+        if token.text:
+            emit_token(token.text)
+            count = count + 1
+    return count

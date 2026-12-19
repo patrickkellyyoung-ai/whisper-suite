@@ -1,0 +1,11 @@
+# Compute benchmark for `whisper bench --native` (VM vs compiled native .exe)
+fun sum_squares(n: Int) -> Int:
+    var acc: Int = 0
+    for i in 1..n:
+        acc += i * i
+    return acc
+
+fun main():
+    let total = sum_squares(2000000)
+    assert total == 2666664666667000000
+    print(total)

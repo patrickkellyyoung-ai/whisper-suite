@@ -173,6 +173,11 @@ class BackendRegistry:
         self.register(CpuNativeBackend())
         self.register(NativeCudaBackend())
         self.register(probe_torch_cuda())
+        try:
+            from atlas.native.cutover.native_backend_plugin import NativeBackendPlugin
+            self.register(NativeBackendPlugin(), replace=True)
+        except Exception:
+            pass
         return self
 
 

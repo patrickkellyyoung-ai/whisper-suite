@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whisper IDE — Standalone Shell</title>
+  <style>
+    :root {
+      --bg: #0f111a;
+      --panel: #161926;
+      --border: #262b3d;
+      --text: #e2e8f0;
+      --muted: #8b95b0;
+      --accent: #7c3aed;
+      --ok: #10b981;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      grid-template-rows: 48px 1fr 180px;
+      height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    header .brand { font-weight: 700; letter-spacing: 0.3px; }
+    header .actions { display: flex; gap: 8px; align-items: center; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary { background: #262b3d; }
+    main {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 0;
+    }
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 12px;
+      overflow: auto;
+    }
+    aside h3 { margin: 0 0 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+    #file-list, .whisper-project-tree { list-style: none; padding: 0; margin: 0; }
+    .whisper-project-tree ul { list-style: none; margin: 3px 0 3px 10px; padding-left: 8px; border-left: 1px solid var(--border); }
+    .whisper-project-tree li {
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+    .whisper-project-tree li button { width: 100%; text-align: left; background: transparent; padding: 3px; font: inherit; }
+    .whisper-project-tree li button:hover, .whisper-project-tree li button[aria-current="page"] { background: #23283b; }
+    .tree-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .tree-actions button { padding: 4px 7px; font-size: 11px; }
+    #editor {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 0;
+      padding: 16px;
+      resize: none;
+      outline: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    footer {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+    .status-ok { color: var(--ok); }
+    .status-err { color: var(--err); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Whisper IDE <span style="color:var(--muted);font-weight:400;">(Standalone Shell — External CLI/LSP)</span></div>
+    <div class="actions">
+      <span id="lsp-status" class="status-err">LSP: Disconnected</span>
+      <button class="secondary" id="btn-check">Check (whisper check)</button>
+      <button class="secondary" id="btn-fmt">Format (whisper fmt)</button>
+      <button id="btn-run">Run (whisper run)</button>
+      <span id="debug-controls"></span>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <h3>Workspace Files</h3>
+      <div class="tree-actions" aria-label="Project file actions">
+        <button class="secondary" id="tree-new-file" type="button">New file</button>
+        <button class="secondary" id="tree-new-folder" type="button">New folder</button>
+        <button class="secondary" id="tree-rename" type="button">Rename</button>
+        <button class="secondary" id="tree-delete" type="button">Delete</button>
+      </div>
+      <div id="file-list" aria-label="Project files"></div>
+    </aside>
+    <textarea id="editor" spellcheck="false">fn main() -> i64 {
+    let x = 40 + 2
+    return x
+}
+</textarea>
+  </main>
+  <footer>
+    <div id="output">Ready. Connect to external Whisper CLI/LSP bridge at ws://127.0.0.1:9257 or http://127.0.0.1:9258.</div>
+  </footer>
+
+  <script src="./js/explorer.js"></script>
+  <script type="module">
+    import {InlineDiagnostics, diagnosticsFromCheck} from "./js/inline_diag.js";
+    (function () {
+      const BRIDGE_HTTP = window.WHISPER_BRIDGE_HTTP || "http://127.0.0.1:9258";
+      const BRIDGE_WS = window.WHISPER_BRIDGE_WS || "ws://127.0.0.1:9257";
+      const editor = document.getElementById("editor");
+      const output = document.getElementById("output");
+      const lspStatus = document.getElementById("lsp-status");
+      const fileList = document.getElementById("file-list");
+      let activeFile = "main.wh";
+      let ws = null;
+      let savedFiles = null;
+      try {
+        const candidate = JSON.parse(window.localStorage.getItem("whisper-project-files") || "null");
+        if (Array.isArray(candidate)) savedFiles = candidate;
+      } catch (_) { /* Fall back to the sample workspace if storage is malformed. */ }
+      if (savedFiles && savedFiles.length && savedFiles[0] && typeof savedFiles[0].path === "string") {
+        activeFile = savedFiles[0].path;
+        editor.value = typeof savedFiles[0].content === "string" ? savedFiles[0].content : "";
+      }
+      const projectTree = new WhisperExplorer.ProjectFileTree(savedFiles || [
+        { path: "main.wh", content: editor.value }, { path: "lib.wh", content: "" },
+      ]);
+      projectTree.onChange = ({ files }) => {
+        try { window.localStorage.setItem("whisper-project-files", JSON.stringify(files)); }
+        catch (_) { /* Keep the active in-memory project when browser storage is full. */ }
+      };
+      const inlineDiagnostics = new InlineDiagnostics(editor, {uri: activeFile});
+      import("./js/debug_controls.js").then(({DebugControls, httpDebugTransport}) => {
+        window.whisperDebugControls = new DebugControls(document.getElementById("debug-controls"), {
+          transport: httpDebugTransport(BRIDGE_HTTP), source: () => editor.value,
+        });
+      }).catch(error => log(`Debugger controls unavailable: ${error.message}`, true));
+      projectTree.mount(fileList, { onSelect: (path, content) => {
+        activeFile = path;
+        editor.value = content;
+        inlineDiagnostics.setDocument(activeFile, editor.value);
+        log(`Opened ${activeFile}`, false);
+      } });
+      editor.addEventListener("input", () => {
+        if (projectTree.files.has(activeFile)) projectTree.writeFile(activeFile, editor.value);
+      });
+      window.addEventListener("whisper:diagnostics", event => {
+        try {
+          inlineDiagnostics.applyDiagnostics(event.detail);
+        } catch (error) {
+          log(`Invalid diagnostic payload: ${error.message}`, true);
+        }
+      });
+
+      function log(msg, isError) {
+        const line = document.createElement("div");
+        line.className = isError ? "status-err" : "status-ok";
+        line.textContent = msg;
+        output.appendChild(line);
+        output.scrollTop = output.scrollHeight;
+      }
+
+      async function invokeCli(subcommand) {
+        output.textContent = "";
+        log(`$ whisper ${subcommand} ${activeFile}`);
+        try {
+          if (subcommand === "check") {
+            const uri = activeFile;
+            const version = inlineDiagnostics.version;
+            const res = await fetch(`${BRIDGE_HTTP}/api/check`, {
+              method: "POST", headers: {"Content-Type": "application/json"},
+              body: JSON.stringify({source: editor.value}),
+            });
+            if (!res.ok) throw new Error(`Check bridge returned HTTP ${res.status}`);
+            const data = await res.json();
+            inlineDiagnostics.applyDiagnostics({uri, version, diagnostics: diagnosticsFromCheck(data.errors)});
+            for (const error of data.errors) log(error, true);
+            if (data.ok) log("Check passed.", false);
+            return;
+          }
+          const res = await fetch(`${BRIDGE_HTTP}/api/cli`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ command: subcommand, file: activeFile, source: editor.value }),
+          });
+          const data = await res.json();
+          if (data.stdout) log(data.stdout, false);
+          if (data.stderr) log(data.stderr, true);
+        } catch (err) {
+          log(`Bridge unavailable (${err.message}). Start whisper-ide-bridge to invoke standalone whisper CLI.`, true);
+        }
+      }
+
+      function connectLsp() {
+        try {
+          ws = new WebSocket(BRIDGE_WS);
+          ws.onopen = () => {
+            lspStatus.textContent = "LSP: Connected";
+            lspStatus.className = "status-ok";
+          };
+          ws.onclose = () => {
+            lspStatus.textContent = "LSP: Disconnected";
+            lspStatus.className = "status-err";
+          };
+          ws.onmessage = (ev) => {
+            log(`[LSP] ${ev.data}`, false);
+          };
+        } catch (_) {
+          lspStatus.textContent = "LSP: Disconnected";
+          lspStatus.className = "status-err";
+        }
+      }
+
+      function askPath(label, value) {
+        const answer = window.prompt(label, value);
+        return answer === null ? null : answer.trim();
+      }
+      document.getElementById("tree-new-file").addEventListener("click", () => {
+        const path = askPath("New relative file path:", "src/main.wh");
+        if (!path) return;
+        try {
+          projectTree.createFile(path, "");
+          activeFile = path;
+          editor.value = "";
+          inlineDiagnostics.setDocument(activeFile, editor.value);
+          log(`Created ${path}`, false);
+        } catch (error) { log(error.message, true); }
+      });
+      document.getElementById("tree-new-folder").addEventListener("click", () => {
+        const path = askPath("New relative folder path:", "src");
+        if (!path) return;
+        try { projectTree.createDirectory(path); log(`Created folder ${path}`, false); }
+        catch (error) { log(error.message, true); }
+      });
+      document.getElementById("tree-rename").addEventListener("click", () => {
+        const path = projectTree.selectedPath;
+        if (!path) return log("Select a file or folder first.", true);
+        const name = askPath("Rename to:", path.split("/").pop());
+        if (!name) return;
+        try {
+          const renamed = projectTree.rename(path, name);
+          if (activeFile === path) activeFile = renamed;
+          log(`Renamed to ${renamed}`, false);
+        } catch (error) { log(error.message, true); }
+      });
+      document.getElementById("tree-delete").addEventListener("click", () => {
+        const path = projectTree.selectedPath;
+        if (!path) return log("Select a file or folder first.", true);
+        if (!window.confirm(`Delete ${path} and all children?`)) return;
+        try {
+          projectTree.delete(path, { recursive: true });
+          if (activeFile === path || activeFile.startsWith(`${path}/`)) {
+            activeFile = projectTree.snapshot()[0]?.path || "";
+            editor.value = activeFile ? projectTree.readFile(activeFile) : "";
+            inlineDiagnostics.setDocument(activeFile, editor.value);
+          }
+          log(`Deleted ${path}`, false);
+        } catch (error) { log(error.message, true); }
+      });
+
+      document.getElementById("btn-check").addEventListener("click", () => invokeCli("check"));
+      document.getElementById("btn-fmt").addEventListener("click", () => invokeCli("fmt"));
+      document.getElementById("btn-run").addEventListener("click", () => invokeCli("run"));
+
+      connectLsp();
+    })();
+  </script>
+</body>
+</html>

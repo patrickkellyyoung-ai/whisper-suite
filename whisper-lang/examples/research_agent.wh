@@ -1,0 +1,16 @@
+# Standalone: python scripts\run_research_agent.py --database notes.db --endpoint http://127.0.0.1:8080/ask --question "Remember this research note"
+# The example host applies real @tool decorators; the core parser lacks decorator syntax.
+# Tool bodies execute in Whisper against a real std.kv store bound as memory.
+# Keys must use the research: namespace. Each tool write commits independently.
+
+@tool
+fn remember_note(key: str, value: str) -> str:
+    memory.put(key, value)
+    return memory.get(key)
+
+@tool
+fn recall_note(key: str) -> str:
+    return memory.get(key)
+
+fn main(agent, question: str) -> str:
+    return agent.run(question)

@@ -1,0 +1,105 @@
+# Whisper Ecosystem Mission Control — written 100% in Whisper Lang (.wh)
+# Pulls live telemetry from Whisper ATLAS, Whisper APEX & the Swarm Agora,
+# renders a terminal report, and generates a sleek interactive HTML dashboard!
+
+pyimport sqlite3
+pyimport urllib.request as urlreq
+pyimport pathlib
+import json
+
+type ServiceStatus:
+    name: String
+    url: String
+    online: Bool
+    detail: String
+
+fun probe_url(url: String) -> Result<String, String>:
+    let res = py_try(lambda: urlreq.urlopen(url, timeout=2).read().decode("utf-8"))
+    return res
+
+fun format_gb(num_bytes: Int) -> Float:
+    return round(num_bytes / 1000000000.0, 2)
+
+fun main():
+    print("============================================================")
+    print("   WHISPER ECOSYSTEM MISSION CONTROL  (built in .wh!)")
+    print("============================================================")
+
+    # 1. Live Whisper ATLAS telemetry
+    let atlas_res = probe_url("http://127.0.0.1:11435/v1/atlas/models")
+    var atlas_models = []
+    var total_bytes = 0
+    var atlas_status = ServiceStatus("Whisper ATLAS", "http://127.0.0.1:11435", false, "offline")
+    if atlas_res.is_ok():
+        let payload = json.loads(atlas_res.unwrap())
+        atlas_models = payload["models"]
+        for m in atlas_models:
+            total_bytes += m["size_bytes"]
+        let gb = format_gb(total_bytes)
+        let n_models = len(atlas_models)
+        atlas_status = ServiceStatus("Whisper ATLAS", "http://127.0.0.1:11435", true, f"{n_models} zero-copy models ({gb} GB saved vs Ollama!)")
+
+    # 2. Live Whisper APEX telemetry
+    let apex_res = probe_url("http://127.0.0.1:11436/health")
+    var apex_status = ServiceStatus("Whisper APEX", "http://127.0.0.1:11436", false, "offline")
+    if apex_res.is_ok():
+        apex_status = ServiceStatus("Whisper APEX", "http://127.0.0.1:11436", true, "Studio live (22 power tools + Persona Studio)")
+
+    # 3. Real Agora completion counts (read-only snapshot)
+    let db = sqlite3.connect("file:C:/Users/Kelly/Desktop/Projects/swarm_agora/agora.db?mode=ro&immutable=1", uri=true)
+    let whisp_done = db.execute("SELECT COUNT(*) FROM bounties WHERE id GLOB 'WHISP-[0-9][0-9][0-9]' AND status='COMPLETED'").fetchone()[0]
+    let apex_done = db.execute("SELECT COUNT(*) FROM bounties WHERE id GLOB 'APEX-[0-9][0-9][0-9]' AND status='COMPLETED'").fetchone()[0]
+    let atlas_done = db.execute("SELECT COUNT(*) FROM bounties WHERE id GLOB 'ATLAS-[0-9][0-9][0-9]' AND status='COMPLETED'").fetchone()[0]
+    db.close()
+
+    let grand_total = whisp_done + apex_done + atlas_done
+    print("  [ATLAS] {atlas_status.detail}")
+    print("  [APEX]  {apex_status.detail}")
+    print("  [SWARM] {grand_total} tickets shipped: ATLAS {atlas_done} | APEX {apex_done} | Whisper Lang {whisp_done}")
+
+    # 4. Generate a sleek dark-mode HTML dashboard straight from Whisper
+    var model_rows = ""
+    for m in atlas_models:
+        let alias = m["alias"]
+        let fmt = m["format"]
+        let sz = format_gb(m["size_bytes"])
+        model_rows += f"<tr><td><code>{alias}</code></td><td>{fmt}</td><td>{sz} GB</td><td class='ok'>0 B copied</td></tr>\n"
+
+    let total_gb = format_gb(total_bytes)
+    let atlas_badge = "ONLINE" if atlas_status.online else "OFFLINE"
+    let apex_badge = "ONLINE" if apex_status.online else "OFFLINE"
+
+    let html = (
+        "<!doctype html><html><head><meta charset='utf-8'><title>Whisper Mission Control</title>"
+        "<style>"
+        "body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:#0b0d17;color:#e6edf3;padding:32px}"
+        "h1{margin:0 0 6px;font-size:28px;background:linear-gradient(90deg,#a855f7,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}"
+        ".sub{color:#8b949e;margin-bottom:24px}"
+        ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:28px}"
+        ".card{background:#141829;border:1px solid #262c45;border-radius:14px;padding:18px}"
+        ".num{font-size:32px;font-weight:700;color:#38bdf8;margin:6px 0}"
+        ".pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#133a27;color:#4ade80}"
+        "table{width:100%;border-collapse:collapse;background:#141829;border-radius:14px;overflow:hidden}"
+        "th,td{padding:12px 16px;text-align:left;border-bottom:1px solid #222840}"
+        "th{background:#1b2038;color:#9ca3af;font-size:12px;text-transform:uppercase}"
+        ".ok{color:#4ade80;font-weight:600}"
+        "a{color:#38bdf8;text-decoration:none}"
+        "</style></head><body>"
+        "<h1>Whisper Ecosystem Mission Control</h1>"
+        "<div class='sub'>Generated live by <code>examples/whisper_command_center.wh</code> running on Whisper Lang v0.3</div>"
+        "<div class='grid'>"
+        f"<div class='card'><div>Whisper ATLAS</div><div class='num'>{total_gb} GB</div><span class='pill'>{atlas_badge}</span> · <a href='http://127.0.0.1:11435' target='_blank'>Open Dashboard</a></div>"
+        f"<div class='card'><div>Whisper APEX</div><div class='num'>22 Tools</div><span class='pill'>{apex_badge}</span> · <a href='http://127.0.0.1:11436' target='_blank'>Open Studio</a></div>"
+        f"<div class='card'><div>Total Shipped</div><div class='num'>{grand_total}</div><div>ATLAS {atlas_done} · APEX {apex_done} · Lang {whisp_done}</div></div>"
+        f"<div class='card'><div>Disk Saved vs Ollama</div><div class='num'>{total_gb} GB</div><div class='ok'>0 bytes duplicated</div></div>"
+        "</div>"
+        "<table><thead><tr><th>Registered Model</th><th>Format</th><th>Size on Disk</th><th>Extra Copies</th></tr></thead>"
+        f"<tbody>{model_rows}</tbody></table>"
+        "</body></html>"
+    )
+
+    let out_file = pathlib.Path(r"C:\Users\Kelly\Desktop\Projects\whisper_lang\whisper_mission_control.html")
+    out_file.write_text(html, encoding="utf-8")
+    print("  [HTML]  Dashboard written -> {out_file}")
+    print("============================================================")
+    return 0

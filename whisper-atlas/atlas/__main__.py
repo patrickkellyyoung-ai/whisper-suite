@@ -11,6 +11,7 @@ Subcommands:
     atlas list                    list registered models
     atlas status                  show live runtime/hardware status
     atlas chat [ARGS...]          interactive terminal chat
+    atlas compress PATH --output PATH  lossless BF16 Safetensors archive
 """
 from __future__ import annotations
 
@@ -44,6 +45,21 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("chat", help="interactive terminal chat (needs the chat client module)")
     c.add_argument("args", nargs=argparse.REMAINDER)
 
+    compression = sub.add_parser("compress", help="lossless BF16 Safetensors compression/decompression")
+    compression.add_argument("args", nargs=argparse.REMAINDER)
+
+    silicon = sub.add_parser("silicon", help="select and verify a live compute backend")
+    # Backend-specific options are parsed by cli_backends.main only when the
+    # silicon command is invoked. Building generic help/version must not import
+    # optional PyTorch/CUDA modules.
+    silicon.add_argument("args", nargs=argparse.REMAINDER)
+
+    v3s = sub.add_parser("v3-status", help="show Whisper ATLAS v3.0 Zero-Wrapper native engine status")
+    v3s.add_argument("args", nargs=argparse.REMAINDER)
+
+    v3 = sub.add_parser("v3", help="run Whisper ATLAS v3.0 native CLI commands")
+    v3.add_argument("args", nargs=argparse.REMAINDER)
+
     for name, help_text in (
         ("discover", "scan directories for GGUF / Safetensors models"),
         ("register", "register an existing model without copying weights"),
@@ -61,6 +77,25 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     raw_argv = list(sys.argv[1:] if argv is None else argv)
     if raw_argv:
         cmd0 = raw_argv[0]
+        if cmd0 == "compress":
+            from atlas.silicon.cli_compress import main as compress_main
+            return compress_main(raw_argv[1:])
+        if cmd0 == "silicon":
+            if len(raw_argv) > 1 and raw_argv[1] == "perf":
+                from atlas.silicon.api_perf_toggles import main as perf_main
+                return perf_main(raw_argv[2:])
+            from atlas.silicon.cli_backends import main as silicon_main
+            return silicon_main(raw_argv[1:])
+        if cmd0 == "v3-status":
+            from atlas.native import AtlasV3Engine
+            from atlas.backends.registry import default_registry
+            payload = AtlasV3Engine().status()
+            payload["registered_backends"] = default_registry().names()
+            print(json.dumps(payload, indent=2))
+            return 0
+        if cmd0 == "v3":
+            from atlas.native.cutover.atlas_v3_cli import main as v3_cli_main
+            return int(v3_cli_main(raw_argv[1:]) or 0)
         if cmd0 == "serve":
             from atlas.api.app import main as serve_main
             return int(serve_main(raw_argv[1:]) or 0)

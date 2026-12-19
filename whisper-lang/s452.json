@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke-7a4119e663a3",
+  "kind": "smoke",
+  "argv": [
+    "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\backup_lib.py"
+  ],
+  "command": "C:\\Users\\Kelly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\backup_lib.py",
+  "cwd": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib",
+  "returncode": 0,
+  "passed": true,
+  "timed_out": false,
+  "duration_s": 0.153,
+  "expect_token": "WHISP-452 PASS",
+  "token_present": true,
+  "output": "v1 files: 3 bytes written: 44\nv2 unchanged: 3 bytes written: 0\nv3 changed: 1 bytes written: 8\nverify: {'ok': True, 'checked': 3, 'missing': [], 'corrupt': [], 'reason': ''}\nsnapshots: ['v1', 'v2', 'v3']\nrestored: ['README.md', 'app.wh', 'docs/notes.txt']\ncontent matches: True\nWHISP-452 PASS\n",
+  "output_sha256": "264085d9a18c9f97e2a34fbe4439403595b3b1d5c6971bff0b20fe9abce9d25f",
+  "output_tail": "v1 files: 3 bytes written: 44\nv2 unchanged: 3 bytes written: 0\nv3 changed: 1 bytes written: 8\nverify: {'ok': True, 'checked': 3, 'missing': [], 'corrupt': [], 'reason': ''}\nsnapshots: ['v1', 'v2', 'v3']\nrestored: ['README.md', 'app.wh', 'docs/notes.txt']\ncontent matches: True\nWHISP-452 PASS",
+  "deliverable": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\backup_lib.py",
+  "deliverable_info": {
+    "path": "C:\\Users\\Kelly\\Desktop\\Projects\\whisper_lang\\whisper_lang\\stdlib\\backup_lib.py",
+    "sha256": "4fc4edca8f9225ff6505bb2f07df30211916b381f7a3985bdc89d1de8bb33baf",
+    "bytes": 15664
+  },
+  "created_at": "2026-12-12 18:47:05"
+}

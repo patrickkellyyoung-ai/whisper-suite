@@ -1,0 +1,19 @@
+import atlas
+
+shader wgsl {
+    @group(0) @binding(0) var<storage, read> measurements: array<i32>;
+    @group(0) @binding(1) var<storage, read_write> total: i32;
+
+    @compute @workgroup_size(1)
+    fn summarize() {
+        var sum = 0i;
+        for (var index = 0u; index < arrayLength(&measurements); index++) {
+            sum += measurements[index];
+        }
+        total = sum;
+    }
+}
+
+fn main():
+    let total = gpu_total()
+    return atlas.infer(model, "Summarize this GPU result. Measurement total: " + str(total))

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import math
+import threading
 from typing import Any
 
 import torch
@@ -142,6 +143,8 @@ class TorchCudaModel:
         if config:
             cfg.update(config)
         self.config = cfg
+        self._kv_stats_lock = threading.Lock()
+        self._kv_requests: dict[int, dict[str, int]] = {}
         self._scales = self._extract_scales(source)
         infos = {t.name: t for t in source.list_tensors()}
         self._has_qkv_bias = "model.layers.0.self_attn.q_proj.bias" in infos
@@ -280,28 +283,62 @@ class TorchCudaModel:
             stops.update(int(x) for x in eos)
 
         idx = torch.tensor([list(prompt)], dtype=torch.long, device=self.device)
+        request_id = id(idx)
         logits, past_kv = self.module(idx, past_kv=[])
-        for _ in range(max_tokens):
-            step_logits = logits[0, -1].to(torch.float32)
-            if temperature and temperature > 1e-5:
-                probs = torch.softmax(step_logits / float(temperature), dim=-1)
-                if 0.0 < top_p < 1.0:
-                    sorted_probs, sorted_idx = torch.sort(probs, descending=True)
-                    cdf = torch.cumsum(sorted_probs, dim=-1)
-                    mask = cdf - sorted_probs > top_p
-                    sorted_probs[mask] = 0.0
-                    sorted_probs = sorted_probs / sorted_probs.sum().clamp_min(1e-12)
-                    choice = torch.multinomial(sorted_probs, num_samples=1)
-                    nxt = int(sorted_idx[choice].item())
+        self._update_kv_snapshot(request_id, len(prompt), past_kv)
+        try:
+            for _ in range(max_tokens):
+                step_logits = logits[0, -1].to(torch.float32)
+                if temperature and temperature > 1e-5:
+                    probs = torch.softmax(step_logits / float(temperature), dim=-1)
+                    if 0.0 < top_p < 1.0:
+                        sorted_probs, sorted_idx = torch.sort(probs, descending=True)
+                        cdf = torch.cumsum(sorted_probs, dim=-1)
+                        mask = cdf - sorted_probs > top_p
+                        sorted_probs[mask] = 0.0
+                        sorted_probs = sorted_probs / sorted_probs.sum().clamp_min(1e-12)
+                        choice = torch.multinomial(sorted_probs, num_samples=1)
+                        nxt = int(sorted_idx[choice].item())
+                    else:
+                        nxt = int(torch.multinomial(probs, num_samples=1).item())
                 else:
-                    nxt = int(torch.multinomial(probs, num_samples=1).item())
-            else:
-                nxt = int(torch.argmax(step_logits).item())
-            if nxt in stops:
-                break
-            yield nxt
-            next_idx = torch.tensor([[nxt]], dtype=torch.long, device=self.device)
-            logits, past_kv = self.module(next_idx, past_kv=past_kv)
+                    nxt = int(torch.argmax(step_logits).item())
+                if nxt in stops:
+                    break
+                yield nxt
+                next_idx = torch.tensor([[nxt]], dtype=torch.long, device=self.device)
+                logits, past_kv = self.module(next_idx, past_kv=past_kv)
+                self._update_kv_snapshot(request_id, len(prompt) + _ + 1, past_kv)
+        finally:
+            with self._kv_stats_lock:
+                self._kv_requests.pop(request_id, None)
+
+    @staticmethod
+    def _kv_bytes(past_kv: Any) -> int:
+        if isinstance(past_kv, torch.Tensor):
+            return past_kv.numel() * past_kv.element_size()
+        if isinstance(past_kv, (tuple, list)):
+            return sum(TorchCudaModel._kv_bytes(item) for item in past_kv)
+        if isinstance(past_kv, dict):
+            return sum(TorchCudaModel._kv_bytes(item) for item in past_kv.values())
+        return 0
+
+    def _update_kv_snapshot(self, request_id: int, tokens: int, past_kv: Any) -> None:
+        stats = {"allocated_bytes": self._kv_bytes(past_kv), "sequence_tokens": int(tokens)}
+        with self._kv_stats_lock:
+            self._kv_requests[request_id] = stats
+
+    def kv_cache_snapshot(self) -> dict[str, int | str]:
+        """Report actual live KV tensors created by in-flight generation calls."""
+        with self._kv_stats_lock:
+            requests = list(self._kv_requests.values())
+        return {
+            "status": "active" if requests else "idle",
+            "active_requests": len(requests),
+            "allocated_bytes": sum(item["allocated_bytes"] for item in requests),
+            "sequence_tokens": max((item["sequence_tokens"] for item in requests), default=0),
+            "context_limit": int(self.config.get("max_position_embeddings", 0) or 0),
+        }
 
     @classmethod
     def from_source(cls, source: TensorSource, config: dict[str, Any] | None = None,

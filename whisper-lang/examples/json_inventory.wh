@@ -1,0 +1,31 @@
+struct Item {
+    sku: str,
+    qty: i64,
+    price_cents: i64,
+}
+
+fn validate_item(item: Item) -> Result<Item, str> {
+    if item.qty < 0 {
+        return Err("negative quantity")
+    }
+    if item.price_cents < 0 {
+        return Err("negative price")
+    }
+    return Ok(item)
+}
+
+fn total_value(items: List<Item>) -> i64 {
+    let total = 0
+    for item in items {
+        total = total + (item.qty * item.price_cents)
+    }
+    return total
+}
+
+fn main() -> i64 {
+    let items = [
+        Item { sku: "WH-001", qty: 3, price_cents: 1200 },
+        Item { sku: "WH-002", qty: 2, price_cents: 2500 },
+    ]
+    return total_value(items)
+}

@@ -1,0 +1,72 @@
+// Self-Hosted Dead-Code Elimination & Constant-Folding Pass (WHISP2-053-R2)
+// Operates on Whisper IR (WHIR) instruction lists:
+//   ["const", dst, value]
+//   ["add"|"sub"|"mul"|"div", dst, lhs, rhs]
+//   ["ret", reg]
+
+fn fold_binary(op: str, a: int, b: int) -> int {
+    if op == "add" { return a + b; }
+    if op == "sub" { return a - b; }
+    if op == "mul" { return a * b; }
+    if op == "div" && b != 0 { return a / b; }
+    return 0;
+}
+
+fn constant_fold(instrs: list) -> list {
+    let consts = {};
+    let out = [];
+    for inst in instrs {
+        let op = inst[0];
+        if op == "const" {
+            consts[inst[1]] = inst[2];
+            out.push(inst);
+        } else if (op == "add" || op == "sub" || op == "mul" || op == "div") {
+            let lhs = inst[2];
+            let rhs = inst[3];
+            if lhs in consts && rhs in consts && (op != "div" || consts[rhs] != 0) {
+                let folded = fold_binary(op, consts[lhs], consts[rhs]);
+                consts[inst[1]] = folded;
+                out.push(["const", inst[1], folded]);
+            } else {
+                out.push(inst);
+            }
+        } else {
+            out.push(inst);
+        }
+    }
+    return out;
+}
+
+fn eliminate_dead_code(instrs: list) -> list {
+    let live = {};
+    let i = len(instrs) - 1;
+    let kept = [];
+    while i >= 0 {
+        let inst = instrs[i];
+        let op = inst[0];
+        if op == "ret" {
+            live[inst[1]] = true;
+            kept.push(inst);
+        } else if op == "const" {
+            if inst[1] in live {
+                kept.push(inst);
+            }
+        } else if (op == "add" || op == "sub" || op == "mul" || op == "div") {
+            if inst[1] in live {
+                live[inst[2]] = true;
+                live[inst[3]] = true;
+                kept.push(inst);
+            }
+        } else {
+            kept.push(inst);
+        }
+        i = i - 1;
+    }
+    kept.reverse();
+    return kept;
+}
+
+fn optimize_whir(instrs: list) -> list {
+    let folded = constant_fold(instrs);
+    return eliminate_dead_code(folded);
+}
